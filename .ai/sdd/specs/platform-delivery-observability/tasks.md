@@ -1,0 +1,14 @@
+# Implementation and Validation Tasks — `platform-delivery-observability` (`metro-core`)
+
+- **Feature folder:** `.ai/sdd/specs/platform-delivery-observability/`
+- **Traces to:** `CON-CI-01..04`, `CON-DEP-01..05`, `CON-TST-01`, `NFR-OBS-01..03`, `NFR-SEC-03`, `NFR-PERF-01`
+
+| Task ID | Description | Requirement(s) | Area / Files | Depends On | Verifiable Completion Condition | Status |
+| --- | --- | --- | --- | --- | --- | :---: |
+| `PLT-T01` | Implement CI workflow (`build`, `quality`, `artifact`) with unit tests, coverage, format, analyzers, SCA, Gitleaks, and SHA-tagged GHCR push | `CON-CI-01`, `CON-CI-02`, `CON-DEP-05` | `.github/workflows/ci.yml`, `.gitleaks.toml` | — | CI green on `main` and PRs; GHCR image published with commit SHA | Done |
+| `PLT-T02` | Separate CD-Dev (`cd-dev.yml`) and CDE-Prod (`cd-prod.yml`) workflows with `/health` + SHA verification and automatic rollback, plus DEI VM bootstrap & compose files | `CON-CI-03`, `CON-CI-04`, `CON-DEP-02`, `CON-DEP-04` | `.github/workflows/cd-*.yml`, `docker-compose.*.yml`, `infra/bootstrap-vm.sh` | `PLT-T01` | Compose configs pass validation; workflows enforce Build Only Once + rollback logic | Done (code) |
+| `PLT-T03` | Harden workflow security (no pwn requests) and enforce `.github/CODEOWNERS` across team roles (`PL8`) | `CON-PRC-01`, `PL8` | `.github/CODEOWNERS`, `.github/workflows/ci.yml` | `PLT-T01` | Branch protection + CODEOWNERS active on GitHub; zero unquoted event interpolation | Done (repo) |
+| `PLT-T04` | Provision DEI Dev & Prod Ubuntu VMs (`bootstrap-vm.sh`), register self-hosted runners, configure `.env.dev`/`.env.prod` + HTTPS reverse proxy, and enable GitHub `production` approval gate | `CON-DEP-02`, `CON-DEP-03`, `NFR-SEC-03` | DEI VMs + GitHub repo settings | `PLT-T02` | Pipeline logs show self-hosted runner deploying to Dev and gated Prod over HTTPS | Pending |
+| `PLT-T05` | Add `integration-system` job to CI/CD spinning up Compose (`api`, `postgres`, `rabbitmq`, `notifications`) and running Testcontainers/contract/fault-isolation suites | `CON-CI-01`, `CON-TST-01`, `CON-ARC-04` | `.github/workflows/ci.yml`, `tests/Metro.Integration.Tests/` | `subscriptions-notifications` | System & contract tests pass in pipeline | Pending |
+| `PLT-T06` | Implement `X-Correlation-Id` structured logging middleware, observability stack (Prometheus/Grafana + alert), and `k6` 50-VU load test report | `NFR-OBS-02`, `NFR-OBS-03`, `NFR-PERF-01` | `Metro.Api/`, `infra/observability/`, `tests/load/` | `PLT-T04` | Correlation ID traced across components; dashboard + alert tested; `k6` p95 `<= 500 ms` | Pending |
+| `PLT-T07` | Demonstrate broken-release rollback in Dev/Prod VM (`CON-CI-04`) and capture evidence for final report/video | `CON-CI-04` | `.github/workflows/cd-*.yml` | `PLT-T04` | Logs prove failed `/health` triggers automatic rollback to previous SHA | Pending |

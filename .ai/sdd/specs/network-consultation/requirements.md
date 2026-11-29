@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/network-consultation/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-NET-01`, `FR-NET-02`, `FR-NET-03`; decisions `D-04`, `A-01`, `A-04`)
 - **Related ADRs:** `docs/adr/ADR-001-distributed-architecture-and-communication.md`
-- **Status:** Draft (PL6) — proposed 2026-11-24, pending team review on 29 Nov. `design.md` and `tasks.md` follow after review.
+- **Status:** Reviewed (PL6 — confirmed 2026-11-29)
 
 ## 1. Scope and Boundaries
 
