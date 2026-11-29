@@ -42,9 +42,10 @@
 
 ### Messaging and notifications (architecture decision)
 - **Broker:** RabbitMQ (AMQP), own container, no business logic
-- **Consumer:** `metro-notifications` — same repo, separate project/process/container
+- **Consumer:** `metro-notifications` — same repo (`src/Notifications/Metro.Notifications`), separate project/process/container, own PostgreSQL database/schema boundary
+- **Subscription/notification API boundary (`Q-02`, proposed pending team confirmation):** `metro-notifications` owns subscriptions, preferences, and in-app notifications behind its own HTTP endpoints (proxied via `metro-web` Nginx), while `metro-core` publishes self-contained domain events carrying affected line, stop, and trip IDs.
 
-**Why:** Meets the distributed-system requirement: sync HTTP for the web app, async events for notifications; notification failure must not block network consultation.
+**Why:** Meets the distributed-system requirement (`CON-ARC-02`, `CON-ARC-03`): sync HTTP for the web app, async events for notifications; notification or broker failure must not block network consultation, acquisition, or validation (`NFR-AV-01`).
 
 ### Packaging and local run
 - **Containers:** Docker (`Dockerfile` for the API) + `docker-compose` (API + PostgreSQL today; RabbitMQ/notifications to be added)
@@ -58,5 +59,5 @@ Exact package versions live in `.csproj` files and change; the **reasons** above
 
 ## Related repos
 
-- **`metro-web`:** Angular SPA; consumes `metro-core` HTTP APIs; no domain rules in the frontend.
+- **`metro-web`:** Angular SPA; consumes `metro-core` HTTP APIs (and, pending confirmation of `Q-02`, `metro-notifications` HTTP APIs via Nginx reverse proxy); no domain rules in the frontend.
 - Canonical statement: `docs/spec/metro-is-just-a-bus.md`

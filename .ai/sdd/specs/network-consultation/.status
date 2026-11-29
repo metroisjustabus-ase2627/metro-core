@@ -1,0 +1,10 @@
+feature: network-consultation
+phase: specification-review
+requirements: draft-pending-team-review
+design: draft-pending-team-review
+tasks: ready-with-blocked-items
+review: ai-reviewed-pending-human-signoff
+validation: baseline-not-run
+blocking_questions: NC-D1, NC-D2, NC-Q1, NC-Q2
+updated: 2026-11-29
+notes: Do not start coding until team signs off the specification and confirms NC-D1, NC-D2, NC-Q1, NC-Q2.

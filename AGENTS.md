@@ -16,6 +16,8 @@ Permanent project context:
 - [`.ai/steering/conventions.md`](.ai/steering/conventions.md) — code and API patterns
 - [`.ai/steering/principles.md`](.ai/steering/principles.md) — non-negotiable rules
 
+Feature specifications live under [`.ai/sdd/specs/`](.ai/sdd/specs/) (`<feature>/{.status,requirements.md,design.md,tasks.md,review.md,validation.md}`). Respect `.status` approval gates and unresolved open questions before implementing code (`CON-PRC-04`).
+
 ## Specification
 
 System requirements v2 (FR, NFR, constraints, out of scope, decisions): [`docs/spec/requirements.md`](docs/spec/requirements.md). Use these IDs (FR-xxx-nn, NFR-xxx-nn, CON-xxx-nn) in specs, tests and commit messages. Identical copy in the other repository; when updating, update both.

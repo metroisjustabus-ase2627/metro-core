@@ -1,0 +1,10 @@
+feature: ticket-validation-occupancy
+phase: specification-review
+requirements: draft-pending-team-review
+design: draft-pending-team-review
+tasks: ready-with-blocked-items
+review: ai-reviewed-pending-human-signoff
+validation: baseline-not-run
+blocking_questions: Q-01, VAL-D1, VAL-D2
+updated: 2026-11-29
+notes: First-validation pass activation task VAL-T06 blocked by Q-01; confirm VAL-D1 (full-bus boarding) and VAL-D2 (validator role).

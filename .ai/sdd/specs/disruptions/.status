@@ -1,0 +1,10 @@
+feature: disruptions
+phase: specification-review
+requirements: draft-pending-team-review
+design: draft-pending-team-review
+tasks: ready-with-blocked-items
+review: ai-reviewed-pending-human-signoff
+validation: baseline-not-run
+blocking_questions: Q-03, Q-04
+updated: 2026-11-29
+notes: Core CRUD and overlay tasks ready after team sign-off; notification threshold/window task DIS-T07 blocked by Q-03 and Q-04.

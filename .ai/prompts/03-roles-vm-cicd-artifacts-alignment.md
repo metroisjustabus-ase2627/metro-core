@@ -12,13 +12,13 @@
 Act as a Senior Software Architect and DevOps Engineer on MetroIsJustABus (ASE MEI 2026/27).
 Audit and resolve five engineering compliance issues raised during project review across metro-core and metro-web:
 1. Canonical role alignment: resolve mismatch between database/code roles (master/client, policy user) and specification roles (Passenger/Staff, FR-ACC-02).
-2. Containerized DEI VM deployment: remove GitHub Pages deployment from metro-web and enforce Build Only Once (T03) with immutable GHCR images deployed to Development and Production VMs.
+2. Containerized DEI VM deployment: remove GitHub Pages deployment from metro-web and enforce Build Only Once with immutable GHCR images deployed to Development and Production VMs.
 3. Explicit CI vs CD vs CDE separation: split monolithic ci.yml workflows into dedicated CI (ci.yml), CD to Development VM (cd-dev.yml), and CDE to Production VM behind a manual approval gate (cd-prod.yml).
 4. Engineering specifications and artifacts first: establish reviewed SDD feature artifacts (.ai/sdd/specs/accounts-access/), Architecture Decision Records (docs/adr/), and traceability (docs/traceability.json + requirement-tagged tests).
-5. Separate prompt version control from specifications: store clean, ISO 29148-structured reusable prompt templates under .ai/prompts/ (T06) and audit logs/metrics under .ai/logs/ (CON-PRC-02), explicitly documenting that prompts are process inputs rather than product specifications (T04B).
+5. Separate prompt version control from specifications: store clean, ISO/IEC/IEEE 29148-structured reusable prompt templates under .ai/prompts/ and audit logs/metrics under .ai/logs/ (CON-PRC-02), explicitly documenting that prompts are process inputs rather than product specifications (ADR-005).
 
 [CONSTRAINTS]
-- Specification prevails over code (T04B Rule #1): code, PostgreSQL CHECK constraints, EF Core migration, seed configuration, API policies, unit tests, and steering conventions must use Passenger and Staff exclusively.
+- Specification prevails over code (SDD Rule #1): code, PostgreSQL CHECK constraints, EF Core migration, seed configuration, API policies, unit tests, and steering conventions must use Passenger and Staff exclusively.
 - All user-facing API validation and conflict messages must be in English (docs/spec/requirements.md §7).
 - Never rebuild application artifacts during deployment (Build Only Once); verify /health reports Healthy + exact commit SHA with automatic rollback on failure.
 - Harden CODEOWNERS for CI/CD workflows, deployment configs, SDD artifacts, and agent rule/hook directories (.cursor/, .claude/).

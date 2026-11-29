@@ -1,5 +1,5 @@
 # Continuous Delivery to Production VM (CDE - Production)
-# Responsibility (T03): promote an ALREADY-BUILT, Dev-validated immutable GHCR commit-SHA image
+# Responsibility: promote an ALREADY-BUILT, Dev-validated immutable GHCR commit-SHA image
 # to the DEI Production VM behind a human-in-the-loop GitHub Environment approval gate,
 # verify /health + deployed SHA, and automatically roll back on failure.
 # Requirements: CON-CI-01, CON-CI-02, CON-CI-03, CON-CI-04, CON-DEP-02, CON-DEP-04.
@@ -37,6 +37,14 @@ jobs:
       IMAGE_TAG: ${{ inputs.image_tag }}
 
     steps:
+      - name: Validate immutable commit SHA tag (input hardening)
+        run: |
+          set -euo pipefail
+          if [[ ! "$IMAGE_TAG" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::IMAGE_TAG must be a 40-character lowercase hexadecimal Git commit SHA"
+            exit 1
+          fi
+
       - name: Checkout deployment compose at target revision
         uses: actions/checkout@v4
         with:

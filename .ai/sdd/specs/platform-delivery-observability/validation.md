@@ -1,35 +1,40 @@
-# Validation — `platform-delivery-observability` (`metro-core`, PL7 Working Baseline)
+# Validation — `platform-delivery-observability`
 
 - **Feature folder:** `.ai/sdd/specs/platform-delivery-observability/`
-- **Status:** Base CI/CD workflows & compose artifacts in repository (`PLT-T01..T03`); DEI VM provisioning, system test job, observability stack, and live rollback verification (`PLT-T04..T07`) pending.
+- **Status:** Base CI/CD workflows, security hardening, and SDD governance artifacts implemented in repo (`PLT-T01..T03`); DEI VM provisioning, Blue-Green Nginx proxy, system test job, observability stack, `k6` load test, and `NFR-REL-01` client policy (`PLT-T04..T08`) **not yet executed**.
 
-## Scope and Traceability
+## Scope and traceability
 
-| Requirement / Scenario | Task | Code Location | Test Identifier | Final Result |
+Selected complete scenario(s): `PLT-S1` and `PLT-S5` (repository/CI baseline); `PLT-S2`, `PLT-S3`, `PLT-S4` pending DEI VMs and integration suite.
+
+| Requirement / scenario | Task | Code location | Test identifier | Final result |
 | --- | --- | --- | --- | :---: |
-| `CON-CI-01`, `CON-CI-02` (`PLT-S1`) | `PLT-T01` | `.github/workflows/ci.yml`, `HealthController.cs` | GitHub Actions `CI` workflow (`Build and Unit Tests`, `Static Analysis and Security Checks`, `Package Immutable Docker Image`) | **Implemented (CI runs on GitHub)** |
-| `CON-CI-03`, `CON-CI-04` (`PLT-S2`, `PLT-S3`) | `PLT-T02`, `PLT-T07` | `.github/workflows/cd-dev.yml`, `.github/workflows/cd-prod.yml` | Live VM broken-release rollback demo (`PLT-T07`) | **Pending DEI VMs (`PLT-T04`)** |
-| `CON-DEP-02`, `CON-DEP-03` | `PLT-T02`, `PLT-T04` | `infra/bootstrap-vm.sh`, `docker-compose.{dev,prod}.yml` | VM provisioning & self-hosted runner registration | **Pending DEI VMs (`PLT-T04`)** |
-| `PL8` workflow security & ownership | `PLT-T03` | `.github/CODEOWNERS`, `.github/workflows/*.yml` | Static inspection (no `pull_request_target`, no untrusted PR input interpolation, CODEOWNERS paths) | **Verified by inspection** |
-| `NFR-OBS-02..03`, `NFR-PERF-01` | `PLT-T06` | Pending (`Metro.Api` correlation middleware, observability compose, `k6`) | Correlation trace + dashboard alert + `k6` report | **Not run (pending implementation)** |
+| `CON-CI-01`, `CON-CI-02`, `CON-DEP-05`, `NFR-OBS-01` (`PLT-S1`) | `PLT-T01` | `.github/workflows/ci.yml`, `.gitleaks.toml`, `HealthController.cs` | GitHub Actions `CI` workflow (`build`, `quality`, `artifact`) + local `dotnet build` (`0` warnings/errors) | **Pass** (CI unit/build/SCA/Gitleaks; `integration-system` job pending `PLT-T05`) |
+| `CON-PRC-01..04` (`PLT-S5`) | `PLT-T03` | `.github/CODEOWNERS`, `.github/workflows/*.yml`, `.ai/sdd/specs/`, `docs/traceability.json` | Automated traceability & SDD structure validation script + static workflow security audit | **Pass** (inspection & script verified 2026-11-29) |
+| `CON-CI-03`, `CON-CI-04`, `CON-DEP-02..04`, `NFR-SEC-03` (`PLT-S2`, `PLT-S3`) | `PLT-T02`, `PLT-T04`, `PLT-T07` | `.github/workflows/cd-{dev,prod}.yml`, `infra/bootstrap-vm.sh`, `docker-compose.{dev,prod}.yml` | Live DEI Dev runner deploy, GitHub `production` approval gate, Blue-Green broken-release rollback demo | **Not run** (pending DEI VMs `PLT-T04`) |
+| `CON-TST-01` (`PLT-S5`) | `PLT-T05` | Pending (`tests/Metro.Integration.Tests/`, CI compose job) | Integration, contract, and fault-isolation suites in pipeline | **Not run** |
+| `NFR-OBS-02`, `NFR-OBS-03`, `NFR-PERF-01` (`PLT-S3`) | `PLT-T06` | Pending (`CorrelationIdMiddleware`, `infra/observability/`, `tests/load/`) | End-to-end correlation log trace, Grafana alert test, `k6` 50-VU report | **Not run** |
+| `NFR-REL-01` (`PLT-S4`) | `PLT-T08` | Pending (resilience policy + delayed-dependency test) | `PLT_S4_DelayedDependency_FailsFastWithin20s` (planned) | **Not run** |
 
-## Execution Evidence
+## Execution evidence
 
-Working directory: `metro-core` repository root.
+Working directory and prerequisites: `metro-core` repository root (`Metro.sln`, .NET 10 SDK `10.0.300`, Node.js).
 
-- **Prior recorded evidence (commit `6f18240` / `accounts-access/validation.md`):**
-  - `docker compose -f docker-compose.yml config -q` → exit `0`
-  - `docker compose -f docker-compose.dev.yml config -q` → exit `0`
-  - `docker compose -f docker-compose.prod.yml config -q` → exit `0`
-- **Current session inspection:**
-  - Verified `.github/workflows/ci.yml`, `cd-dev.yml`, `cd-prod.yml`, `infra/bootstrap-vm.sh`, and `.github/CODEOWNERS` against `PL8` and `ADR-004`.
-  - Live DEI VM deployment and `PLT-T04..T07` have **not** been executed yet.
+- Initial command (2026-11-29 workflow security & SDD audit): Static inspection of `.github/workflows/{ci,cd-dev,cd-prod}.yml`, `.github/CODEOWNERS`, `.ai/sdd/specs/*`, and `docs/traceability.json`.
+  Result: Identified `cd-dev.yml` `workflow_run` missing `event == 'push'` / `head_repository` guard, unvalidated `IMAGE_TAG` in `cd-dev.yml`/`cd-prod.yml`, direct `${{ steps.meta.outputs.tags }}` interpolation in `ci.yml`, incomplete `CODEOWNERS` paths, Big Bang recreate in `PLT-D1` (`CON-DEP-04` violation), and missing requirements (`CON-TST-01`, `CON-PRC-01`, `CON-PRC-03`, `NFR-REL-01`) in traceability/specs.
+- Final command(s):
+  - `dotnet build Metro.sln -c Release --no-restore -m:1 /nr:false /p:UseSharedCompilation=false` → `Build succeeded. 0 Warning(s), 0 Error(s)` (exit `0`).
+  - Prior compose validation (commit `6f18240`): `docker compose -f docker-compose.{yml,dev.yml,prod.yml} config -q` → exit `0`.
+  - Automated traceability/JSON/path validation script (`2026-11-29`) → verifies valid JSON, 71/71 requirement IDs covered in `docs/traceability.json` and `.ai/sdd/specs/`, 9/9 feature folders containing complete SDD artifacts (`.status`, requirements, design, tasks, review, validation), and 100% existing code/test paths.
+  Result: Repo-level build, traceability, and workflow security hardening verified; DEI VM deployment, Blue-Green switch, `k6`, observability, and `NFR-REL-01` tests remain **Not run**.
 
-## AI Assistance and Human Decisions
+## AI assistance and human decisions
 
-- **Tool/model:** Antigravity agent (PL6/PL7 artifact consolidation + PL8 workflow hardening).
-- **Human decision:** Kept pending VM/observability tasks explicitly marked `Pending` / `Not run` rather than claiming completion prior to provisioning the DEI VMs.
+- Tool/model and representative instruction(s): Antigravity (`Gemini 2.5 Pro`) audited all workflows, ADRs, and platform specs against SDD/TDD, ISO/IEC/IEEE 29148, Blue-Green deployment, and GitHub Actions security best practices.
+- Human review and significant decision(s): Pending human team review of Blue-Green Prod VM setup (`PLT-T04`), pushing `.github/workflows/*.yml` with a `workflow`-scoped token, and configuring GitHub branch protection + `production` required reviewers.
+- Artifact refinements, if any: Replaced Big Bang recreate with Blue-Green (`ADR-004`, `PLT-D1`), decomposed §2 into 20 singular rows, added `PLT-T08` (`NFR-REL-01`), and hardened all 3 workflow files + `CODEOWNERS`.
 
-## Limitations and Reflection
+## Limitations and reflection
 
-- Requires requesting and bootstrapping the two DEI Ubuntu VMs (`my.dei.uc.pt`) and configuring GitHub `production` environment required reviewers to complete `PLT-T04` and `PLT-T07`.
+- Requesting and provisioning the two DEI Ubuntu VMs (`my.dei.uc.pt`) and configuring GitHub `production` environment reviewers remain prerequisites for `PLT-T04`, `PLT-T06`, and `PLT-T07`.
+- Security auditing of `cd-dev.yml` and `cd-prod.yml` uncovered subtle `workflow_run` and input-validation flaws that an earlier superficial AI review had missed, reinforcing `CON-PRC-01` (*treat AI claims as unverified until independently audited*).

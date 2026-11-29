@@ -8,10 +8,10 @@ This is version 2 of the system-level requirements. It answers the Milestone 1 f
 
 **Framework used**
 
-- **Quality of each requirement** (ISO/IEC/IEEE 29148, lecture T6): necessary, unambiguous, singular (one need per ID), verifiable, feasible, traceable.
+- **Quality of each requirement** (ISO/IEC/IEEE 29148): necessary, unambiguous, singular (one need per ID), verifiable, feasible, traceable.
 - **Wording** (EARS patterns): *The system shall…* (always), *When \<event>, the system shall…*, *While \<state>, the system shall…*, *If \<unwanted case>, then the system shall…*, *Where \<option>, the system shall…*.
 - **Classification**: Functional requirements (FR) = behaviour a user or component can observe. Quality requirements (NFR) = how well the system behaves, always with a measurable criterion. Constraints (CON) = fixed decisions imposed by the statement on architecture, delivery or process. In v1 these three were mixed in one NFR list.
-- **Origin of each requirement** (PL6): **S** = stated in the project statement, **D** = derived (a necessary consequence of a stated requirement), **T** = team decision (listed in section 8, with its reason).
+- **Origin of each requirement**: **S** = stated in the project statement, **D** = derived (a necessary consequence of a stated requirement), **T** = team decision (listed in section 8, with its reason).
 - **Priority** (MoSCoW): Must / Should / Could.
 - **Verification**: every requirement has an observable acceptance outcome or a verification method (Test, Inspection, Demonstration, Analysis).
 
@@ -24,7 +24,7 @@ This is version 2 of the system-level requirements. It answers the Milestone 1 f
 - Replaced line-number references with source IDs and short quotations (section 2).
 - Added out-of-scope items (section 7) and assumptions, decisions and open questions (section 8).
 
-**How it is used (SDD)**: this document is the shared technical specification. It lives in the repositories as `docs/spec/requirements.md`, versioned with the code. Each feature in `.ai/sdd/specs/<feature>/` refines its requirements with full Given/When/Then scenarios, design and tasks, and references these IDs instead of repeating them. When code and specification disagree, the code changes (lecture T4B).
+**How it is used (SDD)**: this document is the shared technical specification. It lives in the repositories as `docs/spec/requirements.md`, versioned with the code. Each feature in `.ai/sdd/specs/<feature>/` refines its requirements with full Given/When/Then scenarios, design and tasks, and references these IDs instead of repeating them. When code and specification disagree, the code changes (SDD Rule #1).
 
 ## 2. Sources
 
@@ -361,7 +361,7 @@ Every v1 requirement survives in v2: 3 were reclassified as functional, 2 pairs 
 | `network-consultation` | FR-NET-01..03 | 3 |
 | `disruptions` | FR-DIS-01..03, FR-NET-04, FR-OPS-04 | 4 |
 | `tickets` | FR-TKT-01..06 | 5 |
-| `ticket-validation-occupancy` | FR-VAL-01..04, FR-OCC-01..03 | 6 (good PL6 candidate: rich rules, duplicates, cross-component) |
+| `ticket-validation-occupancy` | FR-VAL-01..04, FR-OCC-01..03 | 6 (high-criticality slice: rich rules, duplicates, cross-component) |
 | `subscriptions-notifications` | FR-SUB-01..06, NFR-AV-01, NFR-REL-02..03, NFR-CON-01, NFR-PERF-02 | 7 (resolve Q-02 first) |
 | `history-reporting` | FR-HIS-01..03, NFR-DATA-01 | 8 |
 | Cross-cutting (steering and pipeline) | NFR-OBS-*, NFR-PERF-01, NFR-REL-01, NFR-SEC-03, all CON-* | Milestone 2 onward |

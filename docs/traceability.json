@@ -1,14 +1,301 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "project": "MetroIsJustABus",
   "updatedAt": "2026-11-29",
   "specReference": "docs/spec/requirements.md (v2) + Automated_Software_Development_Project_Complete.v1.1.pdf",
+  "summary": {
+    "totalRequirements": 71,
+    "functional": 37,
+    "nonFunctional": 15,
+    "constraints": 19,
+    "sddFeatureFolders": 9
+  },
   "items": [
     {
+      "requirementId": "FR-NET-01",
+      "category": "FR",
+      "sources": ["SRC-01", "SRC-02", "D-04"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/network-consultation/",
+      "tasks": ["NET-T01", "NET-T03", "NET-T04", "NET-T05"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-NET-02",
+      "category": "FR",
+      "sources": ["SRC-01", "SRC-02", "A-01", "A-04"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/network-consultation/",
+      "tasks": ["NET-T01", "NET-T02", "NET-T03", "NET-T04", "NET-T05"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-nc-d1-nc-d2-nc-q1-nc-q2"
+    },
+    {
+      "requirementId": "FR-NET-03",
+      "category": "FR",
+      "sources": ["SRC-02"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/network-consultation/",
+      "tasks": ["NET-T01", "NET-T03", "NET-T04", "NET-T05"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-nc-d1"
+    },
+    {
+      "requirementId": "FR-NET-04",
+      "category": "FR",
+      "sources": ["SRC-02", "SRC-03"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/disruptions/",
+      "tasks": ["DIS-T01", "DIS-T02", "DIS-T05"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-OPS-01",
+      "category": "FR",
+      "sources": ["SRC-01", "SRC-08"],
+      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "sddFeature": ".ai/sdd/specs/network-maintenance/",
+      "tasks": ["OPS-T01", "OPS-T02", "OPS-T03", "OPS-T04", "OPS-T05"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-OPS-02",
+      "category": "FR",
+      "sources": ["SRC-01", "SRC-08", "A-01"],
+      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "sddFeature": ".ai/sdd/specs/network-maintenance/",
+      "tasks": ["OPS-T01", "OPS-T02", "OPS-T03", "OPS-T04", "OPS-T05"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-nc-d2"
+    },
+    {
+      "requirementId": "FR-OPS-03",
+      "category": "FR",
+      "sources": ["SRC-01"],
+      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "sddFeature": ".ai/sdd/specs/network-maintenance/",
+      "tasks": ["OPS-T01", "OPS-T04"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-OPS-04",
+      "category": "FR",
+      "sources": ["SRC-08", "SRC-12"],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/disruptions/",
+      "tasks": ["DIS-T02", "DIS-T04", "DIS-T06", "DIS-T07"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-q03-q04"
+    },
+    {
+      "requirementId": "FR-DIS-01",
+      "category": "FR",
+      "sources": ["SRC-03", "SRC-08", "A-04"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/disruptions/",
+      "tasks": ["DIS-T01", "DIS-T02", "DIS-T03", "DIS-T04", "DIS-T06"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-DIS-02",
+      "category": "FR",
+      "sources": ["SRC-03", "SRC-09"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/disruptions/",
+      "tasks": ["DIS-T04", "DIS-T06"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-DIS-03",
+      "category": "FR",
+      "sources": ["SRC-03"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/disruptions/",
+      "tasks": ["DIS-T01", "DIS-T04", "DIS-T05"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-TKT-01",
+      "category": "FR",
+      "sources": ["SRC-04", "SRC-08"],
+      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": ["TKT-T01", "TKT-T02", "TKT-T03", "TKT-T04", "TKT-T05"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-TKT-02",
+      "category": "FR",
+      "sources": ["SRC-04"],
+      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": ["TKT-T03", "TKT-T04", "TKT-T05"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-TKT-03",
+      "category": "FR",
+      "sources": ["SRC-04", "D-01"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": ["TKT-T04", "TKT-T05", "TKT-T06"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-TKT-04",
+      "category": "FR",
+      "sources": ["SRC-10"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": ["TKT-T01", "TKT-T03", "TKT-T04", "TKT-T05"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-TKT-05",
+      "category": "FR",
+      "sources": ["SRC-04"],
+      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": ["TKT-T03", "TKT-T04", "TKT-T05"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-TKT-06",
+      "category": "FR",
+      "sources": ["SRC-05"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": ["TKT-T01", "TKT-T02", "TKT-T06"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-q01"
+    },
+    {
+      "requirementId": "FR-VAL-01",
+      "category": "FR",
+      "sources": ["SRC-05", "D-02"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": ["VAL-T01", "VAL-T02", "VAL-T04", "VAL-T05", "VAL-T06"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-q01"
+    },
+    {
+      "requirementId": "FR-VAL-02",
+      "category": "FR",
+      "sources": ["SRC-05"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": ["VAL-T01", "VAL-T02", "VAL-T04"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-VAL-03",
+      "category": "FR",
+      "sources": ["SRC-05"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": ["VAL-T01", "VAL-T03", "VAL-T04"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-VAL-04",
+      "category": "FR",
+      "sources": ["SRC-10", "D-03"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": ["VAL-T01", "VAL-T03", "VAL-T04"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-OCC-01",
+      "category": "FR",
+      "sources": ["SRC-06", "A-02"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": ["VAL-T01", "VAL-T03", "VAL-T04"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-OCC-02",
+      "category": "FR",
+      "sources": ["SRC-06"],
+      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": ["VAL-T02", "VAL-T04", "VAL-T05"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-OCC-03",
+      "category": "FR",
+      "sources": ["SRC-06", "D-05"],
+      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": ["VAL-T02", "VAL-T05"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-OCC-04",
+      "category": "FR",
+      "sources": ["SRC-06", "A-03"],
+      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "sddFeature": ".ai/sdd/specs/network-maintenance/",
+      "tasks": ["OPS-T01", "OPS-T02", "OPS-T03", "OPS-T04"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-ops-a1"
+    },
+    {
       "requirementId": "FR-ACC-01",
+      "category": "FR",
       "sources": ["SRC-07"],
       "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "tasks": ["ACC-T03", "ACC-T05", "ACC-T08", "ACC-T09", "ACC-T10"],
       "code": [
         "src/Application/Metro.Application/Users/Commands/CreateUserCommand.cs",
         "src/Application/Metro.Application/Users/Validators/CreateUserCommandValidator.cs",
@@ -18,13 +305,15 @@
         "tests/Metro.Application.Tests/Validators/CommandValidatorTests.cs",
         "tests/Metro.Application.Tests/Users/Handlers/CreateUserHandlerTests.cs"
       ],
-      "status": "implemented-backend-pending-web"
+      "status": "implemented-unit-pending-integration-and-f5-f6"
     },
     {
       "requirementId": "FR-ACC-02",
+      "category": "FR",
       "sources": ["SRC-07", "SRC-08", "D-06"],
       "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "tasks": ["ACC-T01", "ACC-T02", "ACC-T04", "ACC-T05", "ACC-T08", "ACC-T11"],
       "code": [
         "src/Domain/Metro.Domain/Users/UserRoles.cs",
         "src/Infrastructure/Metro.Infrastructure.PostgreSQL/Mappings/User/UserMap.cs",
@@ -38,24 +327,199 @@
         "tests/Metro.Application.Tests/Validators/CommandValidatorTests.cs",
         "tests/Metro.Application.Tests/Auth/LoginHandlerTests.cs"
       ],
-      "status": "implemented-backend-pending-web"
+      "status": "implemented-unit-pending-integration-and-q-acc-01"
     },
     {
       "requirementId": "FR-ACC-03",
+      "category": "FR",
       "sources": ["SRC-04", "SRC-07"],
       "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "tasks": ["ACC-T04", "ACC-T07", "TKT-T05", "SUB-T05"],
       "code": [
         "src/Presentation/Metro.Api/Controllers/UserController.cs"
       ],
       "tests": [],
-      "status": "partial-profile-done-resource-ownership-specified"
+      "status": "partial-profile-done-resource-ownership-pending"
+    },
+    {
+      "requirementId": "FR-SUB-01",
+      "category": "FR",
+      "sources": ["SRC-07"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T01", "SUB-T04", "SUB-T05"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-q02"
+    },
+    {
+      "requirementId": "FR-SUB-02",
+      "category": "FR",
+      "sources": ["SRC-07"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T01", "SUB-T04", "SUB-T05"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-q02"
+    },
+    {
+      "requirementId": "FR-SUB-03",
+      "category": "FR",
+      "sources": ["SRC-07", "D-07"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T01", "SUB-T05"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-q02"
+    },
+    {
+      "requirementId": "FR-SUB-04",
+      "category": "FR",
+      "sources": ["SRC-07", "SRC-08"],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T05"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-q02-q03-q04"
+    },
+    {
+      "requirementId": "FR-SUB-05",
+      "category": "FR",
+      "sources": ["SRC-07", "D-07"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T01", "SUB-T04", "SUB-T05"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-q02"
+    },
+    {
+      "requirementId": "FR-SUB-06",
+      "category": "FR",
+      "sources": ["SRC-10"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T01", "SUB-T05"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-q02"
+    },
+    {
+      "requirementId": "FR-HIS-01",
+      "category": "FR",
+      "sources": ["SRC-05"],
+      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "sddFeature": ".ai/sdd/specs/history-reporting/",
+      "tasks": ["HIS-T01", "HIS-T03", "HIS-T04"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "FR-HIS-02",
+      "category": "FR",
+      "sources": ["SRC-09"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/history-reporting/",
+      "tasks": ["HIS-T01", "HIS-T03", "HIS-T04", "HIS-T05"],
+      "code": [],
+      "tests": [],
+      "status": "partial-spec-notification-history-blocked-q02"
+    },
+    {
+      "requirementId": "FR-HIS-03",
+      "category": "FR",
+      "sources": ["SRC-09"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/history-reporting/",
+      "tasks": ["HIS-T01", "HIS-T02"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-team-signoff"
+    },
+    {
+      "requirementId": "NFR-AV-01",
+      "category": "NFR",
+      "sources": ["SRC-10"],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["NET-T06", "SUB-T03", "SUB-T06"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-system-test"
+    },
+    {
+      "requirementId": "NFR-AV-02",
+      "category": "NFR",
+      "sources": ["SRC-10"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T06"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-web-demo"
+    },
+    {
+      "requirementId": "NFR-REL-01",
+      "category": "NFR",
+      "sources": ["SRC-12", "D-08"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T08"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-implementation"
+    },
+    {
+      "requirementId": "NFR-REL-02",
+      "category": "NFR",
+      "sources": ["SRC-10", "SRC-12"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T01", "SUB-T05"],
+      "code": [],
+      "tests": [],
+      "status": "blocked-pending-q02"
+    },
+    {
+      "requirementId": "NFR-REL-03",
+      "category": "NFR",
+      "sources": ["SRC-10"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T03", "SUB-T06"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-recovery-test"
+    },
+    {
+      "requirementId": "NFR-CON-01",
+      "category": "NFR",
+      "sources": ["SRC-12"],
+      "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["DIS-T02", "DIS-T04", "SUB-T03", "SUB-T06"],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "NFR-SEC-01",
+      "category": "NFR",
       "sources": ["SRC-07"],
       "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "tasks": ["ACC-T01", "ACC-T05"],
       "code": [
         "src/Domain/Metro.Domain/Auth/PasswordPolicy.cs",
         "src/Infrastructure/Metro.Infrastructure.Auth/Services/PasswordService.cs"
@@ -67,9 +531,11 @@
     },
     {
       "requirementId": "NFR-SEC-02",
+      "category": "NFR",
       "sources": ["SRC-08"],
       "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "tasks": ["ACC-T04", "ACC-T07", "OPS-T05", "DIS-T06", "TKT-T05", "VAL-T05", "HIS-T04"],
       "code": [
         "src/Presentation/Metro.Api/Program.cs",
         "src/Presentation/Metro.Api/Controllers/UserController.cs"
@@ -81,156 +547,375 @@
       "status": "partial-integration-403-matrix-pending"
     },
     {
-      "requirementId": "FR-NET-01..03",
-      "sources": ["SRC-01", "SRC-02", "D-04", "A-01", "A-04"],
-      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
-      "sddFeature": ".ai/sdd/specs/network-consultation/",
-      "code": [],
+      "requirementId": "NFR-SEC-03",
+      "category": "NFR",
+      "sources": ["SRC-15"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T04"],
+      "code": ["infra/bootstrap-vm.sh"],
       "tests": [],
-      "status": "specified-pl6-reviewed-pending-tdd"
+      "status": "pending-dei-prod-vm-tls"
     },
     {
-      "requirementId": "FR-OPS-01..03, FR-OCC-04",
-      "sources": ["SRC-01", "SRC-06", "SRC-08", "A-03"],
-      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
-      "sddFeature": ".ai/sdd/specs/network-maintenance/",
+      "requirementId": "NFR-PERF-01",
+      "category": "NFR",
+      "sources": ["D-08"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T06"],
       "code": [],
       "tests": [],
-      "status": "specified-pl6-reviewed-pending-tdd"
+      "status": "pending-k6-load-test"
     },
     {
-      "requirementId": "FR-DIS-01..03, FR-NET-04, FR-OPS-04",
-      "sources": ["SRC-02", "SRC-03", "SRC-08", "SRC-09", "SRC-12"],
-      "adrs": [
-        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
-        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
-      ],
-      "sddFeature": ".ai/sdd/specs/disruptions/",
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-reviewed-pending-tdd"
-    },
-    {
-      "requirementId": "FR-TKT-01..06",
-      "sources": ["SRC-04", "SRC-05", "SRC-08", "SRC-10", "D-01"],
-      "adrs": [
-        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md",
-        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
-      ],
-      "sddFeature": ".ai/sdd/specs/tickets/",
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-reviewed-pending-tdd"
-    },
-    {
-      "requirementId": "FR-VAL-01..04, FR-OCC-01..03",
-      "sources": ["SRC-05", "SRC-06", "SRC-10", "D-02", "D-03", "D-05", "A-02"],
+      "requirementId": "NFR-PERF-02",
+      "category": "NFR",
+      "sources": ["SRC-07", "D-08"],
       "adrs": ["docs/adr/ADR-002-transactional-outbox-and-idempotency.md"],
-      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
-      "code": [],
-      "tests": [],
-      "status": "specified-pl6-reviewed-pending-tdd"
-    },
-    {
-      "requirementId": "FR-SUB-01..06, NFR-AV-01..02, NFR-REL-02..03, NFR-CON-01, NFR-PERF-02, CON-ARC-01..05",
-      "sources": ["SRC-07", "SRC-08", "SRC-10", "SRC-11", "SRC-12", "D-07"],
-      "adrs": [
-        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
-        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
-      ],
       "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T06"],
       "code": [],
       "tests": [],
-      "status": "specified-pl6-reviewed-pending-tdd"
+      "status": "pending-system-latency-test"
     },
     {
-      "requirementId": "FR-HIS-01..03, NFR-DATA-01",
-      "sources": ["SRC-05", "SRC-09", "SRC-15"],
+      "requirementId": "NFR-OBS-01",
+      "category": "NFR",
+      "sources": ["SRC-15", "SRC-17"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T01", "SUB-T04"],
+      "code": [
+        "src/Presentation/Metro.Api/Controllers/HealthController.cs",
+        "src/Presentation/Metro.Api/Program.cs"
+      ],
+      "tests": [],
+      "status": "partial-core-done-notifications-pending"
+    },
+    {
+      "requirementId": "NFR-OBS-02",
+      "category": "NFR",
+      "sources": ["SRC-17"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T06"],
+      "code": [],
+      "tests": [],
+      "status": "pending-correlation-middleware"
+    },
+    {
+      "requirementId": "NFR-OBS-03",
+      "category": "NFR",
+      "sources": ["SRC-17"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T06"],
+      "code": [],
+      "tests": [],
+      "status": "pending-prometheus-grafana-alert"
+    },
+    {
+      "requirementId": "NFR-DATA-01",
+      "category": "NFR",
+      "sources": ["SRC-09", "SRC-15"],
       "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
       "sddFeature": ".ai/sdd/specs/history-reporting/",
-      "code": ["docker-compose.yml", "docker-compose.dev.yml", "docker-compose.prod.yml"],
+      "tasks": ["HIS-T06"],
+      "code": [
+        "docker-compose.yml",
+        "docker-compose.dev.yml",
+        "docker-compose.prod.yml"
+      ],
       "tests": [],
-      "status": "specified-pl6-reviewed-pending-tdd"
+      "status": "partial-volumes-defined-redeploy-test-pending"
+    },
+    {
+      "requirementId": "CON-ARC-01",
+      "category": "CON",
+      "sources": ["SRC-11"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T03", "SUB-T04"],
+      "code": ["docs/architecture/architecture.mmd"],
+      "tests": [],
+      "status": "partial-architecture-defined-notifications-container-pending"
+    },
+    {
+      "requirementId": "CON-ARC-02",
+      "category": "CON",
+      "sources": ["SRC-11"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T04"],
+      "code": ["Dockerfile", "docker-compose.yml"],
+      "tests": [],
+      "status": "blocked-pending-q02-notifications-service"
+    },
+    {
+      "requirementId": "CON-ARC-03",
+      "category": "CON",
+      "sources": ["SRC-12"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T03", "SUB-T05"],
+      "code": ["docs/architecture/architecture.mmd"],
+      "tests": [],
+      "status": "partial-sync-http-done-async-amqp-pending"
+    },
+    {
+      "requirementId": "CON-ARC-04",
+      "category": "CON",
+      "sources": ["SRC-11", "SRC-12"],
+      "adrs": ["docs/adr/ADR-001-distributed-architecture-and-communication.md"],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["NET-T05", "SUB-T02", "PLT-T05"],
+      "code": ["src/Presentation/Metro.Api/Program.cs"],
+      "tests": [],
+      "status": "partial-openapi-configured-event-schemas-and-contract-tests-pending"
+    },
+    {
+      "requirementId": "CON-ARC-05",
+      "category": "CON",
+      "sources": ["SRC-12"],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md",
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md",
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md",
+        "docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": ["SUB-T02"],
+      "code": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "tests": [],
+      "status": "implemented-adrs-published"
+    },
+    {
+      "requirementId": "CON-DEP-01",
+      "category": "CON",
+      "sources": ["SRC-15"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T02", "SUB-T03", "SUB-T04"],
+      "code": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "docker-compose.dev.yml",
+        "docker-compose.prod.yml"
+      ],
+      "tests": [],
+      "status": "partial-core-and-db-containerized-broker-and-notifications-pending"
+    },
+    {
+      "requirementId": "CON-DEP-02",
+      "category": "CON",
+      "sources": ["SRC-15"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T02", "PLT-T04"],
+      "code": [
+        "infra/bootstrap-vm.sh",
+        "docker-compose.dev.yml",
+        "docker-compose.prod.yml"
+      ],
+      "tests": [],
+      "status": "partial-config-ready-awaiting-dei-vms"
+    },
+    {
+      "requirementId": "CON-DEP-03",
+      "category": "CON",
+      "sources": ["SRC-15"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T04", "PLT-T05"],
+      "code": [
+        "infra/bootstrap-vm.sh",
+        ".github/workflows/cd-dev.yml"
+      ],
+      "tests": [],
+      "status": "pending-dei-dev-self-hosted-runner"
+    },
+    {
+      "requirementId": "CON-DEP-04",
+      "category": "CON",
+      "sources": ["SRC-15"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T04", "PLT-T07"],
+      "code": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md",
+        ".github/workflows/cd-prod.yml"
+      ],
+      "tests": [],
+      "status": "partial-blue-green-justified-prod-slots-pending-dei-vm"
+    },
+    {
+      "requirementId": "CON-DEP-05",
+      "category": "CON",
+      "sources": ["SRC-15"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T01", "PLT-T02", "PLT-T04"],
+      "code": [
+        ".gitleaks.toml",
+        ".env.example",
+        ".github/workflows/ci.yml",
+        "docker-compose.dev.yml",
+        "docker-compose.prod.yml"
+      ],
+      "tests": [],
+      "status": "implemented-gitleaks-and-env-templates"
     },
     {
       "requirementId": "CON-CI-01",
+      "category": "CON",
       "sources": ["SRC-14"],
       "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
       "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T01", "PLT-T02", "PLT-T05"],
       "code": [
         ".github/workflows/ci.yml",
         ".github/workflows/cd-dev.yml",
         ".github/workflows/cd-prod.yml",
         ".github/CODEOWNERS"
       ],
-      "tests": ["CI workflow build/test/quality/secret-scan/artifact"],
+      "tests": [],
       "status": "partial-integration-system-jobs-pending"
     },
     {
       "requirementId": "CON-CI-02",
+      "category": "CON",
       "sources": ["SRC-14"],
       "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
       "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T01"],
       "code": [
         "Dockerfile",
         ".github/workflows/ci.yml",
         "src/Presentation/Metro.Api/Controllers/HealthController.cs"
       ],
-      "tests": ["Health endpoint version + GHCR SHA tag verification in cd-dev.yml and cd-prod.yml"],
+      "tests": [],
       "status": "implemented"
     },
     {
-      "requirementId": "CON-DEP-01..05, CON-CI-03..04, NFR-OBS-01..03, NFR-REL-01, NFR-PERF-01, NFR-SEC-03",
-      "sources": ["SRC-12", "SRC-13", "SRC-14", "SRC-15", "SRC-17"],
+      "requirementId": "CON-CI-03",
+      "category": "CON",
+      "sources": ["SRC-14"],
       "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
       "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T02", "PLT-T04"],
       "code": [
-        "infra/bootstrap-vm.sh",
-        "docker-compose.dev.yml",
-        "docker-compose.prod.yml",
-        ".gitleaks.toml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/cd-prod.yml"
+      ],
+      "tests": [],
+      "status": "partial-workflow-ready-github-env-reviewers-pending"
+    },
+    {
+      "requirementId": "CON-CI-04",
+      "category": "CON",
+      "sources": ["SRC-14", "SRC-15"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T02", "PLT-T04", "PLT-T07"],
+      "code": [
         ".github/workflows/cd-dev.yml",
         ".github/workflows/cd-prod.yml"
       ],
-      "tests": ["docker compose config validation"],
-      "status": "partial-awaiting-dei-vms-and-observability"
+      "tests": [],
+      "status": "partial-rollback-scripted-live-demo-pending"
+    },
+    {
+      "requirementId": "CON-TST-01",
+      "category": "CON",
+      "sources": ["SRC-13"],
+      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T01", "PLT-T05", "PLT-T06", "PLT-T08"],
+      "code": [
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Users/UserRolesTests.cs",
+        "tests/Metro.Domain.Tests/Auth/PasswordPolicyTests.cs",
+        "tests/Metro.Application.Tests/Validators/CommandValidatorTests.cs",
+        "tests/Metro.Application.Tests/Users/Handlers/CreateUserHandlerTests.cs"
+      ],
+      "status": "partial-unit-and-static-done-integration-contract-load-pending"
+    },
+    {
+      "requirementId": "CON-PRC-01",
+      "category": "CON",
+      "sources": ["SRC-16"],
+      "adrs": ["docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T03"],
+      "code": [
+        ".github/CODEOWNERS",
+        "AGENTS.md",
+        ".ai/prompts/01-sdd-feature-spec.md",
+        ".ai/prompts/02-sdd-review-and-tdd.md"
+      ],
+      "tests": [],
+      "status": "partial-gates-in-repo-team-signoff-ongoing"
     },
     {
       "requirementId": "CON-PRC-02",
+      "category": "CON",
       "sources": ["SRC-16", "FB-M1"],
       "adrs": ["docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"],
-      "sddFeature": "cross-cutting",
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T03"],
       "code": [
         ".ai/logs/tools/ai-log.mjs",
         ".ai/logs/tools/review.mjs",
         ".ai/logs/tools/report.mjs",
         ".ai/logs/summary.md"
       ],
-      "tests": ["node .ai/logs/tools/report.mjs"],
-      "status": "partial-all-4-members-must-log"
+      "tests": [],
+      "status": "partial-all-5-members-must-log"
+    },
+    {
+      "requirementId": "CON-PRC-03",
+      "category": "CON",
+      "sources": ["SRC-14", "SRC-16"],
+      "adrs": ["docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T03"],
+      "code": [
+        "docs/traceability.json"
+      ],
+      "tests": [],
+      "status": "implemented-71-of-71-requirements-mapped"
     },
     {
       "requirementId": "CON-PRC-04",
+      "category": "CON",
       "sources": ["FB-M1"],
       "adrs": ["docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"],
-      "sddFeature": ".ai/sdd/specs/",
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": ["PLT-T03"],
       "code": [
         ".ai/steering/product.md",
         ".ai/steering/tech-stack.md",
         ".ai/steering/conventions.md",
         ".ai/steering/principles.md",
-        ".ai/sdd/specs/accounts-access/",
-        ".ai/sdd/specs/network-consultation/",
-        ".ai/sdd/specs/network-maintenance/",
-        ".ai/sdd/specs/disruptions/",
-        ".ai/sdd/specs/tickets/",
-        ".ai/sdd/specs/ticket-validation-occupancy/",
-        ".ai/sdd/specs/subscriptions-notifications/",
-        ".ai/sdd/specs/history-reporting/",
-        ".ai/sdd/specs/platform-delivery-observability/"
+        ".ai/sdd/specs/accounts-access/.status",
+        ".ai/sdd/specs/network-consultation/.status",
+        ".ai/sdd/specs/network-maintenance/.status",
+        ".ai/sdd/specs/disruptions/.status",
+        ".ai/sdd/specs/tickets/.status",
+        ".ai/sdd/specs/ticket-validation-occupancy/.status",
+        ".ai/sdd/specs/subscriptions-notifications/.status",
+        ".ai/sdd/specs/history-reporting/.status",
+        ".ai/sdd/specs/platform-delivery-observability/.status"
       ],
-      "tests": ["PL6 review + PL7 working validation baselines for 9/9 SDD folders"],
-      "status": "specified-9-of-9-folders-implementation-in-progress"
+      "tests": [],
+      "status": "partial-9-of-9-folders-drafted-pending-team-signoff"
     }
   ]
 }

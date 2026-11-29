@@ -1,0 +1,10 @@
+feature: history-reporting
+phase: specification-review
+requirements: draft-pending-team-review
+design: draft-pending-team-review
+tasks: ready-with-blocked-items
+review: ai-reviewed-pending-human-signoff
+validation: baseline-not-run
+blocking_questions: Q-02
+updated: 2026-11-29
+notes: Core validation/disruption/ticket history ready after team sign-off; notification history endpoint HIS-T05 blocked by Q-02.

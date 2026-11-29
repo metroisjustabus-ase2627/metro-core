@@ -1,4 +1,4 @@
-# Code Owners — Metro Core (PL8 & T10: enforce independent reviews on critical paths and AI configs)
+# Code Owners — Metro Core (enforce independent reviews on critical paths, CI/CD, and AI configs)
 # Requires branch protection with "Require review from Code Owners" enabled in repository settings.
 
 * @TitanGamer179 @Philipnick @ImaJellyfis @pbgollo @pepeeemv
@@ -13,11 +13,14 @@
 /docker-compose*.yml @TitanGamer179 @Philipnick @pbgollo @pepeeemv
 /infra/ @TitanGamer179 @Philipnick @pbgollo @pepeeemv
 
-# Shared specification, ADRs, SDD artifacts, and agent rule/hook configs (T10 slide 33 hardening)
+# Shared specification, ADRs, traceability, SDD artifacts, and agent rule/hook configs (governance & supply-chain hardening)
 /docs/spec/ @Philipnick @TitanGamer179 @pepeeemv
 /docs/adr/ @Philipnick @TitanGamer179 @pepeeemv
-/.ai/steering/ @Philipnick @TitanGamer179
+/docs/traceability.json @Philipnick @TitanGamer179 @pepeeemv
+/AGENTS.md @Philipnick @TitanGamer179 @pepeeemv
+/CLAUDE.md @Philipnick @TitanGamer179 @pepeeemv
+/.ai/steering/ @Philipnick @TitanGamer179 @pepeeemv
 /.ai/sdd/ @Philipnick @TitanGamer179 @pepeeemv
-/.ai/prompts/ @Philipnick @TitanGamer179
-/.cursor/ @Philipnick @TitanGamer179
-/.claude/ @Philipnick @TitanGamer179
+/.ai/prompts/ @Philipnick @TitanGamer179 @pepeeemv
+/.cursor/ @Philipnick @TitanGamer179 @pepeeemv
+/.claude/ @Philipnick @TitanGamer179 @pepeeemv

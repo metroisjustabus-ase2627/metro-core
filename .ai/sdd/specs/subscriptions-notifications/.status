@@ -1,0 +1,10 @@
+feature: subscriptions-notifications
+phase: specification-review
+requirements: draft-pending-team-review
+design: draft-pending-team-review
+tasks: blocked-pending-q02
+review: ai-reviewed-pending-human-signoff
+validation: baseline-not-run
+blocking_questions: Q-02, Q-03, Q-04
+updated: 2026-11-29
+notes: SUB-T04 and SUB-T05 blocked by Q-02 (subscription ownership boundary); notification filtering rule blocked by Q-03 and Q-04.

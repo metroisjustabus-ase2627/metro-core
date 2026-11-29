@@ -1,31 +1,48 @@
 # Feature Specification — `accounts-access` (`metro-core`)
 
 - **Feature folder:** `.ai/sdd/specs/accounts-access/`
-- **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-ACC-01`, `FR-ACC-02`, `FR-ACC-03`, `NFR-SEC-01`, `NFR-SEC-02`)
+- **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-ACC-01`, `FR-ACC-02`, `FR-ACC-03`, `NFR-SEC-01`, `NFR-SEC-02`; decision `D-06`)
 - **Related ADRs:** `docs/adr/ADR-003-canonical-roles-and-authorization.md`, `docs/adr/ADR-005-specifications-artifacts-vs-prompts.md`
-- **Status:** Reviewed (PL6)
+- **Status:** Base (`ACC-S1..S4`) reviewed and approved; refinements (`F5`–`F9`, `ACC-S5..S7`, `Q-ACC-01`) proposed — pending team review
 
-## 1. Scope and Boundaries
+## 1. Feature Description, User Stories, and Context
 
-This feature governs account creation, authentication (JWT access + refresh tokens), role-based authorization (`Passenger` vs. `Staff`), and resource-ownership enforcement in `metro-core`.
+This feature governs account creation, authentication (JWT access + refresh tokens), canonical role-based authorization (`Passenger` vs. `Staff`), credential protection, and self-account ownership boundaries in `metro-core`.
 
-- **In scope:** Self-registration of `Passenger` accounts (`FR-ACC-01`), JWT authentication and canonical role enforcement (`FR-ACC-02`), staff-only user management endpoints (`NFR-SEC-02`), password hashing (`NFR-SEC-01`), and self-profile retrieval (`/api/v1/users/me`, `FR-ACC-03` foundation).
-- **Out of scope:** Social login / external IdP, staff self-registration (`docs/spec/requirements.md` §7), passenger tickets/subscriptions/notifications ownership (implemented inside the `tickets` and `subscriptions-notifications` feature specs).
+### User Stories
+- **US-ACC-01:** As a **Visitor**, I want to register a `Passenger` account with my e-mail and password, so that I can purchase tickets and manage subscriptions.
+- **US-ACC-02:** As a **Passenger** or **Operational staff** member, I want to authenticate with e-mail and password and receive a role-scoped JWT, so that I can access only the functions permitted for my role.
+- **US-ACC-03:** As **Operational staff**, I want to create and manage `Staff` accounts while preventing passengers or anonymous users from invoking staff operations, so that administrative operations stay protected.
 
-## 2. Requirements (EARS + Origin)
+### Supporting Project Statement Passages (`v1.1`, 2026-11-17)
+- **Technical Description §4 (tickets) [`SRC-04`]:** *"acquire tickets and consult the tickets associated with their account"*.
+- **Technical Description §7 (accounts, subscriptions) [`SRC-07`]:** *"determine which passengers are affected and notify them"*; *"control their subscriptions and notification preferences"*.
+- **Technical Description §8 (operational staff) [`SRC-08`]:** *"maintain network and schedules, manage ticket information and disruptions"*.
+
+### Actors, Inputs, Outputs, and External Dependencies
+- **Actors:** `Visitor` (anonymous self-registration), `Passenger` (authenticated self-service), `Operational staff` (`Staff` role user management).
+- **Inputs:** E-mail, password, optional profile fields (`Name`, `Document`, `Phone`), refresh token, JWT Bearer header.
+- **Outputs:** Created user ID (`201 Created`), JWT access + refresh tokens (`200 OK`), self-profile payload (`GET /api/v1/users/me`), structured English error payloads (`400`, `401`, `403`, `409`, `429`).
+- **External components / interfaces:** `metro-web` (synchronous HTTP/JSON client), `PostgreSQL 16` (`"User"` and refresh-token persistence), SMTP / `IEmailService` (for starter password-recovery flow; see §4).
+
+### Scope and Boundaries
+- **In scope:** Self-registration of `Passenger` accounts (`FR-ACC-01`), JWT authentication, refresh rotation, and canonical role enforcement (`FR-ACC-02`), staff-only user management endpoints (`NFR-SEC-02`), salted password hashing and complexity policy (`NFR-SEC-01`), and self-profile retrieval (`/api/v1/users/me`, `FR-ACC-03` foundation).
+- **Out of scope:** Social login / external IdP, staff self-registration (`docs/spec/requirements.md` §7), passenger tickets/subscriptions/notifications resource ownership (specified inside `tickets` and `subscriptions-notifications`).
+
+## 2. Requirements (EARS + Origin, ISO/IEC/IEEE 29148)
 
 | ID | Statement (EARS) | Source | Origin | Pri |
 | --- | --- | --- | :---: | :---: |
-| `FR-ACC-01` | The system shall let a visitor create a `Passenger` account with e-mail and password (optional profile fields `Name`, `Document`, `Phone`). If an account with the same e-mail already exists, then the system shall reject creation with HTTP `409 Conflict` and an English message. | SRC-07 | S | Must |
-| `FR-ACC-02` | The system shall authenticate active users and assign each account exactly one canonical role: `Passenger` or `Staff`. When an unauthenticated caller or a `Passenger` creates an account, the system shall force the role to `Passenger`; only an authenticated `Staff` user may create or assign `Staff`. | SRC-07, SRC-08 | D + T (D-06, ADR-003) | Must |
-| `FR-ACC-03` | While authenticated as `Passenger`, the system shall restrict account-scoped access to the caller's own identity (`/api/v1/users/me`) and own resources. | SRC-04, SRC-07 | D | Must |
-| `NFR-SEC-01` | The system shall store passwords only as salted hashes generated by an adaptive algorithm (PBKDF2-SHA256) and enforce password complexity (≥8 chars, upper, lower, digit). | SRC-07 | D | Must |
-| `NFR-SEC-02` | Every `Staff` endpoint (`GET/PUT/DELETE /api/v1/users*`) shall require the `Staff` role; anonymous calls shall return `401` and `Passenger` calls shall return `403`. | SRC-08 | D | Must |
+| `FR-ACC-01` | The system shall let a visitor create a `Passenger` account with e-mail and password (optional profile fields `Name`, `Document`, `Phone`). If an account with the same e-mail already exists, then the system shall reject creation with HTTP `409 Conflict` and the English message `"Email is already registered."`. | SRC-07 | S | Must |
+| `FR-ACC-02` | The system shall authenticate active users and assign each account exactly one canonical role: `Passenger` or `Staff`. When an unauthenticated caller or a `Passenger` submits a registration request, the system shall force the role to `Passenger`; only an authenticated `Staff` user may create or assign `Staff`. | SRC-07, SRC-08 | D + T (D-06, ADR-003) | Must |
+| `FR-ACC-03` | While authenticated as `Passenger`, the system shall restrict account-scoped access to the caller's own identity (`GET /api/v1/users/me`) and own resources. | SRC-04, SRC-07 | D | Must |
+| `NFR-SEC-01` | The system shall store passwords only as salted hashes generated by an adaptive algorithm (PBKDF2-SHA256) and enforce password complexity (at least 8 characters, including uppercase, lowercase, and a digit). | SRC-07 | D | Must |
+| `NFR-SEC-02` | Every `Staff` endpoint (`GET/PUT/DELETE /api/v1/users*`) shall require the `Staff` role; anonymous calls shall return `401 Unauthorized` and `Passenger` calls shall return `403 Forbidden`. | SRC-08 | D + T (ADR-003) | Must |
 
 ## 3. Acceptance Scenarios (Given / When / Then)
 
 ```gherkin
-Scenario: ACC-S1 — Visitor registers with email and password only (FR-ACC-01, FR-ACC-02)
+Scenario: ACC-S1 — Visitor registers with email and password only (FR-ACC-01, FR-ACC-02, NFR-SEC-01)
   Given no account exists with email "passenger@example.com"
   When an unauthenticated visitor posts {"email":"passenger@example.com","password":"Secret123!"} to POST /api/v1/users
   Then the response is 201 Created with the new user ID
@@ -61,14 +78,16 @@ Scenario: ACC-S6 — Failed logins are indistinguishable (FR-ACC-02) [proposed, 
 
 Scenario: ACC-S7 — Refresh token rotation (FR-ACC-02) [proposed, pending team review]
   Given a logged-in user holding refresh token R1
-  When she posts R1 to POST /api/v1/login/refresh
-  Then she receives a new access token and a new refresh token R2
+  When the user posts R1 to POST /api/v1/login/refresh
+  Then the user receives a new access token and a new refresh token R2
   And posting R1 again returns 401 Unauthorized
 ```
 
-## 4. Assumptions and Open Questions
+## 4. Assumptions, Team Decisions, and Open Questions
 
-- **Decision (ADR-003):** Legacy database roles (`master`, `client`) are migrated to `Staff` and `Passenger` via EF Core migration `20261124120000_CanonicalUserRoles` and guarded by PostgreSQL constraint `CK_User_Role`.
-- **Open note:** `PasswordRecoveryController` and `Metro.Infrastructure.File` remain from the initial starter template; team must decide before Final Delivery whether to formalize password recovery as a derived requirement or remove unused file storage (`KISS`, `T05`).
-- **Proposed decision (pending team review):** e-mail addresses are compared case-insensitively. They are stored lower-case so the existing unique index on `User.Email` applies (see review F5, F6).
-- **Open question (Q-ACC-01, pending team review):** should Staff hard-delete accounts? `DELETE /api/v1/users/{id}` removes the row; once tickets and validations reference users this would break history (`FR-HIS-02`). Proposed: deactivate only (`IsActive = false`) and disable delete for users with history (review F7).
+| ID | Type | Statement | Reason | Status |
+| --- | --- | --- | --- | --- |
+| `ADR-003` | Decision | Legacy database roles (`master`, `client`) are migrated to `Staff` and `Passenger` via EF Core migration `20261124120000_CanonicalUserRoles` and guarded by PostgreSQL constraint `CK_User_Role`. | Eliminates three-way role vocabulary drift (SDD Rule #1). | Confirmed (`ADR-003`) |
+| `ACC-D1` | Decision | E-mail addresses are compared case-insensitively and normalized to lower-case before persistence so the unique index on `User.Email` rejects case variants (`F5`, `F6`). | Prevents duplicate accounts differing only in casing (`FR-ACC-01`). | Proposed — pending team review |
+| `ACC-N1` | Open Note | `PasswordRecoveryController` and `Metro.Infrastructure.File` remain from the initial starter template; decide before Final Delivery whether to formalize password recovery as a derived requirement or remove unused file storage (KISS). | Avoids undocumented dead code without breaking existing passing tests (`F4`). | Deferred |
+| `Q-ACC-01` | Open Question | Should `Staff` hard-delete accounts via `DELETE /api/v1/users/{id}`? Once tickets and validations reference users, hard-deleting breaks `FR-HIS-02`. Proposed: deactivate only (`IsActive = false`) and block hard delete for users with history (`F7`). | Preserves historical referential integrity (`FR-HIS-02`). | Open (blocks `ACC-T11`) |

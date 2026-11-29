@@ -1,0 +1,10 @@
+feature: platform-delivery-observability
+phase: implementation-and-validation
+requirements: draft-pending-team-review
+design: draft-pending-team-review
+tasks: in-progress
+review: ai-reviewed-pending-human-signoff
+validation: partial
+blocking_questions: none (DEI VMs provisioning external dependency)
+updated: 2026-11-29
+notes: PLT-T01..03 implemented in repo; PLT-T04..08 pending DEI VMs, Blue-Green Nginx proxy, integration job, observability, and NFR-REL-01 client policy.

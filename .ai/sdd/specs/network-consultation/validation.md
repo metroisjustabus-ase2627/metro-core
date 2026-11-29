@@ -1,31 +1,35 @@
-# Validation — `network-consultation` (`metro-core`, PL7 Working Baseline)
+# Validation — `network-consultation`
 
 - **Feature folder:** `.ai/sdd/specs/network-consultation/`
-- **Status:** Specification reviewed (PL6); **implementation and executable tests pending (PL7 Parts 2–4)**.
+- **Status:** Specification drafted & AI-reviewed (pending team sign-off); **implementation and executable tests not yet started (TDD baseline)**.
 
-## Scope and Traceability
+## Scope and traceability
 
-Target acceptance scenarios for PL7 implementation: `NET-S1` through `NET-S5`.
+Selected complete scenario(s) for implementation: `NET-S1` through `NET-S6` (minimum first target: `NET-S2` — trips of a line by service day type).
 
-| Requirement / Scenario | Task | Code Location | Test Identifier | Final Result |
+| Requirement / scenario | Task | Code location | Test identifier | Final result |
 | --- | --- | --- | --- | :---: |
-| `FR-NET-01` (`NET-S1`) | `NET-T01`, `NET-T04`, `NET-T05` | Pending (`Metro.Application/Network/`, `Metro.Infrastructure.PostgreSQL.Dapper/`) | `NET_S1_ListLines_ReturnsActiveLinesWithOrderedStops` (planned) | **Not run (pending implementation)** |
-| `FR-NET-02` (`NET-S2`, `NET-S3`) | `NET-T01..05` | Pending (`ServiceDayResolver`, `NetworkQueryRepository`) | `NET_S2_GetLineTrips_MatchesServiceDayType`, `NET_S3_GetStopTrips_OrderedByArrival` (planned) | **Not run (pending implementation)** |
-| `FR-NET-03` (`NET-S4`, `NET-S5`) | `NET-T01..05` | Pending (`GetScheduledTripDetailHandler`, `TripsController`) | `NET_S4_GetTripDetail_ReturnsOrderedStops`, `NET_S5_InactiveOrBadDate_Returns404Or400` (planned) | **Not run (pending implementation)** |
-| `NFR-AV-01` | `NET-T06` | Pending (`Metro.Integration.Tests`) | `NET_FaultIsolation_BrokerDown_ConsultationSucceeds` (planned) | **Not run (pending implementation)** |
+| `FR-NET-01`, `FR-NET-01.1` (`NET-S1`) | `NET-T01`, `NET-T04`, `NET-T05` | Not implemented yet (`Metro.Application/Network/`, `Metro.Infrastructure.PostgreSQL.Dapper/`) | `NET_S1_ListLines_ReturnsActiveLinesWithOrderedStops` (planned) | **Not run** |
+| `FR-NET-02`, `FR-NET-02.2` (`NET-S2`) | `NET-T01`, `NET-T02` (Blocked), `NET-T03` (Blocked), `NET-T04` (Blocked), `NET-T05` | Not implemented yet (`ServiceDayResolver`, `NetworkQueryRepository`) | `NET_S2_GetLineTrips_MatchesServiceDayType` (planned) | **Blocked** (`NC-D1`, `NC-D2`, `NC-Q2`) |
+| `FR-NET-02.1` (`NET-S3`) | `NET-T01`, `NET-T03` (Blocked), `NET-T04` (Blocked), `NET-T05` | Not implemented yet (`GetStopTripsByDateQuery`, `StopsController`) | `NET_S3_GetStopTrips_OrderedByArrival` (planned) | **Blocked** (`NC-Q1`) |
+| `FR-NET-03`, `FR-NET-03.1` (`NET-S4`, `NET-S5`) | `NET-T01`, `NET-T03` (Blocked), `NET-T04` (Blocked), `NET-T05` | Not implemented yet (`GetScheduledTripDetailHandler`, `TripsController`) | `NET_S4_GetTripDetail_ReturnsOrderedStops`, `NET_S5_InactiveOrBadDate_Returns404Or400` (planned) | **Blocked** (`NC-D1`) |
+| `NFR-AV-01` (`NET-S6`) | `NET-T06` | Not implemented yet (`tests/Metro.Integration.Tests/`) | `NET_S6_BrokerDown_ConsultationSucceeds` (planned) | **Not run** |
 
-## Execution Evidence
+## Execution evidence
 
-Working directory: `metro-core` repository root (`Metro.sln`, .NET 10 SDK).
+Working directory and prerequisites: `metro-core` repository root (`Metro.sln`, .NET 10 SDK, Testcontainers PostgreSQL 16).
 
-- **Initial Red baseline:** *Pending execution in PL7 Part 2* — no production `Network` module exists in `src/` yet; tests will be written and executed first (`NET-T01`) before implementing handlers.
-- **Final Green command:** *Not yet executed* (to be populated after `NET-T01..06`).
+- Initial command: *Not run — pending team sign-off on `NC-D1`, `NC-D2`, `NC-Q1`, `NC-Q2` and creation of `NET-T01` failing tests.*
+  Result: No production `Network` module exists in `src/` yet; no tests executed.
+- Final command(s): *Not run.*
+  Result: Pending TDD implementation and test execution.
 
-## AI Assistance and Human Decisions
+## AI assistance and human decisions
 
-- **Tool/model:** Antigravity agent (PL6 completion of `design.md`, `tasks.md`, `review.md`, and PL7 working `validation.md`).
-- **Human decision:** Strictly separated unexecuted planned tests from real execution evidence (`PL7` Part 4: never claim unrun tests as passing).
+- Tool/model and representative instruction(s): Antigravity (`Gemini 2.5 Pro`) aligned `validation.md` to the standard validation evidence structure and reflected open blocking decisions accurately.
+- Human review and significant decision(s): Pending human team sign-off on `NC-D1`, `NC-D2`, `NC-Q1`, `NC-Q2` before `NET-T01` starts.
+- Artifact refinements, if any: Reconciled `NC-Q2` with `FR-HIS-03` and added `NET-S6` for `NFR-AV-01`.
 
-## Limitations and Reflection
+## Limitations and reflection
 
-- Feature has not been implemented in code yet; this artifact serves as the PL7 Part 1 working baseline ready for TDD implementation.
+- Feature is at the pre-implementation validation-baseline stage; no production code or tests exist yet, and `NET-T02..T04` remain explicitly `Blocked` until the team confirms `NC-D1`, `NC-D2`, `NC-Q1`, and `NC-Q2`.
