@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/tickets/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-TKT-01..06`, `FR-ACC-03`, `NFR-SEC-02`; decision `D-01`, open question `Q-01`)
 - **Related ADRs:** `docs/adr/ADR-002-transactional-outbox-and-idempotency.md`, `docs/adr/ADR-003-canonical-roles-and-authorization.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -86,8 +86,8 @@ Scenario: TKT-S5 — Passenger and anonymous callers cannot manage ticket types 
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `TKT-D1` | Decision | `Ticket` snapshots `TypeNameSnapshot`, `PermittedJourneys`, `ValidityDurationMinutes`, and `ConditionsOfUse` at purchase time. | Editing or withdrawing a `TicketType` (`FR-TKT-01`) must never retroactively alter tickets already issued. | Proposed — pending team review |
+| `TKT-D1` | Decision | `Ticket` snapshots `TypeNameSnapshot`, `PermittedJourneys`, `ValidityDurationMinutes`, and `ConditionsOfUse` at purchase time. | Editing or withdrawing a `TicketType` (`FR-TKT-01`) must never retroactively alter tickets already issued. | Accepted 2026-12-03 (as proposed) |
 | `TKT-D2` | Decision | Unique composite index `UX_Ticket_Owner_IdempotencyKey (OwnerUserId, IdempotencyKey)` enforces `FR-TKT-04` atomically in PostgreSQL (`ADR-002`). | Prevents double issuance under concurrent retries while scoping keys per passenger. | Confirmed (`ADR-002`) |
-| `TKT-D3` | Decision | Cross-passenger access to `GET /api/v1/tickets/{id}` returns `403 Forbidden` (while non-existent ticket IDs return `404 Not Found`). | Eliminates ambiguous `403/404` status codes (`ISO 29148 C3`) and matches `docs/spec/requirements.md` `FR-ACC-03`. | Proposed — pending team review |
-| `TKT-D4` | Decision | Validity duration is stored as positive integer `ValidityDurationMinutes` (not days-only). | Supports short time-based passes (e.g., 60 min, 24 h) as well as multi-day/monthly passes without schema rework. | Proposed — pending team review |
-| `Q-01` | Open Question | Does a ticket's validity window (`ValidFromUtc`, `ExpiresAtUtc`) start at acquisition or at first validation? Proposed in `docs/spec/requirements.md` §8.3: at first validation for time-based unlimited passes (`ValidFromUtc`/`ExpiresAtUtc` set on first use), and at acquisition for journey-based tickets. | Directly impacts `FR-TKT-06` and `FR-VAL-01` (`not_yet_valid` / `expired`). | Open (blocks `TKT-T06`) |
+| `TKT-D3` | Decision | Cross-passenger access to `GET /api/v1/tickets/{id}` returns `403 Forbidden` (while non-existent ticket IDs return `404 Not Found`). | Eliminates ambiguous `403/404` status codes (`ISO 29148 C3`) and matches `docs/spec/requirements.md` `FR-ACC-03`. | Accepted 2026-12-03 (as proposed) |
+| `TKT-D4` | Decision | Validity duration is stored as positive integer `ValidityDurationMinutes` (not days-only). | Supports short time-based passes (e.g., 60 min, 24 h) as well as multi-day/monthly passes without schema rework. | Accepted 2026-12-03 (as proposed) |
+| `Q-01` | Open Question | Does a ticket's validity window (`ValidFromUtc`, `ExpiresAtUtc`) start at acquisition or at first validation? Proposed in `docs/spec/requirements.md` §8.3: at first validation for time-based unlimited passes (`ValidFromUtc`/`ExpiresAtUtc` set on first use), and at acquisition for journey-based tickets. | Directly impacts `FR-TKT-06` and `FR-VAL-01` (`not_yet_valid` / `expired`). | Accepted 2026-12-03: validity starts at first validation for time-based passes, at acquisition for journey-based tickets |

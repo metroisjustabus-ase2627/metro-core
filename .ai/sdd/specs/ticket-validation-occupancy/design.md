@@ -66,10 +66,10 @@ sequenceDiagram
 
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
-| Occupancy concurrency (`FR-OCC-01`) | Atomic PostgreSQL `INSERT ... ON CONFLICT DO UPDATE SET OccupancyCount = OccupancyCount + 1` | EF Core read-modify-write + `RowVersion` optimistic retry loop | Single atomic SQL statement eliminates lost updates and retry complexity under concurrent boardings | Proposed — pending team review |
-| Rejected attempt logging (`VAL-D3`) | Separate `ValidationAttemptLog` table with raw `SubmittedTicketId`/`SubmittedTripTemplateId` (no FK) | Store rejected rows inside `ValidationRecord` or require FK | Keeps `ValidationRecord` strictly accepted-only (`FR-VAL-03`) while logging `unknown_ticket` counts for `FR-HIS-01` | Proposed — pending team review |
-| Full-bus behavior (`VAL-D1`) | Allow validation at `>= 100%`, clamp `AvailableCapacity = max(0, Capacity - Occupancy)` | Reject validation with a 5th `bus_full` code | `FR-VAL-01` defines exactly 4 conditions and `FR-OCC-02` anticipates `occupancy > capacity` | Proposed — pending team review |
-| Validator auth (`VAL-D2`) | `[Authorize("Staff")]` | Anonymous or separate `Validator` role | Prevents passenger/public tampering while staying within canonical 2-role model (`ADR-003`) | Proposed — pending team review |
+| Occupancy concurrency (`FR-OCC-01`) | Atomic PostgreSQL `INSERT ... ON CONFLICT DO UPDATE SET OccupancyCount = OccupancyCount + 1` | EF Core read-modify-write + `RowVersion` optimistic retry loop | Single atomic SQL statement eliminates lost updates and retry complexity under concurrent boardings | Accepted 2026-12-03 |
+| Rejected attempt logging (`VAL-D3`) | Separate `ValidationAttemptLog` table with raw `SubmittedTicketId`/`SubmittedTripTemplateId` (no FK) | Store rejected rows inside `ValidationRecord` or require FK | Keeps `ValidationRecord` strictly accepted-only (`FR-VAL-03`) while logging `unknown_ticket` counts for `FR-HIS-01` | Accepted 2026-12-03 |
+| Full-bus behavior (`VAL-D1`) | Allow validation at `>= 100%`, clamp `AvailableCapacity = max(0, Capacity - Occupancy)` | Reject validation with a 5th `bus_full` code | `FR-VAL-01` defines exactly 4 conditions and `FR-OCC-02` anticipates `occupancy > capacity` | Accepted 2026-12-03 |
+| Validator auth (`VAL-D2`) | `[Authorize("Staff")]` | Anonymous or separate `Validator` role | Prevents passenger/public tampering while staying within canonical 2-role model (`ADR-003`) | Accepted 2026-12-03 |
 | Pass first-use activation (`Q-01`) | Deferred to `VAL-T06` once team confirms `Q-01` | Hardcode activation on first use now | Avoids silently deciding unresolved open questions before team sign-off | Unresolved (`Q-01`, blocks `VAL-T06`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations

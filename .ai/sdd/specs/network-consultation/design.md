@@ -68,7 +68,7 @@ sequenceDiagram
 
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
-| Scheduled trip representation (`NC-D1`) | Computed on read from `(ScheduledTripTemplate, DateOnly)` | Pre-generate concrete `ScheduledTrip` rows via daily cron job | Eliminates batch job failure modes and keeps timetable updates atomic; cross-feature key is `(tripTemplateId, date)` | Proposed — pending team confirmation |
+| Scheduled trip representation (`NC-D1`) | Computed on read from `(ScheduledTripTemplate, DateOnly)` | Pre-generate concrete `ScheduledTrip` rows via daily cron job | Eliminates batch job failure modes and keeps timetable updates atomic; cross-feature key is `(tripTemplateId, date)` | Accepted 2026-12-03 |
 | Read query technology | Dapper explicit SQL (`INetworkQueryRepository`) | EF Core `AsNoTracking()` queries | Enforces Principle #5 and supports sub-500 ms p95 latency (`NFR-PERF-01`) without write-model tracking overhead | Confirmed (`.ai/steering/principles.md`) |
 | Holiday calendar (`NC-D2` vs `A-01`) | 3-value `ServiceDayType` (`Weekday`, `Saturday`, `Sunday`) | 4th `Holiday` enum + holiday date table | Simpler MVP; team must confirm whether Portuguese holidays require `Holiday` enum before `NET-T02` | Unresolved (`NC-D2`) |
 | Past dates (`NC-Q2`) | Accept valid past dates; resolve effective schedule version once `HIS-T02` lands | Return `400 Bad Request` for past dates | Returning `400` would contradict `FR-HIS-03` historical trip consultation | Unresolved (`NC-Q2`) |

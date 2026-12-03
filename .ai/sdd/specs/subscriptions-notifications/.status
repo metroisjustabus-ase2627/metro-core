@@ -1,10 +1,10 @@
 feature: subscriptions-notifications
-phase: specification-review
-requirements: draft-pending-team-review
-design: draft-pending-team-review
-tasks: blocked-pending-q02
-review: ai-reviewed-pending-human-signoff
+phase: ready-for-implementation
+requirements: approved
+design: approved
+tasks: ready
+review: human-signed-off-2026-12-03
 validation: baseline-not-run
-blocking_questions: Q-02, Q-03, Q-04
-updated: 2026-11-29
-notes: SUB-T04 and SUB-T05 blocked by Q-02 (subscription ownership boundary); notification filtering rule blocked by Q-03 and Q-04.
+blocking_questions: none
+updated: 2026-12-03
+notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). No blocked tasks. Next step: write the failing tests (TDD baseline) listed first in tasks.md, record them in validation.md, then implement.

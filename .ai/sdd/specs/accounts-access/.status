@@ -1,10 +1,10 @@
 feature: accounts-access
 phase: implementation-and-validation
-requirements: approved-base-pending-f5-f9
-design: approved-base-pending-f5-f9
+requirements: approved
+design: approved
 tasks: in-progress
-review: reviewed-base-pending-f5-f9-human-signoff
+review: human-signed-off-2026-12-03
 validation: partial
-blocking_questions: Q-ACC-01
-updated: 2026-11-29
-notes: ACC-T01..06 done; ACC-T07..10 pending integration/TDD; ACC-T11 blocked by Q-ACC-01.
+blocking_questions: none
+updated: 2026-12-03
+notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). ACC-T01..06 done; ACC-T07..11 pending (integration tests first, TDD).

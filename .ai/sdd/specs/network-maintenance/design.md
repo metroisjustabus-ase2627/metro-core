@@ -60,8 +60,8 @@ sequenceDiagram
 
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
-| Deactivation (`OPS-D1`) | Soft deactivation (`IsActive = false`) | Physical `DELETE` rows | Hard delete breaks foreign keys in historical disruptions, validations, and schedules (`FR-HIS-02`, `FR-HIS-03`) | Proposed — pending team review |
-| Stop time monotonicity (`OPS-D2`) | Strictly increasing (`t[i] > t[i-1]`) | Non-decreasing (`>=`) | Two distinct bus stops cannot be reached in 0 minutes; matches `FR-OPS-03` ("times do not increase") | Proposed — pending team review |
+| Deactivation (`OPS-D1`) | Soft deactivation (`IsActive = false`) | Physical `DELETE` rows | Hard delete breaks foreign keys in historical disruptions, validations, and schedules (`FR-HIS-02`, `FR-HIS-03`) | Accepted 2026-12-03 |
+| Stop time monotonicity (`OPS-D2`) | Strictly increasing (`t[i] > t[i-1]`) | Non-decreasing (`>=`) | Two distinct bus stops cannot be reached in 0 minutes; matches `FR-OPS-03` ("times do not increase") | Accepted 2026-12-03 |
 | Capacity default (`OPS-A1`) | Mandatory `DefaultCapacity > 0` on line creation | Nullable default falling back to constant `50` | Avoids silent magic numbers on trip capacity reports (`FR-OCC-02`) | Unresolved (`OPS-A1`, blocks `OPS-T04`) |
 | Holiday day type (`NC-D2` vs `A-01`) | Align enum with `network-consultation` (`Weekday`, `Saturday`, `Sunday`, optional `Holiday`) | Independent enum in maintenance | Must share one canonical `ServiceDayType` enum in `Metro.Domain` | Unresolved (`NC-D2`, blocks `OPS-T02`) |
 

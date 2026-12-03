@@ -68,10 +68,10 @@ sequenceDiagram
 
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
-| Snapshot on `Ticket` (`TKT-D1`) | Copy `TypeName`, `ValidityDurationMinutes`, `PermittedJourneys`, `ConditionsOfUse` at purchase | Join live `TicketType` row on every read/validation | Editing/withdrawing a `TicketType` would retroactively corrupt existing passengers' tickets (`FR-TKT-01`) | Proposed — pending team review |
+| Snapshot on `Ticket` (`TKT-D1`) | Copy `TypeName`, `ValidityDurationMinutes`, `PermittedJourneys`, `ConditionsOfUse` at purchase | Join live `TicketType` row on every read/validation | Editing/withdrawing a `TicketType` would retroactively corrupt existing passengers' tickets (`FR-TKT-01`) | Accepted 2026-12-03 |
 | Idempotency enforcement (`TKT-D2`) | DB unique index `(OwnerUserId, IdempotencyKey)` + SQLSTATE `23505` catch | In-memory cache or check-then-insert only | In-memory cache loses state on restart; check-then-insert fails under concurrent double-clicks | Confirmed (`ADR-002`) |
-| Duration granularity (`TKT-D4`) | `ValidityDurationMinutes` (`int > 0`) | `ValidityDurationDays` (`int`) | Supports hourly, 24-hour, and 30-day passes without restricting catalog | Proposed — pending team review |
-| Cross-passenger lookup (`TKT-D3`) | `403 Forbidden` when ticket exists for another owner; `404` when non-existent | `404 Not Found` for both | Deterministic HTTP contract (`ISO 29148 C3`) aligned with `FR-ACC-03` tests | Proposed — pending team review |
+| Duration granularity (`TKT-D4`) | `ValidityDurationMinutes` (`int > 0`) | `ValidityDurationDays` (`int`) | Supports hourly, 24-hour, and 30-day passes without restricting catalog | Accepted 2026-12-03 |
+| Cross-passenger lookup (`TKT-D3`) | `403 Forbidden` when ticket exists for another owner; `404` when non-existent | `404 Not Found` for both | Deterministic HTTP contract (`ISO 29148 C3`) aligned with `FR-ACC-03` tests | Accepted 2026-12-03 |
 | Validity start (`Q-01`) | Nullable `ActivatedAtUtc`, `ValidFromUtc`, `ExpiresAtUtc` on `Ticket` | Always compute `ExpiresAtUtc = PurchasedAtUtc + Duration` | Awaits team decision on `Q-01` (acquisition vs first validation for time-based passes) | Unresolved (`Q-01`, blocks `TKT-T06`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations

@@ -54,8 +54,8 @@ sequenceDiagram
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
 | Event durability (`FR-OPS-04`, `ADR-002`) | Transactional Outbox in PostgreSQL (`OutboxMessage` in same UoW TX) | Direct RabbitMQ publish inside handler | Direct publish loses events on crash or fails staff writes when RabbitMQ is down (`NFR-CON-01`, `NFR-AV-01`) | Confirmed (`ADR-002`) |
-| Multi-stop diversions (`DIS-D1`) | `DisruptionAffectedStop` child table (`StopIds[]`) | Single nullable `TargetStopId` column | `FR-NET-04` requires *"skipped stops marked"* (plural) and matches `DisruptionChangedEventV1.StopIds[]` | Proposed — pending team review |
-| Delay precedence (`DIS-D2`) | Most specific scope (`Trip > Stop > Line > PeriodOnLine`), `max()` on ties | Sum all overlapping delays | Summing a line-wide delay and a trip-specific update of the same incident double-counts delay minutes | Proposed — pending team review |
+| Multi-stop diversions (`DIS-D1`) | `DisruptionAffectedStop` child table (`StopIds[]`) | Single nullable `TargetStopId` column | `FR-NET-04` requires *"skipped stops marked"* (plural) and matches `DisruptionChangedEventV1.StopIds[]` | Accepted 2026-12-03 |
+| Delay precedence (`DIS-D2`) | Most specific scope (`Trip > Stop > Line > PeriodOnLine`), `max()` on ties | Sum all overlapping delays | Summing a line-wide delay and a trip-specific update of the same incident double-counts delay minutes | Accepted 2026-12-03 |
 | Notification filter thresholds (`Q-03`, `Q-04`) | Include `ChangeKind`, `DelayDeltaMinutes`, and affected horizon metadata in outbox payload | Hardcode 5-min / 7-day drop in core before confirmation | Keeps core schema stable while `DIS-T07` awaits team confirmation on `Q-03` and `Q-04` | Unresolved (`Q-03`, `Q-04`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations

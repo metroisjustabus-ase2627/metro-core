@@ -1,7 +1,7 @@
 # Validation — `subscriptions-notifications`
 
 - **Feature folder:** `.ai/sdd/specs/subscriptions-notifications/`
-- **Status:** Specification drafted & AI-reviewed (pending team sign-off and `Q-02` resolution); **implementation and executable tests not yet started (TDD baseline)**.
+- **Status:** Specification drafted & AI-reviewed (team sign-off 2026-12-03, `Q-02` accepted; see `.ai/sdd/decision-log.md`); **implementation and executable tests not yet started (TDD baseline)**.
 
 ## Scope and traceability
 
@@ -9,19 +9,19 @@ Selected complete scenario(s) for implementation: `SUB-S1` through `SUB-S6` (min
 
 | Requirement / scenario | Task | Code location | Test identifier | Final result |
 | --- | --- | --- | --- | :---: |
-| `FR-SUB-03`, `FR-SUB-04` (`SUB-S1`) | `SUB-T01`, `SUB-T05` (Blocked) | Not implemented yet (`Metro.Notifications`) | `SUB_S1_DisruptionEvent_NotifiesOnlyMatchingSubscribers` (planned) | **Blocked** (`Q-02`, `Q-03`, `Q-04`) |
-| `FR-SUB-06`, `NFR-REL-02` (`SUB-S2`) | `SUB-T01`, `SUB-T05` (Blocked) | Not implemented yet (`ProcessedMessages`, `EventConsumer`) | `SUB_S2_DuplicateDeliveryAndOverlap_NotifiesOnce` (planned) | **Blocked** (`Q-02`) |
+| `FR-SUB-03`, `FR-SUB-04` (`SUB-S1`) | `SUB-T01`, `SUB-T05` | Not implemented yet (`Metro.Notifications`) | `SUB_S1_DisruptionEvent_NotifiesOnlyMatchingSubscribers` (planned) | **Not run** |
+| `FR-SUB-06`, `NFR-REL-02` (`SUB-S2`) | `SUB-T01`, `SUB-T05` | Not implemented yet (`ProcessedMessages`, `EventConsumer`) | `SUB_S2_DuplicateDeliveryAndOverlap_NotifiesOnce` (planned) | **Not run** |
 | `NFR-AV-01`, `NFR-REL-03`, `NFR-CON-01`, `NFR-PERF-02` (`SUB-S3`) | `SUB-T03`, `SUB-T06` | Not implemented yet (`OutboxRelay`, `tests/Metro.Integration.Tests/`) | `SUB_S3_BrokerAndNotificationsDown_CoreWorksAndRecovers` (planned) | **Not run** |
-| `FR-SUB-01`, `FR-SUB-02` (`SUB-S4`) | `SUB-T01`, `SUB-T04` (Blocked), `SUB-T05` (Blocked) | Not implemented yet (`Metro.Notifications`) | `SUB_S4_CreateListDeleteSubscription_StopsNotifications` (planned) | **Blocked** (`Q-02`) |
-| `FR-SUB-05`, `FR-ACC-03` (`SUB-S5`) | `SUB-T01`, `SUB-T04` (Blocked), `SUB-T05` (Blocked) | Not implemented yet (`Metro.Notifications`) | `SUB_S5_InboxOrderMarkReadAndOwnership403` (planned) | **Blocked** (`Q-02`) |
+| `FR-SUB-01`, `FR-SUB-02` (`SUB-S4`) | `SUB-T01`, `SUB-T04`, `SUB-T05` | Not implemented yet (`Metro.Notifications`) | `SUB_S4_CreateListDeleteSubscription_StopsNotifications` (planned) | **Not run** |
+| `FR-SUB-05`, `FR-ACC-03` (`SUB-S5`) | `SUB-T01`, `SUB-T04`, `SUB-T05` | Not implemented yet (`Metro.Notifications`) | `SUB_S5_InboxOrderMarkReadAndOwnership403` (planned) | **Not run** |
 | `NFR-AV-02` (`SUB-S6`) | `SUB-T06` | Not implemented yet (`metro-web` + compose) | `SUB_S6_NotificationsDown_WebDegradesGracefully` (planned) | **Not run** |
-| `CON-ARC-01..05` | `SUB-T02`, `SUB-T03`, `SUB-T04` (Blocked) | `docs/adr/ADR-001..002.md` done; `Metro.Messaging.Contracts` & `Metro.Notifications` pending | Contract tests + container inspection | **Blocked** (`Q-02`) |
+| `CON-ARC-01..05` | `SUB-T02`, `SUB-T03`, `SUB-T04` | `docs/adr/ADR-001..002.md` done; `Metro.Messaging.Contracts` & `Metro.Notifications` pending | Contract tests + container inspection | **Not run** |
 
 ## Execution evidence
 
 Working directory and prerequisites: `metro-core` repository root (`Metro.sln`, .NET 10 SDK, Docker Compose with PostgreSQL 16 + RabbitMQ).
 
-- Initial command: *Not run — `SUB-T04`/`SUB-T05` blocked on team confirmation of `Q-02` (`Metro.Notifications` ownership of subscriptions/notifications) and creation of `SUB-T01` failing tests.*
+- Initial command: *Not run — `SUB-T04`/`SUB-T05` blocked until the 2026-12-03 sign-off of `Q-02` (`Metro.Notifications` ownership of subscriptions/notifications) and creation of `SUB-T01` failing tests.*
   Result: Neither `src/Shared/Metro.Messaging.Contracts` nor `src/Notifications/Metro.Notifications` exists yet; no tests executed.
 - Final command(s): *Not run.*
   Result: Pending `Q-02` resolution and TDD implementation/execution.

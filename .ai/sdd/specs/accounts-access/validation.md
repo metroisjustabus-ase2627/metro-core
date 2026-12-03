@@ -10,7 +10,7 @@ Selected complete scenario(s):
 - `ACC-S2`: Duplicate e-mail returns `409 Conflict` with English message (`FR-ACC-01`).
 - `ACC-S3`: Canonical roles (`Passenger`, `Staff`) accepted; legacy/invalid roles rejected (`FR-ACC-02`, `ADR-003`).
 - `ACC-S4`: Self-registration enforces `Passenger` unless caller holds `Staff` (`FR-ACC-02`, `NFR-SEC-02`).
-- Proposed / remaining scenarios: `ACC-S5` (case-insensitive duplicate e-mail), `ACC-S6` (uniform failed login), `ACC-S7` (refresh token rotation) — tracked under `ACC-T08..T10`; `ACC-T11` blocked by `Q-ACC-01`.
+- Proposed / remaining scenarios: `ACC-S5` (case-insensitive duplicate e-mail), `ACC-S6` (uniform failed login), `ACC-S7` (refresh token rotation) — tracked under `ACC-T08..T10`; `ACC-T11` unblocked 2026-12-03 (`Q-ACC-01` accepted).
 
 | Requirement / scenario | Task | Code location | Test identifier | Final result |
 | --- | --- | --- | --- | :---: |
@@ -20,7 +20,7 @@ Selected complete scenario(s):
 | `FR-ACC-02` (`ACC-S3`) | `ACC-T01`, `ACC-T05` | `UserRoles.cs`, `CreateUserCommandValidator.cs`, `UpdateUserCommandValidator.cs` | `UserRolesTests.IsValid_WhenCanonicalRole_ReturnsTrue`, `UserRolesTests.IsValid_WhenLegacyOrUnknownRole_ReturnsFalse`, `CommandValidatorTests.CreateUserCommand_WhenRoleInvalid_HasError` | **Pass** (unit, 2026-11-24) |
 | `FR-ACC-02` (DB `CK_User_Role`) | `ACC-T02`, `ACC-T07` | `UserMap.cs`, `20261124120000_CanonicalUserRoles.cs`, `PostgreSQLInitializer.cs` | Compilation check passes; live PostgreSQL integration test tracked in `ACC-T07` | **Not run** (live DB test pending) |
 | `FR-ACC-02` (`ACC-S6`, `ACC-S7`) | `ACC-T08` | `LoginHandler.cs`, `RefreshTokenHandler.cs` | `LoginHandlerTests.*`, `RefreshTokenHandlerTests.*` (unit); HTTP integration pending (`ACC-T08`) | **Pass** (unit) / **Not run** (HTTP integration) |
-| `FR-ACC-02`, `FR-HIS-02` (`Q-ACC-01`) | `ACC-T11` | `UserController.cs`, `DeleteUserHandler.cs` | Pending team decision on `Q-ACC-01` | **Blocked** |
+| `FR-ACC-02`, `FR-HIS-02` (`Q-ACC-01`) | `ACC-T11` | `UserController.cs`, `DeleteUserHandler.cs` | Not implemented yet | **Not run** |
 | `FR-ACC-03` | `ACC-T04`, `ACC-T07` | `UserController.cs` (`GET /api/v1/users/me`) | HTTP self-profile & ownership integration test (`ACC-T07`) | **Not run** |
 | `NFR-SEC-01` | `ACC-T01`, `ACC-T05` | `PasswordPolicy.cs`, `PasswordService.cs` | `PasswordPolicyTests.*` (12 cases) | **Pass** (unit, 2026-11-24) |
 | `NFR-SEC-02` (`ACC-S4`) | `ACC-T04`, `ACC-T07` | `Program.cs`, `UserController.cs` | Unit coverage on `UserRoles` + validators; full HTTP `403`/`401` matrix pending in `ACC-T07` | **Not run** (HTTP integration pending) |
@@ -57,5 +57,5 @@ Working directory and prerequisites: `metro-core` repository root (`Metro.sln`, 
 
 ## Limitations and reflection
 
-- `ACC-T07` and `ACC-T08` (HTTP + live Testcontainers PostgreSQL integration tests exercising `CK_User_Role`, `403 Forbidden` staff matrix, `ACC-S5..S7`) remain **Not run**; unit tests alone rely on mocked repositories and do not prove live DB or HTTP middleware behavior. `ACC-T11` remains **Blocked** by `Q-ACC-01`.
+- `ACC-T07` and `ACC-T08` (HTTP + live Testcontainers PostgreSQL integration tests exercising `CK_User_Role`, `403 Forbidden` staff matrix, `ACC-S5..S7`) remain **Not run**; unit tests alone rely on mocked repositories and do not prove live DB or HTTP middleware behavior. `ACC-T11` was blocked until the 2026-12-03 sign-off by `Q-ACC-01`.
 - Having explicit SDD specification artifacts exposed three spec-vs-code defects (roles, required PII fields, Portuguese error text) that legacy unit tests missed because those tests asserted the outdated starter-template behavior.

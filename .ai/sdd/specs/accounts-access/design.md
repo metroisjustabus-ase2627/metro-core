@@ -64,9 +64,9 @@ sequenceDiagram
 | --- | --- | --- | --- | --- |
 | Role vocabulary | Canonical `Passenger` / `Staff` across domain, JWT, API, DB `CHECK` (`ADR-003`) | Keep legacy `master`/`client` in DB and map in API/UI | Prevents spec-vs-code drift and AI hallucination (SDD Rule #1) | Confirmed (`ADR-003`) |
 | Password hashing | PBKDF2-SHA256 via `PasswordService` (`NFR-SEC-01`) | Plain SHA-256 or external IdP (OAuth/OIDC) | Adaptive salted hashing satisfies `NFR-SEC-01`; external IdP is out of scope (§7) | Confirmed |
-| Case-insensitive e-mail (`F5`) | Normalize `Email` to lower-case in handlers + data migration | PostgreSQL `citext` extension | Zero extra DB extension dependency; leverages existing unique index on `User.Email` | Proposed — pending team review (`ACC-T09`) |
-| Concurrent duplicate insert (`F6`) | Catch PostgreSQL `23505` in `CreateUserHandler` -> `409 Conflict` | Rely only on `GetByEmail` pre-check | Pre-check + insert has race window returning `500` under concurrent registration | Proposed — pending team review (`ACC-T10`) |
-| Account deletion (`Q-ACC-01`) | Pending team decision (proposed: soft-deactivate `IsActive = false`) | Physical `DELETE` row | Hard delete breaks `FR-HIS-02` once tickets/validations reference users | Unresolved (blocks `ACC-T11`) |
+| Case-insensitive e-mail (`F5`) | Normalize `Email` to lower-case in handlers + data migration | PostgreSQL `citext` extension | Zero extra DB extension dependency; leverages existing unique index on `User.Email` | Accepted 2026-12-03 (`ACC-T09`) |
+| Concurrent duplicate insert (`F6`) | Catch PostgreSQL `23505` in `CreateUserHandler` -> `409 Conflict` | Rely only on `GetByEmail` pre-check | Pre-check + insert has race window returning `500` under concurrent registration | Accepted 2026-12-03 (`ACC-T10`) |
+| Account deletion (`Q-ACC-01`) | Soft-deactivate `IsActive = false` (`Q-ACC-01` accepted 2026-12-03) | Physical `DELETE` row | Hard delete breaks `FR-HIS-02` once tickets/validations reference users | Unresolved (blocks `ACC-T11`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations
 

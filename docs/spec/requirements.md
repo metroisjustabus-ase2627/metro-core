@@ -1,6 +1,6 @@
 # MetroIsJustABus – Requirements Specification v2
 
-Version 2 · 9 November 2026 · Status: draft. Team decisions D-01 to D-08 (section 8) still need team confirmation.
+Version 2 · 9 November 2026 · Status: approved. Team decisions D-01 to D-08 and answers Q-01 to Q-04 (section 8) confirmed on 2026-12-03.
 
 ## 1. Purpose and method
 
@@ -288,7 +288,7 @@ The items below will not be built. Agents must not implement them, and any requi
 
 ## 8. Assumptions, team decisions and open questions
 
-Where the statement is silent, the team decides and gives a reason. These are proposals until the team confirms them. Open questions block only the requirements listed next to them.
+Where the statement is silent, the team decides and gives a reason. All decisions and answers below were confirmed by the team on 2026-12-03 (record: `.ai/sdd/decision-log.md`).
 
 ### 8.1 Team decisions
 
@@ -307,14 +307,14 @@ Where the statement is silent, the team decides and gives a reason. These are pr
 
 | ID | Assumption | Affects |
 | --- | --- | --- |
-| A-01 | Service day types are weekdays, Saturday, and Sunday or holiday. | FR-NET-02, FR-OPS-02 |
+| A-01 | Service day types are weekdays, Saturday and Sunday; a public holiday uses the schedule of its calendar day (NC-D2, confirmed 2026-12-03). | FR-NET-02, FR-OPS-02 |
 | A-02 | No data exists on passengers leaving the bus, so occupancy counts boardings and is an upper bound of the people on board. | FR-OCC-01..03 |
 | A-03 | One vehicle serves each trip, so capacity belongs to the trip. | FR-OCC-04 |
 | A-04 | All times are in one time zone (Europe/Lisbon). | FR-NET-02, FR-VAL-01 |
 
-### 8.3 Open questions
+### 8.3 Open questions (answered 2026-12-03)
 
-| ID | Question | Proposed answer | Blocks |
+| ID | Question | Answer (accepted 2026-12-03) | Blocked until then |
 | --- | --- | --- | --- |
 | Q-01 | Does a ticket's validity period start at acquisition or at first validation? | At first validation for time-based passes, at acquisition for journey-based tickets. | FR-VAL-01, FR-TKT-06 |
 | Q-02 | Which component owns subscriptions and decides who is affected? The v1 document says the core manages subscriptions (§4.2) but that notifications chooses the recipients (§4.3). | Move subscriptions and preferences into the notification component; core events carry the affected line, stop and trip IDs. To be settled in the design. | FR-SUB-01..06, FR-OPS-04 |

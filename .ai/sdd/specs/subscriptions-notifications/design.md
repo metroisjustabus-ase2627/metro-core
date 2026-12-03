@@ -61,7 +61,7 @@ sequenceDiagram
 | --- | --- | --- | --- | --- |
 | Subscription ownership (`Q-02`) | `Metro.Notifications` owns subscriptions/notifications in own schema + exposes HTTP endpoints | Keep subscriptions in `metro-core` and query core over HTTP/DB from `Metro.Notifications` | Avoids shared-DB coupling and synchronous callback failures during core/notification outages (`CON-ARC-02`, `NFR-AV-01`) | Unresolved (`Q-02`, blocks `SUB-T04`, `SUB-T05`) |
 | Async transport (`ADR-001`) | `RabbitMQ` durable topic exchange + Transactional Outbox | Synchronous HTTP webhook `core -> notifications` | Eliminates temporal coupling and prevents notification outages from blocking core writes (`NFR-AV-01`) | Confirmed (`ADR-001`, `ADR-002`) |
-| Authentication in `Metro.Notifications` (`SUB-D1`) | Stateless shared JWT validation (`Authentication:JWT`) | Token introspection HTTP call to `metro-core` | Prevents cascading runtime dependency between services | Proposed — pending team review |
+| Authentication in `Metro.Notifications` (`SUB-D1`) | Stateless shared JWT validation (`Authentication:JWT`) | Token introspection HTTP call to `metro-core` | Prevents cascading runtime dependency between services | Accepted 2026-12-03 |
 | Notification suppression (`Q-03`, `Q-04`) | Configurable policy inside `EventConsumerBackgroundService` | Hardcode 5-min / 7-day rule before team sign-off | Avoids silently deciding open questions before team sign-off | Unresolved (`Q-03`, `Q-04`) |
 
 ## 4. Failure Handling, Security, and Consistency Considerations

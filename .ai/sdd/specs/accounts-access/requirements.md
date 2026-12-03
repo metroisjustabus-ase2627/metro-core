@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/accounts-access/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-ACC-01`, `FR-ACC-02`, `FR-ACC-03`, `NFR-SEC-01`, `NFR-SEC-02`; decision `D-06`)
 - **Related ADRs:** `docs/adr/ADR-003-canonical-roles-and-authorization.md`, `docs/adr/ADR-005-specifications-artifacts-vs-prompts.md`
-- **Status:** Base (`ACC-S1..S4`) reviewed and approved; refinements (`F5`–`F9`, `ACC-S5..S7`, `Q-ACC-01`) proposed — pending team review
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -64,19 +64,19 @@ Scenario: ACC-S4 — Self-registration cannot escalate privileges to Staff (FR-A
   When UserController.Create processes the request
   Then command.Role is overwritten to "Passenger" before dispatching to CreateUserHandler
 
-Scenario: ACC-S5 — Duplicate e-mail with different letter case is rejected (FR-ACC-01) [proposed, pending team review]
+Scenario: ACC-S5 — Duplicate e-mail with different letter case is rejected (FR-ACC-01)
   Given an account already exists with email "passenger@example.com"
   When a caller submits POST /api/v1/users with email "Passenger@Example.com"
   Then the response is 409 Conflict with message "Email is already registered."
   And no second user row is inserted
 
-Scenario: ACC-S6 — Failed logins are indistinguishable (FR-ACC-02) [proposed, pending team review]
+Scenario: ACC-S6 — Failed logins are indistinguishable (FR-ACC-02)
   Given an active account "passenger@example.com" and an inactive account "old@example.com"
   When a caller posts to POST /api/v1/login with an unknown e-mail, or with a wrong password, or with the inactive account
   Then each response is 401 Unauthorized with the same body
   And no refresh token is stored
 
-Scenario: ACC-S7 — Refresh token rotation (FR-ACC-02) [proposed, pending team review]
+Scenario: ACC-S7 — Refresh token rotation (FR-ACC-02)
   Given a logged-in user holding refresh token R1
   When the user posts R1 to POST /api/v1/login/refresh
   Then the user receives a new access token and a new refresh token R2
@@ -88,6 +88,6 @@ Scenario: ACC-S7 — Refresh token rotation (FR-ACC-02) [proposed, pending team 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
 | `ADR-003` | Decision | Legacy database roles (`master`, `client`) are migrated to `Staff` and `Passenger` via EF Core migration `20261124120000_CanonicalUserRoles` and guarded by PostgreSQL constraint `CK_User_Role`. | Eliminates three-way role vocabulary drift (SDD Rule #1). | Confirmed (`ADR-003`) |
-| `ACC-D1` | Decision | E-mail addresses are compared case-insensitively and normalized to lower-case before persistence so the unique index on `User.Email` rejects case variants (`F5`, `F6`). | Prevents duplicate accounts differing only in casing (`FR-ACC-01`). | Proposed — pending team review |
+| `ACC-D1` | Decision | E-mail addresses are compared case-insensitively and normalized to lower-case before persistence so the unique index on `User.Email` rejects case variants (`F5`, `F6`). | Prevents duplicate accounts differing only in casing (`FR-ACC-01`). | Accepted 2026-12-03 (as proposed) |
 | `ACC-N1` | Open Note | `PasswordRecoveryController` and `Metro.Infrastructure.File` remain from the initial starter template; decide before Final Delivery whether to formalize password recovery as a derived requirement or remove unused file storage (KISS). | Avoids undocumented dead code without breaking existing passing tests (`F4`). | Deferred |
-| `Q-ACC-01` | Open Question | Should `Staff` hard-delete accounts via `DELETE /api/v1/users/{id}`? Once tickets and validations reference users, hard-deleting breaks `FR-HIS-02`. Proposed: deactivate only (`IsActive = false`) and block hard delete for users with history (`F7`). | Preserves historical referential integrity (`FR-HIS-02`). | Open (blocks `ACC-T11`) |
+| `Q-ACC-01` | Open Question | Should `Staff` hard-delete accounts via `DELETE /api/v1/users/{id}`? Once tickets and validations reference users, hard-deleting breaks `FR-HIS-02`. Proposed: deactivate only (`IsActive = false`) and block hard delete for users with history (`F7`). | Preserves historical referential integrity (`FR-HIS-02`). | Accepted 2026-12-03: deactivate only; hard delete blocked for users with history |

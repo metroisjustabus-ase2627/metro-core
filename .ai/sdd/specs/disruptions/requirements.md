@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/disruptions/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-DIS-01`, `FR-DIS-02`, `FR-DIS-03`, `FR-NET-04`, `FR-OPS-04`, `NFR-SEC-02`; assumption `A-04`; open questions `Q-03`, `Q-04`)
 - **Related ADRs:** `docs/adr/ADR-001-distributed-architecture-and-communication.md`, `docs/adr/ADR-002-transactional-outbox-and-idempotency.md`, `docs/adr/ADR-003-canonical-roles-and-authorization.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -92,7 +92,7 @@ Scenario: DIS-S6 — Passenger and anonymous callers cannot mutate disruptions (
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
 | `A-04` | Assumption | Intervals are stored and exchanged in ISO-8601 UTC (`timestamptz`) and evaluated against scheduled local times in `Europe/Lisbon`. | Prevents DST and timezone-offset bugs while matching v2 `A-04`. | From v2 |
-| `DIS-D1` | Decision | `Diversion` supports one or more `AffectedStopIds[]` and marks each listed stop `IsSkipped = true` in trip consultation (`FR-NET-04`). | Satisfies plural *"skipped stops marked"* (`FR-NET-04`) without inventing dynamic rerouting (out of scope §7). | Proposed — pending team review |
-| `DIS-D2` | Decision | When multiple active `Delay` disruptions overlap a trip, precedence is most specific scope (`Trip` > `Stop` > `Line` > `PeriodOnLine`), taking `max(DelayMinutes)` among ties at the same scope. | Prevents ambiguous delay stacking vs overriding (`review.md` F3). | Proposed — pending team review |
-| `Q-03` | Open Question | Should every disruption update notify passengers, or only creation, delay delta `>= 5` min, and closing? | Defined in `docs/spec/requirements.md` §8.3; `metro-core` records `ChangeKind` and `DelayDeltaMinutes` in `OutboxMessage` so notification filtering applies the confirmed policy. | Open (proposed: `>= 5` min; blocks `DIS-T07`) |
-| `Q-04` | Open Question | Which future trips does a schedule change (`FR-OPS-04`) include for notifications? | Proposed in `docs/spec/requirements.md` §8.3: trips within the next 7 days. | Open (proposed: 7 days; blocks `DIS-T07`) |
+| `DIS-D1` | Decision | `Diversion` supports one or more `AffectedStopIds[]` and marks each listed stop `IsSkipped = true` in trip consultation (`FR-NET-04`). | Satisfies plural *"skipped stops marked"* (`FR-NET-04`) without inventing dynamic rerouting (out of scope §7). | Accepted 2026-12-03 (as proposed) |
+| `DIS-D2` | Decision | When multiple active `Delay` disruptions overlap a trip, precedence is most specific scope (`Trip` > `Stop` > `Line` > `PeriodOnLine`), taking `max(DelayMinutes)` among ties at the same scope. | Prevents ambiguous delay stacking vs overriding (`review.md` F3). | Accepted 2026-12-03 (as proposed) |
+| `Q-03` | Open Question | Should every disruption update notify passengers, or only creation, delay delta `>= 5` min, and closing? | Defined in `docs/spec/requirements.md` §8.3; `metro-core` records `ChangeKind` and `DelayDeltaMinutes` in `OutboxMessage` so notification filtering applies the confirmed policy. | Accepted 2026-12-03: notify on creation, delay change >= 5 min, and closing |
+| `Q-04` | Open Question | Which future trips does a schedule change (`FR-OPS-04`) include for notifications? | Proposed in `docs/spec/requirements.md` §8.3: trips within the next 7 days. | Accepted 2026-12-03: schedule changes notify trips in the next 7 days |

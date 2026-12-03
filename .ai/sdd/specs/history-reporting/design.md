@@ -50,9 +50,9 @@ sequenceDiagram
 
 | Decision Area | Chosen Design | Alternative Considered | Rationale | Status |
 | --- | --- | --- | --- | --- |
-| Schedule versioning (`HIS-D1`) | Effective date bounds `(EffectiveFrom, EffectiveTo?)` on `Schedule` | Clone concrete trip rows for every past calendar day | Works seamlessly with `NC-D1` computed trips and keeps DB size tiny while preserving 100% historical accuracy (`FR-HIS-03`) | Proposed — pending team review |
+| Schedule versioning (`HIS-D1`) | Effective date bounds `(EffectiveFrom, EffectiveTo?)` on `Schedule` | Clone concrete trip rows for every past calendar day | Works seamlessly with `NC-D1` computed trips and keeps DB size tiny while preserving 100% historical accuracy (`FR-HIS-03`) | Accepted 2026-12-03 |
 | Notification history location (`HIS-D2`) | Separate staff endpoint on `Metro.Notifications` | Sync HTTP aggregation call from `Metro.Api` to `Metro.Notifications` | Avoids coupling core history uptime to `Metro.Notifications` (`NFR-AV-01`, `CON-ARC-02`) | Unresolved (depends on `Q-02`, blocks `HIS-T05`) |
-| Query range guardrails (`HIS-D3`) | `From <= To`, max `366` days, `pageSize <= 100` | Unbounded unpaginated queries | Prevents excessive DB scans and oversized HTTP responses | Proposed — pending team review |
+| Query range guardrails (`HIS-D3`) | `From <= To`, max `366` days, `pageSize <= 100` | Unbounded unpaginated queries | Prevents excessive DB scans and oversized HTTP responses | Accepted 2026-12-03 |
 
 ## 4. Failure Handling, Security, and Consistency Considerations
 

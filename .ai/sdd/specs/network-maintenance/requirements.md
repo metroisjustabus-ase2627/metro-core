@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/network-maintenance/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-OPS-01`, `FR-OPS-02`, `FR-OPS-03`, `FR-OCC-04`, `NFR-SEC-02`; assumptions `A-01`, `A-03`, `A-04`)
 - **Related ADRs:** `docs/adr/ADR-003-canonical-roles-and-authorization.md`, `docs/adr/ADR-005-specifications-artifacts-vs-prompts.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -78,7 +78,7 @@ Scenario: OPS-S5 — Passenger and anonymous callers cannot mutate network or sc
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `OPS-D1` | Decision | Deactivation uses `IsActive = false` (soft delete) rather than physical row deletion. | Preserves referential integrity for historical trips, disruptions, and validations (`FR-HIS-02`, `FR-HIS-03`). | Proposed — pending team review |
-| `OPS-D2` | Decision | Each `LineStop` position (`OrderIndex`) is 1-based and contiguous, and stop times on a trip must cover every stop in the line in exact order with strictly increasing times (`t[i] > t[i-1]`). | Guarantees complete, unambiguous ordered timetables (`FR-NET-03`, `FR-OPS-03`). | Proposed — pending team review |
-| `NC-D2` | Cross-feature Decision | Shared with `network-consultation`: confirm whether `ServiceDayType` has 3 values (`Weekday`, `Saturday`, `Sunday`) or 4 values including `Holiday` per `docs/spec/requirements.md` `A-01`. | Avoids enum mismatch between schedule writes and consultation reads. | Open (blocks `OPS-T02`) |
-| `OPS-A1` | Open Question | Should `DefaultCapacity > 0` be mandatory on line creation, or fall back to a system default (e.g., `50`) when omitted? Proposed: require `DefaultCapacity > 0` explicitly on line creation. | `FR-OCC-02` requires a defined positive capacity for every scheduled trip. | Open (blocks `OPS-T04`) |
+| `OPS-D1` | Decision | Deactivation uses `IsActive = false` (soft delete) rather than physical row deletion. | Preserves referential integrity for historical trips, disruptions, and validations (`FR-HIS-02`, `FR-HIS-03`). | Accepted 2026-12-03 (as proposed) |
+| `OPS-D2` | Decision | Each `LineStop` position (`OrderIndex`) is 1-based and contiguous, and stop times on a trip must cover every stop in the line in exact order with strictly increasing times (`t[i] > t[i-1]`). | Guarantees complete, unambiguous ordered timetables (`FR-NET-03`, `FR-OPS-03`). | Accepted 2026-12-03 (as proposed) |
+| `NC-D2` | Cross-feature Decision | Shared with `network-consultation`: confirm whether `ServiceDayType` has 3 values (`Weekday`, `Saturday`, `Sunday`) or 4 values including `Holiday` per `docs/spec/requirements.md` `A-01`. | Avoids enum mismatch between schedule writes and consultation reads. | Accepted 2026-12-03: Weekday, Saturday, Sunday; holidays use their calendar day (no holiday table) |
+| `OPS-A1` | Open Question | Should `DefaultCapacity > 0` be mandatory on line creation, or fall back to a system default (e.g., `50`) when omitted? Proposed: require `DefaultCapacity > 0` explicitly on line creation. | `FR-OCC-02` requires a defined positive capacity for every scheduled trip. | Accepted 2026-12-03: `DefaultCapacity > 0` required on line creation |

@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/ticket-validation-occupancy/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-VAL-01..04`, `FR-OCC-01..03`, `NFR-SEC-02`; decisions `D-02`, `D-03`, `D-05`; assumptions `A-02`, `A-03`, `A-04`; open question `Q-01`)
 - **Related ADRs:** `docs/adr/ADR-002-transactional-outbox-and-idempotency.md`, `docs/adr/ADR-003-canonical-roles-and-authorization.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -85,7 +85,7 @@ Scenario: VAL-S5 — Passenger and anonymous callers cannot call staff occupancy
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `VAL-D1` | Decision | When `Occupancy >= Capacity` (`100%`), validation still succeeds, `AvailableCapacity` clamps at `0` (`max(0, Capacity - Occupancy)`), and `OccupancyLevel` reports `Full`. | `FR-VAL-01` defines exactly 4 rejection conditions (none is capacity), and `FR-OCC-02` explicitly requires `AvailableCapacity` never be negative. | Proposed — pending team review |
-| `VAL-D2` | Decision | Simulated validator endpoint (`POST /api/v1/validations`) requires `[Authorize("Staff")]` so passengers/anonymous callers cannot forge validations or inflate occupancy (`NFR-SEC-02`, Principle #8). | Reuses canonical roles (`ADR-003`) without introducing a 3rd role. | Proposed — pending team review (confirm before `VAL-T05`) |
-| `VAL-D3` | Decision | `ValidationAttemptLog` stores raw `SubmittedTicketId` and `SubmittedTripTemplateId` without foreign keys to `Ticket`/`Trip`, so `unknown_ticket` rejections are preserved for `FR-HIS-01`. | Prevents FK violation from dropping rejected counts needed by staff reports. | Proposed — pending team review |
-| `Q-01` | Open Question | Linked from `tickets`: if time-based passes activate on first validation, `ValidateTicketHandler` initializes `ActivatedAtUtc`, `ValidFromUtc`, and `ExpiresAtUtc` atomically on the first accepted validation. | Tracked in `docs/spec/requirements.md` §8.3. | Open (blocks `VAL-T06`) |
+| `VAL-D1` | Decision | When `Occupancy >= Capacity` (`100%`), validation still succeeds, `AvailableCapacity` clamps at `0` (`max(0, Capacity - Occupancy)`), and `OccupancyLevel` reports `Full`. | `FR-VAL-01` defines exactly 4 rejection conditions (none is capacity), and `FR-OCC-02` explicitly requires `AvailableCapacity` never be negative. | Accepted 2026-12-03 (as proposed) |
+| `VAL-D2` | Decision | Simulated validator endpoint (`POST /api/v1/validations`) requires `[Authorize("Staff")]` so passengers/anonymous callers cannot forge validations or inflate occupancy (`NFR-SEC-02`, Principle #8). | Reuses canonical roles (`ADR-003`) without introducing a 3rd role. | Accepted 2026-12-03 (as proposed) |
+| `VAL-D3` | Decision | `ValidationAttemptLog` stores raw `SubmittedTicketId` and `SubmittedTripTemplateId` without foreign keys to `Ticket`/`Trip`, so `unknown_ticket` rejections are preserved for `FR-HIS-01`. | Prevents FK violation from dropping rejected counts needed by staff reports. | Accepted 2026-12-03 (as proposed) |
+| `Q-01` | Open Question | Linked from `tickets`: if time-based passes activate on first validation, `ValidateTicketHandler` initializes `ActivatedAtUtc`, `ValidFromUtc`, and `ExpiresAtUtc` atomically on the first accepted validation. | Tracked in `docs/spec/requirements.md` §8.3. | Accepted 2026-12-03: validity starts at first validation for time-based passes, at acquisition for journey-based tickets |

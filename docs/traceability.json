@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
   "project": "MetroIsJustABus",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-03",
   "specReference": "docs/spec/requirements.md (v2) + Automated_Software_Development_Project_Complete.v1.1.pdf",
   "summary": {
     "totalRequirements": 71,
@@ -20,7 +20,7 @@
       "tasks": ["NET-T01", "NET-T03", "NET-T04", "NET-T05"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-NET-02",
@@ -31,7 +31,7 @@
       "tasks": ["NET-T01", "NET-T02", "NET-T03", "NET-T04", "NET-T05"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-nc-d1-nc-d2-nc-q1-nc-q2"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-NET-03",
@@ -42,7 +42,7 @@
       "tasks": ["NET-T01", "NET-T03", "NET-T04", "NET-T05"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-nc-d1"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-NET-04",
@@ -53,7 +53,7 @@
       "tasks": ["DIS-T01", "DIS-T02", "DIS-T05"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-OPS-01",
@@ -64,7 +64,7 @@
       "tasks": ["OPS-T01", "OPS-T02", "OPS-T03", "OPS-T04", "OPS-T05"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-OPS-02",
@@ -75,7 +75,7 @@
       "tasks": ["OPS-T01", "OPS-T02", "OPS-T03", "OPS-T04", "OPS-T05"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-nc-d2"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-OPS-03",
@@ -86,7 +86,7 @@
       "tasks": ["OPS-T01", "OPS-T04"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-OPS-04",
@@ -100,7 +100,7 @@
       "tasks": ["DIS-T02", "DIS-T04", "DIS-T06", "DIS-T07"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-q03-q04"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-DIS-01",
@@ -111,7 +111,7 @@
       "tasks": ["DIS-T01", "DIS-T02", "DIS-T03", "DIS-T04", "DIS-T06"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-DIS-02",
@@ -122,7 +122,7 @@
       "tasks": ["DIS-T04", "DIS-T06"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-DIS-03",
@@ -133,7 +133,7 @@
       "tasks": ["DIS-T01", "DIS-T04", "DIS-T05"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-TKT-01",
@@ -144,7 +144,7 @@
       "tasks": ["TKT-T01", "TKT-T02", "TKT-T03", "TKT-T04", "TKT-T05"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-TKT-02",
@@ -155,7 +155,7 @@
       "tasks": ["TKT-T03", "TKT-T04", "TKT-T05"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-TKT-03",
@@ -166,7 +166,7 @@
       "tasks": ["TKT-T04", "TKT-T05", "TKT-T06"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-TKT-04",
@@ -177,7 +177,7 @@
       "tasks": ["TKT-T01", "TKT-T03", "TKT-T04", "TKT-T05"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-TKT-05",
@@ -188,7 +188,7 @@
       "tasks": ["TKT-T03", "TKT-T04", "TKT-T05"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-TKT-06",
@@ -199,7 +199,7 @@
       "tasks": ["TKT-T01", "TKT-T02", "TKT-T06"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-q01"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-VAL-01",
@@ -210,7 +210,7 @@
       "tasks": ["VAL-T01", "VAL-T02", "VAL-T04", "VAL-T05", "VAL-T06"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-q01"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-VAL-02",
@@ -221,7 +221,7 @@
       "tasks": ["VAL-T01", "VAL-T02", "VAL-T04"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-VAL-03",
@@ -232,7 +232,7 @@
       "tasks": ["VAL-T01", "VAL-T03", "VAL-T04"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-VAL-04",
@@ -243,7 +243,7 @@
       "tasks": ["VAL-T01", "VAL-T03", "VAL-T04"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-OCC-01",
@@ -254,7 +254,7 @@
       "tasks": ["VAL-T01", "VAL-T03", "VAL-T04"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-OCC-02",
@@ -265,7 +265,7 @@
       "tasks": ["VAL-T02", "VAL-T04", "VAL-T05"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-OCC-03",
@@ -276,7 +276,7 @@
       "tasks": ["VAL-T02", "VAL-T05"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-OCC-04",
@@ -287,7 +287,7 @@
       "tasks": ["OPS-T01", "OPS-T02", "OPS-T03", "OPS-T04"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-ops-a1"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-ACC-01",
@@ -351,7 +351,7 @@
       "tasks": ["SUB-T01", "SUB-T04", "SUB-T05"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-q02"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-SUB-02",
@@ -362,7 +362,7 @@
       "tasks": ["SUB-T01", "SUB-T04", "SUB-T05"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-q02"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-SUB-03",
@@ -373,7 +373,7 @@
       "tasks": ["SUB-T01", "SUB-T05"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-q02"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-SUB-04",
@@ -387,7 +387,7 @@
       "tasks": ["SUB-T05"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-q02-q03-q04"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-SUB-05",
@@ -398,7 +398,7 @@
       "tasks": ["SUB-T01", "SUB-T04", "SUB-T05"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-q02"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-SUB-06",
@@ -409,7 +409,7 @@
       "tasks": ["SUB-T01", "SUB-T05"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-q02"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-HIS-01",
@@ -420,7 +420,7 @@
       "tasks": ["HIS-T01", "HIS-T03", "HIS-T04"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-HIS-02",
@@ -431,7 +431,7 @@
       "tasks": ["HIS-T01", "HIS-T03", "HIS-T04", "HIS-T05"],
       "code": [],
       "tests": [],
-      "status": "partial-spec-notification-history-blocked-q02"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "FR-HIS-03",
@@ -442,7 +442,7 @@
       "tasks": ["HIS-T01", "HIS-T02"],
       "code": [],
       "tests": [],
-      "status": "specified-pending-team-signoff"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "NFR-AV-01",
@@ -489,7 +489,7 @@
       "tasks": ["SUB-T01", "SUB-T05"],
       "code": [],
       "tests": [],
-      "status": "blocked-pending-q02"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "NFR-REL-03",
@@ -650,7 +650,7 @@
       "tasks": ["SUB-T04"],
       "code": ["Dockerfile", "docker-compose.yml"],
       "tests": [],
-      "status": "blocked-pending-q02-notifications-service"
+      "status": "specified-pending-implementation"
     },
     {
       "requirementId": "CON-ARC-03",
@@ -861,7 +861,7 @@
         ".ai/prompts/02-sdd-review-and-tdd.md"
       ],
       "tests": [],
-      "status": "partial-gates-in-repo-team-signoff-ongoing"
+      "status": "partial-gates-in-repo-team-signoff-done-2026-12-03"
     },
     {
       "requirementId": "CON-PRC-02",
@@ -915,7 +915,7 @@
         ".ai/sdd/specs/platform-delivery-observability/.status"
       ],
       "tests": [],
-      "status": "partial-9-of-9-folders-drafted-pending-team-signoff"
+      "status": "implemented-9-of-9-folders-approved-2026-12-03"
     }
   ]
 }

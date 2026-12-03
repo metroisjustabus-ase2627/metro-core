@@ -3,7 +3,7 @@
 - **Feature folder:** `.ai/sdd/specs/history-reporting/`
 - **Parent system spec:** `docs/spec/requirements.md` v2 (`FR-HIS-01`, `FR-HIS-02`, `FR-HIS-03`, `NFR-DATA-01`, `NFR-SEC-02`; open question `Q-02`)
 - **Related ADRs:** `docs/adr/ADR-003-canonical-roles-and-authorization.md`, `docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md`
-- **Status:** Draft — AI-reviewed, pending team sign-off
+- **Status:** Approved 2026-12-03 — team sign-off: proposals by Pepe and Daniel accepted by Filippo (majority of the team); see `.ai/sdd/decision-log.md`
 
 ## 1. Feature Description, User Stories, and Context
 
@@ -82,7 +82,7 @@ Scenario: HIS-S6 — Inverted date range returns 400 and non-staff callers are r
 
 | ID | Type | Statement | Reason | Status |
 | --- | --- | --- | --- | --- |
-| `HIS-D1` | Decision | Schedule versioning (`FR-HIS-03`) uses `(EffectiveFrom, EffectiveTo?)` date bounds on `Schedule` rather than overwriting `ScheduledTripTemplate` rows in place. | Aligns with `NC-D1` (computed trips) and preserves referential integrity for historical validations and occupancy. | Proposed — pending team review |
-| `HIS-D2` | Decision | Sent notification history (`FR-HIS-02`) is exposed by `Metro.Notifications` (`[Authorize("Staff")] GET /api/v1/staff/history/notifications`) so notification downtime still does not block core history (`NFR-AV-01`, `CON-ARC-02`). | Respects the independent database/process boundary of `Metro.Notifications` (contingent on `Q-02`). | Proposed — pending team review (linked to `Q-02`) |
-| `HIS-D3` | Decision | List history queries enforce `From <= To`, maximum span `366` days per request, and explicit pagination (`page`, `pageSize <= 100`). | Prevents accidental unbounded full-table scans (`review.md` F3). | Proposed — pending team review |
-| `Q-02` | Cross-feature Open Question | Notification history endpoint host (`Metro.Notifications` vs `metro-core`) depends on team resolution of `Q-02`. | Prevents implementing the notification history route in the wrong service before `Q-02` is confirmed. | Open (blocks `HIS-T05`) |
+| `HIS-D1` | Decision | Schedule versioning (`FR-HIS-03`) uses `(EffectiveFrom, EffectiveTo?)` date bounds on `Schedule` rather than overwriting `ScheduledTripTemplate` rows in place. | Aligns with `NC-D1` (computed trips) and preserves referential integrity for historical validations and occupancy. | Accepted 2026-12-03 (as proposed) |
+| `HIS-D2` | Decision | Sent notification history (`FR-HIS-02`) is exposed by `Metro.Notifications` (`[Authorize("Staff")] GET /api/v1/staff/history/notifications`) so notification downtime still does not block core history (`NFR-AV-01`, `CON-ARC-02`). | Respects the independent database/process boundary of `Metro.Notifications` (contingent on `Q-02`). | Accepted 2026-12-03 (as proposed) |
+| `HIS-D3` | Decision | List history queries enforce `From <= To`, maximum span `366` days per request, and explicit pagination (`page`, `pageSize <= 100`). | Prevents accidental unbounded full-table scans (`review.md` F3). | Accepted 2026-12-03 (as proposed) |
+| `Q-02` | Cross-feature Open Question | Notification history endpoint host (`Metro.Notifications` vs `metro-core`) depends on team resolution of `Q-02`. | Prevents implementing the notification history route in the wrong service before `Q-02` is confirmed. | Accepted 2026-12-03: `Metro.Notifications` owns subscriptions and notifications |
