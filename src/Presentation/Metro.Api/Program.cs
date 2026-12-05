@@ -244,3 +244,5 @@ void ConfigureServices(IServiceCollection services)
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { }
