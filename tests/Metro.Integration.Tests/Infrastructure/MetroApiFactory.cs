@@ -31,28 +31,36 @@ public sealed class MetroApiFactory : WebApplicationFactory<Program>, IAsyncLife
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Development");
+
+        var testSettings = new Dictionary<string, string?>
+        {
+            ["PostgreSQL:Connection"] = _postgres.GetConnectionString(),
+            ["DeveloperEnvironments"] = "true",
+            ["Authentication:JWT:Issuer"] = "metro-core",
+            ["Authentication:JWT:Audience"] = "metro-core-api",
+            ["Authentication:JWT:Key"] = "integration-test-super-secret-jwt-key-at-least-32-chars!",
+            ["Authentication:JWT:AccessTokenExpiresInMinutes"] = "60",
+            ["Authentication:JWT:RefreshTokenExpiresInDays"] = "7",
+            ["Seed:StaffEmail"] = SeedStaffEmail,
+            ["Seed:StaffPassword"] = SeedStaffPassword,
+            ["RateLimit:CreateUser:PermitLimit"] = "1000",
+            ["RateLimit:Login:PermitLimit"] = "1000",
+            ["RateLimit:PasswordRecovery:PermitLimit"] = "1000",
+            ["Email:Email"] = "noreply@metroisjustabus.local",
+            ["Email:Host"] = "localhost",
+            ["Email:Port"] = "1025",
+            ["Email:User"] = "noreply@metroisjustabus.local",
+            ["Email:Pass"] = "unused"
+        };
+
+        // UseSetting applies before minimal-hosting Program.cs reads builder.Configuration.
+        foreach (var (key, value) in testSettings)
+        {
+            builder.UseSetting(key, value);
+        }
+
         builder.ConfigureAppConfiguration((_, config) =>
         {
-            var testSettings = new Dictionary<string, string?>
-            {
-                ["PostgreSQL:Connection"] = _postgres.GetConnectionString(),
-                ["DeveloperEnvironments"] = "true",
-                ["Authentication:JWT:Issuer"] = "metro-core",
-                ["Authentication:JWT:Audience"] = "metro-core-api",
-                ["Authentication:JWT:Key"] = "integration-test-super-secret-jwt-key-at-least-32-chars!",
-                ["Authentication:JWT:AccessTokenExpiresInMinutes"] = "60",
-                ["Authentication:JWT:RefreshTokenExpiresInDays"] = "7",
-                ["Seed:StaffEmail"] = SeedStaffEmail,
-                ["Seed:StaffPassword"] = SeedStaffPassword,
-                ["RateLimit:CreateUser:PermitLimit"] = "1000",
-                ["RateLimit:Login:PermitLimit"] = "1000",
-                ["RateLimit:PasswordRecovery:PermitLimit"] = "1000",
-                ["Email:Email"] = "noreply@metroisjustabus.local",
-                ["Email:Host"] = "localhost",
-                ["Email:Port"] = "1025",
-                ["Email:User"] = "noreply@metroisjustabus.local",
-                ["Email:Pass"] = "unused"
-            };
             config.AddInMemoryCollection(testSettings);
         });
     }
