@@ -6,5 +6,5 @@ tasks: in-progress
 review: human-signed-off-2026-12-03
 validation: partial
 blocking_questions: none
-updated: 2026-12-03
-notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). ACC-T01..06 done; ACC-T07..11 pending (integration tests first, TDD).
+updated: 2026-12-05
+notes: ACC-T01..09 done (Metro.Integration.Tests verified in CI Run #28); ACC-T10..11 pending.
