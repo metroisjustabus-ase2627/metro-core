@@ -33,7 +33,7 @@ namespace Metro.Application.Users.Handlers
 
             entity.Update(
                 name: request.Name,
-                email: request.Email,
+                email: request.Email.Trim().ToLowerInvariant(),
                 document: request.Document,
                 phone: request.Phone,
                 role: request.Role,

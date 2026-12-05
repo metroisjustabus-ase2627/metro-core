@@ -40,7 +40,7 @@ namespace Metro.Application.Auth.Handlers
         {
             var success = ApiResult<object>.Ok(message: "If the email is registered, you will receive a recovery code.");
 
-            var user = await _userRepository.GetEmail(request.Email!.Trim());
+            var user = await _userRepository.GetEmail(request.Email!.Trim().ToLowerInvariant());
             if (user is null || !user.IsActive)
             {
                 return success;

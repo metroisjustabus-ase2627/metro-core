@@ -33,7 +33,7 @@ namespace Metro.Application.Auth.Handlers
         {
             var invalid = ApiResult<object>.Unauthorized("Invalid or expired recovery code.");
 
-            var user = await _userRepository.GetEmail(request.Email!.Trim());
+            var user = await _userRepository.GetEmail(request.Email!.Trim().ToLowerInvariant());
             if (user is null || !user.IsActive)
             {
                 return invalid;

@@ -1,19 +1,19 @@
 # AI usage summary
 
-Generated 2026-12-05T20:27:13.565Z from `.ai/logs/sessions/`. Do not edit by hand: run `node .ai/logs/tools/report.mjs`.
+Generated 2026-12-05T21:09:02.688Z from `.ai/logs/sessions/`. Do not edit by hand: run `node .ai/logs/tools/report.mjs`.
 
 ## Overview
 
 | Metric | Value |
 |---|---|
 | Sessions | 4 |
-| Prompts | 15 |
-| Avg prompts per session (iterations) | 3.8 |
+| Prompts | 16 |
+| Avg prompts per session (iterations) | 4.0 |
 | Files edited by agents (events) | 0 |
-| Human reviews recorded | 14 |
-| Accepted / Modified / Rejected | 79% / 7% / 7% |
-| Human review/fix time (min) | 310 |
-| Defects found in AI output | 6 |
+| Human reviews recorded | 15 |
+| Accepted / Modified / Rejected | 73% / 13% / 7% |
+| Human review/fix time (min) | 320 |
+| Defects found in AI output | 7 |
 | Tokens: input / cache read / output | 232896 / 3339833 / 48694 |
 
 ### Member
@@ -21,7 +21,7 @@ Generated 2026-12-05T20:27:13.565Z from `.ai/logs/sessions/`. Do not edit by han
 | Member | Prompts |
 |---|---|
 | Philipnick | 11 |
-| pepeeemv | 3 |
+| pepeeemv | 4 |
 | TitanGamer179 | 1 |
 
 ### Tool
@@ -29,7 +29,7 @@ Generated 2026-12-05T20:27:13.565Z from `.ai/logs/sessions/`. Do not edit by han
 | Tool | Prompts |
 |---|---|
 | claude-ai | 8 |
-| antigravity | 4 |
+| antigravity | 5 |
 | claude | 3 |
 
 ### Model
@@ -37,7 +37,7 @@ Generated 2026-12-05T20:27:13.565Z from `.ai/logs/sessions/`. Do not edit by han
 | Model | Prompts |
 |---|---|
 | claude-opus-5-5 | 8 |
-| antigravity-agent | 4 |
+| antigravity-agent | 5 |
 | claude-fable-5-1 | 3 |
 
 ### Phase
@@ -47,6 +47,7 @@ Generated 2026-12-05T20:27:13.565Z from `.ai/logs/sessions/`. Do not edit by han
 | spec | 8 |
 | — | 3 |
 | test | 1 |
+| debug | 1 |
 | review | 1 |
 | ci | 1 |
 | docs | 1 |
@@ -57,16 +58,16 @@ Generated 2026-12-05T20:27:13.565Z from `.ai/logs/sessions/`. Do not edit by han
 |---|---|
 | CON-PRC-04 | 11 |
 | CON-PRC-03 | 10 |
+| FR-ACC-01 | 10 |
 | CON-PRC-02 | 8 |
-| FR-ACC-01 | 8 |
 | FR-ACC-02 | 7 |
 | NFR-SEC-02 | 5 |
+| CON-TST-01 | 5 |
 | CON-CI-01 | 4 |
 | CON-DEP-02 | 4 |
 | CON-CI-02 | 4 |
 | FR-NET-01 | 3 |
 | FR-ACC-03 | 3 |
-| CON-TST-01 | 3 |
 | NFR-SEC-01 | 3 |
 | CON-DEP-03 | 2 |
 | CON-CI-04 | 2 |
@@ -79,6 +80,8 @@ Generated 2026-12-05T20:27:13.565Z from `.ai/logs/sessions/`. Do not edit by han
 | FR-OCC-01 | 1 |
 | FR-SUB-01 | 1 |
 | FR-HIS-01 | 1 |
+| ACC-T08 | 1 |
+| ACC-T09 | 1 |
 | FR-HIS-02 | 1 |
 | FR-NET-02 | 1 |
 | FR-NET-03 | 1 |
@@ -90,8 +93,8 @@ Generated 2026-12-05T20:27:13.565Z from `.ai/logs/sessions/`. Do not edit by han
 |---|---|
 | 2026-12-03 | 5 |
 | 2026-11-24 | 4 |
+| 2026-12-05 | 2 |
 | 2026-11-12 | 2 |
 | 2026-11-29 | 1 |
 | 2026-12-04 | 1 |
-| 2026-12-05 | 1 |
 | 2026-11-10 | 1 |
