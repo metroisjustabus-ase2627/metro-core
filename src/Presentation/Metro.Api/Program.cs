@@ -14,6 +14,8 @@ using Metro.Domain.Auth.Services;
 using Metro.Domain.Users;
 using Metro.Infrastructure.Auth.Services;
 using Metro.Api.Exceptions;
+using Metro.Api.Middleware;
+using Prometheus;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
@@ -21,6 +23,9 @@ using System.Text;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Structured JSON logs; scopes carry CorrelationId on every line of a request (NFR-OBS-02).
+builder.Logging.AddJsonConsole(options => options.IncludeScopes = true);
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
@@ -219,8 +224,10 @@ if (enableSwagger)
 }
 
 app.UseExceptionHandler();
+app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseCors("Default");
 app.UseRouting();
+app.UseHttpMetrics();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -242,6 +249,9 @@ void ConfigureServices(IServiceCollection services)
 }
 
 app.MapControllers();
+
+// Prometheus scrape endpoint (NFR-OBS-03): no auth and no rate-limit policy, scraped on the internal network.
+app.MapMetrics("/metrics");
 
 app.Run();
 

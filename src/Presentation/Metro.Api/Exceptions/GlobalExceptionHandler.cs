@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Metro.Api.Middleware;
 
 namespace Metro.Api.Exceptions;
 
@@ -24,8 +25,9 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
         if (exception is OperationCanceledException)
         {
             _logger.LogInformation(
-                "Request cancelled. TraceId: {TraceId}",
-                httpContext.TraceIdentifier);
+                "Request cancelled. TraceId: {TraceId} CorrelationId: {CorrelationId}",
+                httpContext.TraceIdentifier,
+                CorrelationIdMiddleware.Get(httpContext));
 
             httpContext.Response.StatusCode = StatusCodes.Status499ClientClosedRequest;
             return true;
@@ -33,8 +35,9 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
 
         _logger.LogError(
             exception,
-            "Unhandled exception. TraceId: {TraceId}",
-            httpContext.TraceIdentifier);
+            "Unhandled exception. TraceId: {TraceId} CorrelationId: {CorrelationId}",
+            httpContext.TraceIdentifier,
+            CorrelationIdMiddleware.Get(httpContext));
 
         var problemDetails = new ProblemDetails
         {
