@@ -81,20 +81,46 @@ No deployment secret is needed: the workflows log in to GHCR with the job's `GIT
 
 1. **Dev, automatic:** push or merge anything to `main`. When CI is green, *CD - Development (VM)* runs on the `dev` runner and is no longer *skipped*. Or start it by hand: *Actions → CD - Development (VM) → Run workflow* with the 40-character SHA of a green CI run.
 2. **Check:** `curl -s http://<dev-vm>:8080/health` must show `"status":"Healthy"` and `"version":"<that SHA>"`.
-3. **Prod, manual:** *Actions → CDE - Production (VM) → Run workflow* with **the same SHA** that passed on Dev. A reviewer approves; the workflow deploys, checks `/health` and the SHA, and rolls back if either fails.
+3. **Prod, manual:** *Actions → CDE - Production (VM) → Run workflow* with **the same SHA** that passed on Dev. Another team member approves (*Review deployments*; the person who started the run cannot approve it). The workflow runs `infra/deploy-bluegreen.sh` (`PLT-T04`): the SHA starts in the inactive slot (`blue` 127.0.0.1:8081 or `green` 127.0.0.1:8082), must report `Healthy` and the exact SHA, and only then the Nginx proxy on port 8080 switches to it. The previous slot keeps running for an instant rollback. The run summary shows the live slot.
+   The first Blue-Green release removes the old single `metro-prod-api` container once (a few seconds without API).
 4. **Evidence for the report:** screenshot both runs, the approval, and both `/health` responses. Then run *Actions → Metrics export* to update the pipeline metrics (enable it once by moving `infra/workflows/metrics.yml` to `.github/workflows/`).
 
 ## 6. Rollback test (`CON-CI-04`, `PLT-T07`)
 
-On Dev: run *CD - Development (VM)* by hand with the SHA of an image whose `/health` cannot become healthy (for example, deploy while `POSTGRES_PASSWORD` in `.env.dev` is temporarily wrong). The job must fail, print `Rolling back to previous image tag`, and `/health` must show the previous SHA again. Restore `.env.dev` afterwards. Keep the run link as evidence.
+**Dev (in-place deploy):** run *CD - Development (VM)* by hand with the SHA of an image whose `/health` cannot become healthy (for example, deploy while `POSTGRES_PASSWORD` in `.env.dev` is temporarily wrong). The job must fail, print `Rolling back to previous image tag`, and `/health` must show the previous SHA again. Restore `.env.dev` afterwards. Keep the run link as evidence.
+
+**Prod (Blue-Green, scenario `PLT-S2`):** needs one healthy Blue-Green release first.
+
+1. On `metro-prod`: `curl -s http://localhost:8080/health` → note the live SHA; `cat /opt/metro-core/active_slot` → e.g. `blue`.
+2. Break only the next slot: `cp /opt/metro-core/.env.prod /opt/metro-core/.env.prod.bak`, then change `POSTGRES_PASSWORD` in `.env.prod` to a wrong value. The running slot keeps its old settings; the database is not restarted (`--no-recreate`).
+3. Run *CDE - Production (VM)* with any valid SHA and get it approved.
+4. Expected: the job fails with `release <sha> failed its health/SHA check`, the log shows `Rolling back: stopping slot 'green', live traffic stays on 'blue'`, and `curl -s http://localhost:8080/health` still shows the SHA of step 1 during and after the run.
+5. Restore: `mv /opt/metro-core/.env.prod.bak /opt/metro-core/.env.prod`. Keep the run link and both `/health` outputs as evidence.
+
+**Manual instant rollback:** `cd /opt/metro-core && bash deploy-bluegreen.sh --rollback` switches the proxy back to the previous (warm) slot after checking that it is healthy.
+
+**Offline test of the same logic:** `bash tests/infra/bluegreen_test.sh` (no containers needed).
+
+## 6b. Monitoring on the Prod VM (`NFR-OBS-03`, `PLT-T06`)
+
+Needs one Blue-Green release first (the stack joins the `metro-core_metro-prod-net` network and scrapes both slots).
+
+1. From the team PC (VPN on), in the `metro-core` folder: `scp -r infra/observability admin@10.17.0.232:/opt/metro-core/`
+2. On `metro-prod`, once: `echo "GRAFANA_ADMIN_PASSWORD=$(openssl rand -hex 12)" >> /opt/metro-core/.env.prod` (read it back with `grep GRAFANA /opt/metro-core/.env.prod` and keep it in the password manager).
+3. `cd /opt/metro-core/observability && docker compose --env-file ../.env.prod up -d`
+4. Check: Prometheus `http://10.17.0.232:9090/targets` (active slot `UP`), alert rules on `/alerts`; Grafana `http://10.17.0.232:3000` → folder *MetroIsJustABus* → dashboard *MetroIsJustABus — API*.
+5. Alert demo: on `metro-prod`, `docker stop metro-prod-api-blue metro-prod-api-green`; after about 1 minute `MetroApiDown` is *Firing* on `/alerts`. Start them again with `docker start metro-prod-api-blue metro-prod-api-green` (the proxy keeps its slot). Screenshot both.
+6. Offline test of the rules: `docker run --rm -v "${PWD}:/o" -w /o --entrypoint promtool prom/prometheus:v3.4.0 test rules alerts_test.yml` inside `infra/observability` → `SUCCESS`.
+
+The `/metrics` endpoint is not served by the public proxy (Nginx returns 404); Prometheus reads it on the internal Docker network.
 
 ## 7. Known gaps found while writing this runbook
 
 | # | Gap | Effect | Where to fix |
 | --- | --- | --- | --- |
-| G1 | `docker-compose.prod.yml` has a single `api` container; the Blue-Green slots (`blue:8081`, `green:8082`) and the Nginx switch of ADR-004 are not implemented yet. | The first production deploys are in-place (short downtime). `CON-DEP-04` is not met until `PLT-T04` adds the two slots and the switch. | `PLT-T04` |
+| G1 | `docker-compose.prod.yml` has a single `api` container; the Blue-Green slots (`blue:8081`, `green:8082`) and the Nginx switch of ADR-004 are not implemented yet. | The first production deploys are in-place (short downtime). `CON-DEP-04` is not met until `PLT-T04` adds the two slots and the switch. | **Closed in repo 2026-12-07** (`PLT-T04`): two slots + Nginx switch + `deploy-bluegreen.sh`; live after merge to `main`. |
 | G2 | `rabbitmq` and `notifications` are not in the compose files yet. | Dev/Prod run only the core and PostgreSQL. | `SUB-T03`, `SUB-T04` |
-| G3 | No monitoring stack yet (Prometheus/Grafana + alert). | `NFR-OBS-03` open. | `PLT-T06` |
-| G4 | Prod JWT default (30 min) differs from the spec (60 min). | Shorter sessions in prod. | Set `JWT_ACCESS_MINUTES=60` in `.env.prod` (section 2) or change the compose default. |
+| G3 | No monitoring stack yet (Prometheus/Grafana + alert). | `NFR-OBS-03` open. | **Closed in repo 2026-12-07** (`PLT-T06`): `infra/observability/` + `/metrics` in the API; start it with section 6b. |
+| G4 | Prod JWT default (30 min) differs from the spec (60 min). | Shorter sessions in prod. | **Closed 2026-12-04**: `.env.prod` sets 60 and the compose default is now 60. |
 | G5 | The UFW rules opened by `bootstrap-vm.sh` do not limit ports that Docker publishes (Docker writes its own iptables rules). | Ports published by compose are reachable even if UFW does not list them. | Acceptable inside the DEI network; note it in the report. |
-| G6 | On the Prod VM, `metro-web`'s `docker-compose.prod.yml` publishes the web app on host port 8081 by default, the same port ADR-004 reserves for the API's blue slot. | The Blue-Green switch cannot start the blue API slot while the web container holds 8081. | Set `WEB_HOST_PORT` in `/opt/metro-web/.env.prod` (for example 80 behind the Nginx proxy) or move the API slots; decide in `PLT-T04`. |
+| G6 | On the Prod VM, `metro-web`'s `docker-compose.prod.yml` publishes the web app on host port 8081 by default, the same port ADR-004 reserves for the API's blue slot. | The Blue-Green switch cannot start the blue API slot while the web container holds 8081. | Set `WEB_HOST_PORT` in `/opt/metro-web/.env.prod` (for example 80 behind the Nginx proxy) or move the API slots; decide in `PLT-T04`. **Closed 2026-12-04**: organisation variable `PROD_WEB_PORT=80`; the API slots use 127.0.0.1:8081/8082 and the API proxy port 8080. |
