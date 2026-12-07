@@ -12,6 +12,11 @@ server {
     proxy_read_timeout 5s;
     proxy_send_timeout 5s;
 
+    # Metrics are scraped by Prometheus on the internal Docker network only (NFR-OBS-03, PLT-T06).
+    location = /metrics {
+        return 404;
+    }
+
     location / {
         proxy_pass http://metro_api;
         proxy_set_header Host $host;

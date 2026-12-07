@@ -1,4 +1,3 @@
-# TEMPLATE: move this file to .github/workflows/cd-prod.yml (replace the old one), then delete it from infra/workflows/.
 # Continuous Delivery to Production VM (CDE - Production)
 # Responsibility: promote an ALREADY-BUILT, Dev-validated immutable GHCR commit-SHA image
 # to the DEI Production VM behind a human-in-the-loop GitHub Environment approval gate,
