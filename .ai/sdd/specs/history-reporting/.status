@@ -1,10 +1,10 @@
 feature: history-reporting
-phase: ready-for-implementation
+phase: implementation-and-validation
 requirements: approved
 design: approved
-tasks: ready
+tasks: implemented-unit-tested
 review: human-signed-off-2026-12-03
-validation: baseline-not-run
+validation: unit-passed-integration-pending-ci
 blocking_questions: none
-updated: 2026-12-03
-notes: Team sign-off 2026-12-03: all open decisions accepted as proposed (.ai/sdd/decision-log.md). No blocked tasks. Next step: write the failing tests (TDD baseline) listed first in tasks.md, record them in validation.md, then implement.
+updated: 2026-12-08
+notes: HIS-T01..05 implemented and unit-tested (Schedule EffectiveFrom/EffectiveTo versioning, Dapper HistoryQueryRepository, HistoryController in Metro.Api, NotificationHistoryController in Metro.Notifications per HIS-D2); HIS-T06 redeploy persistence test pending Docker/VM.

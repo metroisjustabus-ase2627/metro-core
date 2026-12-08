@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
   "project": "MetroIsJustABus",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "specReference": "docs/spec/requirements.md (v2) + Automated_Software_Development_Project_Complete.v1.1.pdf",
   "summary": {
     "totalRequirements": 71,
@@ -29,9 +29,17 @@
         "NET-T04",
         "NET-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Application/Metro.Application/Network/Handlers/NetworkQueryHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/NetworkQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/LinesController.cs",
+        "src/Presentation/Metro.Api/Controllers/StopsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-NET-02",
@@ -53,9 +61,19 @@
         "NET-T04",
         "NET-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Network/Services/ServiceDayResolver.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkQueryHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/NetworkQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/LinesController.cs",
+        "src/Presentation/Metro.Api/Controllers/StopsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-NET-03",
@@ -73,9 +91,16 @@
         "NET-T04",
         "NET-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Application/Metro.Application/Network/Handlers/NetworkQueryHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/NetworkQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/TripsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-NET-04",
@@ -93,9 +118,17 @@
         "DIS-T02",
         "DIS-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Disruptions/Services/DisruptionOverlayService.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkQueryHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/DisruptionQueryRepository.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Disruptions/DisruptionOverlayServiceTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-OPS-01",
@@ -115,9 +148,19 @@
         "OPS-T04",
         "OPS-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Network/Entities/Stop.cs",
+        "src/Domain/Metro.Domain/Network/Entities/Line.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/StopsController.cs",
+        "src/Presentation/Metro.Api/Controllers/LinesController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-OPS-02",
@@ -138,9 +181,18 @@
         "OPS-T04",
         "OPS-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Network/Entities/Schedule.cs",
+        "src/Domain/Metro.Domain/Network/Entities/ScheduledTripTemplate.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/LinesController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-OPS-03",
@@ -156,9 +208,16 @@
         "OPS-T01",
         "OPS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Network/Entities/Line.cs",
+        "src/Domain/Metro.Domain/Network/Entities/ScheduledTripTemplate.cs",
+        "src/Application/Metro.Application/Network/Validators/NetworkValidators.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-OPS-04",
@@ -178,9 +237,16 @@
         "DIS-T06",
         "DIS-T07"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Shared/Metro.Messaging.Contracts/NetworkChangedEventV1.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs",
+        "src/Domain/Metro.Domain/Messaging/OutboxMessage.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-DIS-01",
@@ -201,9 +267,17 @@
         "DIS-T04",
         "DIS-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Disruptions/Entities/Disruption.cs",
+        "src/Application/Metro.Application/Disruptions/Handlers/DisruptionHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/DisruptionsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Disruptions/DisruptionOverlayServiceTests.cs",
+        "tests/Metro.Application.Tests/Disruptions/DisruptionHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-DIS-02",
@@ -220,9 +294,16 @@
         "DIS-T04",
         "DIS-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Disruptions/Entities/Disruption.cs",
+        "src/Application/Metro.Application/Disruptions/Handlers/DisruptionHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/DisruptionsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Disruptions/DisruptionOverlayServiceTests.cs",
+        "tests/Metro.Application.Tests/Disruptions/DisruptionHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-DIS-03",
@@ -239,9 +320,16 @@
         "DIS-T04",
         "DIS-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Disruptions/Services/DisruptionOverlayService.cs",
+        "src/Application/Metro.Application/Disruptions/Validators/DisruptionValidators.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Disruptions/DisruptionOverlayServiceTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-TKT-01",
@@ -261,9 +349,16 @@
         "TKT-T04",
         "TKT-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Tickets/Entities/TicketType.cs",
+        "src/Application/Metro.Application/Tickets/Handlers/TicketHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/TicketTypesController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Tickets/TicketAndOccupancyDomainTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-TKT-02",
@@ -280,9 +375,15 @@
         "TKT-T04",
         "TKT-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Application/Metro.Application/Tickets/Handlers/TicketHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/TicketQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/TicketTypesController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-TKT-03",
@@ -300,9 +401,16 @@
         "TKT-T05",
         "TKT-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Tickets/Entities/Ticket.cs",
+        "src/Application/Metro.Application/Tickets/Handlers/TicketHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/TicketsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-TKT-04",
@@ -320,9 +428,15 @@
         "TKT-T04",
         "TKT-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Application/Metro.Application/Tickets/Handlers/TicketHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL/Mappings/Tickets/TicketMappings.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-TKT-05",
@@ -339,9 +453,15 @@
         "TKT-T04",
         "TKT-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Application/Metro.Application/Tickets/Handlers/TicketHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/TicketQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/TicketsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-TKT-06",
@@ -358,9 +478,14 @@
         "TKT-T02",
         "TKT-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Tickets/Entities/Ticket.cs",
+        "src/Domain/Metro.Domain/Tickets/Enums/TicketState.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Tickets/TicketAndOccupancyDomainTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-VAL-01",
@@ -380,9 +505,15 @@
         "VAL-T05",
         "VAL-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Application/Metro.Application/Validations/Handlers/ValidateTicketHandler.cs",
+        "src/Presentation/Metro.Api/Controllers/ValidationsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-VAL-02",
@@ -399,9 +530,15 @@
         "VAL-T02",
         "VAL-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Validations/Entities/ValidationRecord.cs",
+        "src/Application/Metro.Application/Validations/Handlers/ValidateTicketHandler.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-VAL-03",
@@ -418,9 +555,15 @@
         "VAL-T03",
         "VAL-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Validations/ValidationReasonCodes.cs",
+        "src/Domain/Metro.Domain/Validations/Entities/ValidationAttemptLog.cs",
+        "src/Application/Metro.Application/Validations/Handlers/ValidateTicketHandler.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-VAL-04",
@@ -438,9 +581,15 @@
         "VAL-T03",
         "VAL-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Application/Metro.Application/Validations/Handlers/ValidateTicketHandler.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL/Mappings/Tickets/TicketMappings.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-OCC-01",
@@ -458,9 +607,16 @@
         "VAL-T03",
         "VAL-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Occupancy/Entities/TripOccupancy.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL/Repositories/Tickets/TicketRepositories.cs",
+        "src/Application/Metro.Application/Validations/Handlers/ValidateTicketHandler.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-OCC-02",
@@ -477,9 +633,16 @@
         "VAL-T04",
         "VAL-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Application/Metro.Application/Occupancy/Queries/GetTripOccupancyForStaffQuery.cs",
+        "src/Presentation/Metro.Api/Controllers/OccupancyController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Tickets/TicketAndOccupancyDomainTests.cs",
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-OCC-03",
@@ -496,9 +659,15 @@
         "VAL-T02",
         "VAL-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Occupancy/Services/OccupancyLevelCalculator.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkQueryHandlers.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Tickets/TicketAndOccupancyDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-OCC-04",
@@ -517,9 +686,16 @@
         "OPS-T03",
         "OPS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Network/Entities/Line.cs",
+        "src/Domain/Metro.Domain/Network/Entities/ScheduledTripTemplate.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/TripsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-ACC-01",
@@ -627,9 +803,14 @@
         "SUB-T04",
         "SUB-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Notifications/Metro.Notifications/Domain/NotificationEntities.cs",
+        "src/Notifications/Metro.Notifications/Controllers/SubscriptionsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-SUB-02",
@@ -646,9 +827,13 @@
         "SUB-T04",
         "SUB-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Notifications/Metro.Notifications/Controllers/SubscriptionsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-SUB-03",
@@ -665,9 +850,14 @@
         "SUB-T01",
         "SUB-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Notifications/Metro.Notifications/Controllers/SubscriptionsController.cs",
+        "src/Notifications/Metro.Notifications/Services/NotificationEventProcessor.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-SUB-04",
@@ -684,9 +874,14 @@
       "tasks": [
         "SUB-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Notifications/Metro.Notifications/Services/NotificationEventProcessor.cs",
+        "src/Notifications/Metro.Notifications/Services/EventConsumerBackgroundService.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-SUB-05",
@@ -704,9 +899,13 @@
         "SUB-T04",
         "SUB-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Notifications/Metro.Notifications/Controllers/NotificationsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-SUB-06",
@@ -722,9 +921,14 @@
         "SUB-T01",
         "SUB-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Notifications/Metro.Notifications/Data/NotificationsDbContext.cs",
+        "src/Notifications/Metro.Notifications/Services/NotificationEventProcessor.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-HIS-01",
@@ -741,9 +945,16 @@
         "HIS-T03",
         "HIS-T04"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Application/Metro.Application/History/HistoryReporting.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/HistoryQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/HistoryController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-HIS-02",
@@ -761,9 +972,16 @@
         "HIS-T04",
         "HIS-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Application/Metro.Application/History/HistoryReporting.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/HistoryQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/HistoryController.cs",
+        "src/Notifications/Metro.Notifications/Controllers/NotificationHistoryController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "FR-HIS-03",
@@ -779,9 +997,16 @@
         "HIS-T01",
         "HIS-T02"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Network/Entities/Schedule.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/NetworkQueryRepository.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "NFR-AV-01",
@@ -799,9 +1024,15 @@
         "SUB-T03",
         "SUB-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-system-test"
+      "code": [
+        "src/Infrastructure/Metro.Infrastructure.RabbitMQ/OutboxRelayBackgroundService.cs",
+        "docker-compose.yml"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/OutboxRelayBackgroundServiceTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "NFR-AV-02",
@@ -853,9 +1084,14 @@
         "SUB-T01",
         "SUB-T05"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Notifications/Metro.Notifications/Services/NotificationEventProcessor.cs",
+        "src/Notifications/Metro.Notifications/Data/NotificationsDbContext.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "NFR-REL-03",
@@ -871,9 +1107,14 @@
         "SUB-T03",
         "SUB-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-recovery-test"
+      "code": [
+        "src/Infrastructure/Metro.Infrastructure.RabbitMQ/OutboxRelayBackgroundService.cs",
+        "src/Notifications/Metro.Notifications/Services/EventConsumerBackgroundService.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/OutboxRelayBackgroundServiceTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "NFR-CON-01",
@@ -891,9 +1132,16 @@
         "SUB-T03",
         "SUB-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Domain/Metro.Domain/Messaging/OutboxMessage.cs",
+        "src/Application/Metro.Application/Disruptions/Handlers/DisruptionHandlers.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Disruptions/DisruptionHandlersTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "NFR-SEC-01",
@@ -1037,9 +1285,15 @@
       "tasks": [
         "PLT-T06"
       ],
-      "code": [],
-      "tests": [],
-      "status": "pending-correlation-middleware"
+      "code": [
+        "src/Presentation/Metro.Api/Middleware/CorrelationIdMiddleware.cs",
+        "src/Presentation/Metro.Api/Middleware/HttpCorrelationContext.cs",
+        "src/Notifications/Metro.Notifications/Middleware/CorrelationIdMiddleware.cs"
+      ],
+      "tests": [
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "NFR-OBS-03",
@@ -1095,10 +1349,14 @@
         "SUB-T04"
       ],
       "code": [
-        "docs/architecture/architecture.mmd"
+        "docs/architecture/architecture.mmd",
+        "src/Notifications/Metro.Notifications/Program.cs",
+        "src/Notifications/Metro.Notifications/Dockerfile",
+        "docker-compose.yml",
+        "docs/report/system-design.md"
       ],
       "tests": [],
-      "status": "partial-architecture-defined-notifications-container-pending"
+      "status": "implemented"
     },
     {
       "requirementId": "CON-ARC-02",
@@ -1115,10 +1373,12 @@
       ],
       "code": [
         "Dockerfile",
-        "docker-compose.yml"
+        "docker-compose.yml",
+        "src/Notifications/Metro.Notifications/Program.cs",
+        "src/Notifications/Metro.Notifications/Dockerfile"
       ],
       "tests": [],
-      "status": "specified-pending-implementation"
+      "status": "implemented"
     },
     {
       "requirementId": "CON-ARC-03",
@@ -1135,10 +1395,12 @@
         "SUB-T05"
       ],
       "code": [
-        "docs/architecture/architecture.mmd"
+        "docs/architecture/architecture.mmd",
+        "src/Infrastructure/Metro.Infrastructure.RabbitMQ/RabbitMqEventPublisher.cs",
+        "src/Notifications/Metro.Notifications/Services/EventConsumerBackgroundService.cs"
       ],
       "tests": [],
-      "status": "partial-sync-http-done-async-amqp-pending"
+      "status": "implemented"
     },
     {
       "requirementId": "CON-ARC-04",
@@ -1157,10 +1419,14 @@
         "PLT-T05"
       ],
       "code": [
-        "src/Presentation/Metro.Api/Program.cs"
+        "src/Presentation/Metro.Api/Program.cs",
+        "src/Shared/Metro.Messaging.Contracts/DisruptionChangedEventV1.cs",
+        "src/Shared/Metro.Messaging.Contracts/NetworkChangedEventV1.cs",
+        "docs/schemas/events/disruption-changed.v1.schema.json",
+        "docs/schemas/events/network-changed.v1.schema.json"
       ],
       "tests": [],
-      "status": "partial-openapi-configured-event-schemas-and-contract-tests-pending"
+      "status": "implemented"
     },
     {
       "requirementId": "CON-ARC-05",
@@ -1181,10 +1447,11 @@
       ],
       "code": [
         "docs/adr/ADR-001-distributed-architecture-and-communication.md",
-        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md",
+        "docs/report/system-design.md"
       ],
       "tests": [],
-      "status": "implemented-adrs-published"
+      "status": "implemented"
     },
     {
       "requirementId": "CON-DEP-01",

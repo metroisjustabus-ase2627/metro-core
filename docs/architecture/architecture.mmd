@@ -8,24 +8,24 @@ flowchart TB
 
     subgraph system["MetroIsJustABus"]
         direction TB
-        web["metro-web<br/>Angular + Nginx"]
-        core["metro-core<br/>C# / .NET 10"]
+        web["metro-web<br/>Angular 22 + Nginx"]
+        core["metro-core<br/>C# / .NET 10 + Outbox Relay"]
         notifications["metro-notifications<br/>C# / .NET 10 (separate container)"]
-        db[("PostgreSQL 16<br/>(core schema)")]
-        dbn[("PostgreSQL 16<br/>(notifications schema, proposed Q-02)")]
-        broker[("RabbitMQ<br/>(AMQP)")]
+        db[("PostgreSQL 16<br/>(public schema)")]
+        dbn[("PostgreSQL 16<br/>(notifications schema)")]
+        broker[("RabbitMQ<br/>(AMQP: metro.events)")]
     end
 
-    visitor -->|HTTPS| web
-    passenger -->|HTTPS| web
-    ops -->|HTTPS| web
-    validator -->|HTTPS| web
+    visitor -->|HTTP/HTTPS| web
+    passenger -->|HTTP/HTTPS| web
+    ops -->|HTTP/HTTPS| web
+    validator -->|HTTP/HTTPS| web
     web -->|"HTTP/JSON (sync)"| core
-    web -.->|"HTTP/JSON (proposed Q-02)"| notifications
-    core -->|SQL| db
+    web -->|"HTTP/JSON (sync)"| notifications
+    core -->|"EF Core + Dapper (SQL)"| db
     core -->|"AMQP (Outbox async)"| broker
-    broker -->|"AMQP (at-least-once)"| notifications
-    notifications -.->|"SQL (proposed Q-02)"| dbn
+    broker -->|"AMQP (at-least-once + DLQ)"| notifications
+    notifications -->|"EF Core (SQL)"| dbn
 
     classDef person fill:#08427b,color:#fff,stroke:#052e56
     classDef container fill:#1168bd,color:#fff,stroke:#0b4884

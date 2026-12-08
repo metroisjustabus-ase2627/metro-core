@@ -58,6 +58,11 @@ namespace Metro.Application.Users.Handlers
                 await _unityOfWork.CommitAsync(cancellationToken);
                 return ApiResult<CreatedId>.Created(new CreatedId(entity.Id));
             }
+            catch (Exception ex) when (DatabaseExceptionInspector.IsUniqueViolation(ex))
+            {
+                await _unityOfWork.RollbackAsync(cancellationToken);
+                return ApiResult<CreatedId>.Conflict("Email is already registered.");
+            }
             catch
             {
                 await _unityOfWork.RollbackAsync(cancellationToken);

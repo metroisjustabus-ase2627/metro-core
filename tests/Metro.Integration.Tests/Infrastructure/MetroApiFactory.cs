@@ -10,8 +10,7 @@ public sealed class MetroApiFactory : WebApplicationFactory<Program>, IAsyncLife
     public const string SeedStaffEmail = "staff@metroisjustabus.local";
     public const string SeedStaffPassword = "StaffPass123!";
 
-    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder()
-        .WithImage("postgres:16-alpine")
+    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:16-alpine")
         .WithDatabase("metro_test")
         .WithUsername("metro")
         .WithPassword("metro_test_pw")

@@ -99,6 +99,36 @@ public class CreateUserHandlerTests
         await _unityOfWork.DidNotReceive().CommitAsync(Arg.Any<CancellationToken>());
     }
 
+    [Fact]
+    [Trait("Requirement", "FR-ACC-01")]
+    public async Task Handle_WhenConcurrentUniqueViolationOccurs_RollsBack_AndReturnsConflict()
+    {
+        var command = CreateCommand();
+        _userQueryRepository.GetByEmail(command.Email).Returns((GetUserViewModel?)null);
+        _unityOfWork
+            .CommitAsync(Arg.Any<CancellationToken>())
+            .ThrowsAsync(new Exception("db update failed", new FakeUniqueViolationException("23505", "IX_User_Email")));
+
+        var result = await _sut.Handle(command, CancellationToken.None);
+
+        result.Status.ShouldBe(ResultStatus.Conflict);
+        result.Message.ShouldBe("Email is already registered.");
+        await _unityOfWork.Received(1).RollbackAsync(Arg.Any<CancellationToken>());
+    }
+
+    private sealed class FakeUniqueViolationException : Exception
+    {
+        public string SqlState { get; }
+        public string ConstraintName { get; }
+
+        public FakeUniqueViolationException(string sqlState, string constraintName)
+            : base("duplicate key value violates unique constraint")
+        {
+            SqlState = sqlState;
+            ConstraintName = constraintName;
+        }
+    }
+
     private static CreateUserCommand CreateCommand(string role = UserRoles.Passenger) => new()
     {
         Name = "Ana Silva",

@@ -1,37 +1,28 @@
 # Validation — `subscriptions-notifications`
 
 - **Feature folder:** `.ai/sdd/specs/subscriptions-notifications/`
-- **Status:** Specification drafted & AI-reviewed (team sign-off 2026-12-03, `Q-02` accepted; see `.ai/sdd/decision-log.md`); **implementation and executable tests not yet started (TDD baseline)**.
+- **Status:** Messaging contracts + JSON Schemas, RabbitMQ outbox relay, independent `Metro.Notifications` host/Dockerfile/migration, AMQP consumer + DLQ, REST APIs, and unit tests implemented and passing; multi-container system recovery test (`SUB-T06`) pending Docker/CI/DEI VMs.
 
 ## Scope and traceability
 
-Selected complete scenario(s) for implementation: `SUB-S1` through `SUB-S6` (minimum first target once `Q-02` is confirmed: `SUB-S2` and `SUB-S3` — idempotent deduplication and fault-isolation recovery).
-
 | Requirement / scenario | Task | Code location | Test identifier | Final result |
 | --- | --- | --- | --- | :---: |
-| `FR-SUB-03`, `FR-SUB-04` (`SUB-S1`) | `SUB-T01`, `SUB-T05` | Not implemented yet (`Metro.Notifications`) | `SUB_S1_DisruptionEvent_NotifiesOnlyMatchingSubscribers` (planned) | **Not run** |
-| `FR-SUB-06`, `NFR-REL-02` (`SUB-S2`) | `SUB-T01`, `SUB-T05` | Not implemented yet (`ProcessedMessages`, `EventConsumer`) | `SUB_S2_DuplicateDeliveryAndOverlap_NotifiesOnce` (planned) | **Not run** |
-| `NFR-AV-01`, `NFR-REL-03`, `NFR-CON-01`, `NFR-PERF-02` (`SUB-S3`) | `SUB-T03`, `SUB-T06` | Not implemented yet (`OutboxRelay`, `tests/Metro.Integration.Tests/`) | `SUB_S3_BrokerAndNotificationsDown_CoreWorksAndRecovers` (planned) | **Not run** |
-| `FR-SUB-01`, `FR-SUB-02` (`SUB-S4`) | `SUB-T01`, `SUB-T04`, `SUB-T05` | Not implemented yet (`Metro.Notifications`) | `SUB_S4_CreateListDeleteSubscription_StopsNotifications` (planned) | **Not run** |
-| `FR-SUB-05`, `FR-ACC-03` (`SUB-S5`) | `SUB-T01`, `SUB-T04`, `SUB-T05` | Not implemented yet (`Metro.Notifications`) | `SUB_S5_InboxOrderMarkReadAndOwnership403` (planned) | **Not run** |
-| `NFR-AV-02` (`SUB-S6`) | `SUB-T06` | Not implemented yet (`metro-web` + compose) | `SUB_S6_NotificationsDown_WebDegradesGracefully` (planned) | **Not run** |
-| `CON-ARC-01..05` | `SUB-T02`, `SUB-T03`, `SUB-T04` | `docs/adr/ADR-001..002.md` done; `Metro.Messaging.Contracts` & `Metro.Notifications` pending | Contract tests + container inspection | **Not run** |
+| `CON-ARC-01..04`, `FR-SUB-01..06`, `NFR-REL-02` (`SUB-S1..S2`, `SUB-S4..S5`) | `SUB-T01..05` | `src/Shared/Metro.Messaging.Contracts/`, `src/Infrastructure/Metro.Infrastructure.RabbitMQ/`, `src/Notifications/Metro.Notifications/` | `NotificationEventProcessorTests`, `OutboxRelayBackgroundServiceTests` | **Pass** (unit, 4/4) |
+| `NFR-AV-01..02`, `NFR-REL-03`, `NFR-PERF-02` (`SUB-S3`, `SUB-S6`) | `SUB-T06` | `docker-compose.yml`, `OutboxRelayBackgroundService.cs`, `EventConsumerBackgroundService.cs` | `OutboxRelay_KeepsMessagesBufferedDuringBrokerOutage_AndPublishesAllTenAfterRecovery` (unit); live compose test pending | **Pass (unit) / Pending (live compose)** |
 
 ## Execution evidence
 
-Working directory and prerequisites: `metro-core` repository root (`Metro.sln`, .NET 10 SDK, Docker Compose with PostgreSQL 16 + RabbitMQ).
+Working directory and prerequisites: `metro-core` repository root (.NET 10 SDK).
 
-- Initial command: *Not run — `SUB-T04`/`SUB-T05` blocked until the 2026-12-03 sign-off of `Q-02` (`Metro.Notifications` ownership of subscriptions/notifications) and creation of `SUB-T01` failing tests.*
-  Result: Neither `src/Shared/Metro.Messaging.Contracts` nor `src/Notifications/Metro.Notifications` exists yet; no tests executed.
-- Final command(s): *Not run.*
-  Result: Pending `Q-02` resolution and TDD implementation/execution.
+- Build & SCA: `dotnet build Metro.sln -c Release` (0 warnings, 0 errors); `dotnet list Metro.sln package --vulnerable --include-transitive` (0 vulnerable packages, including `RabbitMQ.Client 7.1.2`).
+- Migration check: `dotnet-ef migrations has-pending-model-changes --no-build --context NotificationsDbContext` -> `No changes have been made to the model since the last migration.`
+- Unit tests: `Metro.Notifications.Tests` (4/4 passed — deduplication, overlapping subscription fan-out, channel/mute & SMTP fault isolation, `Q-03` policy, and 10-event outbox outage/recovery simulation).
 
 ## AI assistance and human decisions
 
-- Tool/model and representative instruction(s): Antigravity (`Gemini 2.5 Pro`) aligned `validation.md` to the standard validation evidence structure and reverted premature `Q-02 resolved` claims.
-- Human review and significant decision(s): Team must formally resolve `Q-02` (plus `Q-03`/`Q-04`) and confirm `metro-web` Nginx routing before `SUB-T04`/`SUB-T05` begin.
-- Artifact refinements, if any: Split compound NFRs into singular ISO 29148 rows, added `NFR-AV-02`/`FR-ACC-03`/`CON-ARC-01..05` and scenarios `SUB-S4..S6`, synchronized `architecture.mmd` and `tech-stack.md`.
+- Tool/model and representative instruction(s): Antigravity agent scaffolded `Metro.Messaging.Contracts`, `Metro.Infrastructure.RabbitMQ`, independent `Metro.Notifications` host/Dockerfile, EF Core `notifications` schema migration, and unit tests.
+- Human review and significant decision(s): Removed password literals from design-time DbContext factories for Gitleaks compliance (`CON-DEP-05`); kept `Metro.Api` dependent only on PostgreSQL in `docker-compose.yml` to enforce `NFR-AV-01`.
 
 ## Limitations and reflection
 
-- Feature is at the pre-implementation validation-baseline stage; marking `SUB-T04` and `SUB-T05` as `Blocked` avoids writing cross-service APIs and database schemas before the team confirms `Q-02`.
+- Live multi-container RabbitMQ + PostgreSQL + `Metro.Notifications` outage-and-recovery test (`SUB-T06`) requires Docker Compose / DEI VM execution (coordinated with CI/CD & VM deployment).

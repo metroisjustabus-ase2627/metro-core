@@ -15,6 +15,8 @@ using Metro.Domain.Users;
 using Metro.Infrastructure.Auth.Services;
 using Metro.Api.Exceptions;
 using Metro.Api.Middleware;
+using Metro.Domain.Messaging;
+using Metro.Infrastructure.RabbitMQ;
 using Prometheus;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
@@ -29,6 +31,8 @@ builder.Logging.AddJsonConsole(options => options.IncludeScopes = true);
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICorrelationContext, HttpCorrelationContext>();
 
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IPasswordService, PasswordService>();
@@ -175,6 +179,7 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.AddPostgreSQL(builder.Configuration);
 builder.Services.AddPostgreSQLDapper(builder.Configuration);
 builder.Services.AddFileStorage();
+builder.Services.AddRabbitMqOutboxRelay(builder.Configuration);
 
 var postgresConnection = configuration["PostgreSQL:Connection"]
     ?? throw new InvalidOperationException("PostgreSQL:Connection is not configured.");

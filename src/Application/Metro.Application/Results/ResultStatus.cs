@@ -7,6 +7,7 @@ namespace Metro.Application.Results
         NoContent,
         BadRequest,
         Unauthorized,
+        Forbidden,
         NotFound,
         Conflict,
         InternalError
