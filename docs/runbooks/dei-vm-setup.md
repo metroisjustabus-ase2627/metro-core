@@ -39,7 +39,18 @@ openssl rand -base64 24   # POSTGRES_PASSWORD
 | `JWT_ACCESS_MINUTES` | 60 | **60** | `docker-compose.prod.yml` defaults to 30, but `accounts-access` (D-ACC-02) specifies 60. Set it explicitly. |
 | `API_HOST_PORT` | 8080 | 8080 | Must match the `DEV_API_PORT` / `PROD_API_PORT` variables below. |
 
-`chmod 600 /opt/metro-core/.env.*` after creating them. Repeat for `metro-web` (`/opt/metro-web/.env.<env>`: `WEB_HOST_PORT`, `API_UPSTREAM`) following that repository's compose files.
+`chmod 600 /opt/metro-core/.env.*` after creating them.
+
+**RabbitMQ (added 2026-12-08, `SUB-T03`):** the stack now includes RabbitMQ and the notification service. Add the RabbitMQ password once on each VM, before the first deploy that contains them (compose refuses to start without it):
+
+```bash
+printf "RABBITMQ_USER=metro\nRABBITMQ_PASSWORD=%s\n" "$(openssl rand -hex 24)" >> /opt/metro-core/.env.dev    # on metro-dev
+printf "RABBITMQ_USER=metro\nRABBITMQ_PASSWORD=%s\n" "$(openssl rand -hex 24)" >> /opt/metro-core/.env.prod   # on metro-prod
+```
+
+RabbitMQ creates its user only the first time its volume is created, so change the password later by deleting the volume, not by editing `.env`. Ports: notifications `8090` (dev and prod), RabbitMQ management `15672` (dev: DEI network; prod: 127.0.0.1 only, use `ssh -L 15672:127.0.0.1:15672 admin@10.17.0.232`).
+
+ Repeat for `metro-web` (`/opt/metro-web/.env.<env>`: `WEB_HOST_PORT`, `API_UPSTREAM`) following that repository's compose files.
 
 ## 3. Register one runner per VM
 
@@ -119,7 +130,7 @@ The `/metrics` endpoint is not served by the public proxy (Nginx returns 404); P
 | # | Gap | Effect | Where to fix |
 | --- | --- | --- | --- |
 | G1 | `docker-compose.prod.yml` has a single `api` container; the Blue-Green slots (`blue:8081`, `green:8082`) and the Nginx switch of ADR-004 are not implemented yet. | The first production deploys are in-place (short downtime). `CON-DEP-04` is not met until `PLT-T04` adds the two slots and the switch. | **Closed in repo 2026-12-07** (`PLT-T04`): two slots + Nginx switch + `deploy-bluegreen.sh`; live after merge to `main`. |
-| G2 | `rabbitmq` and `notifications` are not in the compose files yet. | Dev/Prod run only the core and PostgreSQL. | `SUB-T03`, `SUB-T04` |
+| G2 | `rabbitmq` and `notifications` are not in the compose files yet. | Dev/Prod run only the core and PostgreSQL. | **Closed in repo 2026-12-08** (`SUB-T03` deploy part): CI image, Dev/Prod compose, `infra/deploy-notifications.sh`. |
 | G3 | No monitoring stack yet (Prometheus/Grafana + alert). | `NFR-OBS-03` open. | **Closed in repo 2026-12-07** (`PLT-T06`): `infra/observability/` + `/metrics` in the API; start it with section 6b. |
 | G4 | Prod JWT default (30 min) differs from the spec (60 min). | Shorter sessions in prod. | **Closed 2026-12-04**: `.env.prod` sets 60 and the compose default is now 60. |
 | G5 | The UFW rules opened by `bootstrap-vm.sh` do not limit ports that Docker publishes (Docker writes its own iptables rules). | Ports published by compose are reachable even if UFW does not list them. | Acceptable inside the DEI network; note it in the report. |

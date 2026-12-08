@@ -192,15 +192,45 @@ jobs:
           cache-to: type=gha,mode=max
           provenance: false
 
+      # Second deployable component (ADR-001): the independent notification service, same commit SHA.
+      - name: Compute notification service image tags and OCI labels
+        id: meta_notifications
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/metroisjustabus-ase2627/metro-notifications
+          tags: |
+            type=sha,format=long,prefix=
+            type=raw,value=latest,enable={{is_default_branch}}
+          labels: |
+            org.opencontainers.image.title=metro-notifications
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+
+      - name: Build and push notification service (Build Only Once)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./src/Notifications/Metro.Notifications/Dockerfile
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta_notifications.outputs.tags }}
+          labels: ${{ steps.meta_notifications.outputs.labels }}
+          build-args: |
+            APP_VERSION=${{ github.sha }}
+          cache-from: type=gha,scope=notifications
+          cache-to: type=gha,mode=max,scope=notifications
+          provenance: false
+
       - name: Artifact summary
         if: github.event_name != 'pull_request'
         env:
           IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+          NOTIFICATIONS_TAGS: ${{ steps.meta_notifications.outputs.tags }}
         run: |
           {
             echo "### Published immutable CI artifact"
             echo
             echo '```'
             printf '%s\n' "$IMAGE_TAGS"
+            printf '%s\n' "$NOTIFICATIONS_TAGS"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

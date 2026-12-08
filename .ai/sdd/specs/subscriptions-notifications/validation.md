@@ -18,6 +18,12 @@ Working directory and prerequisites: `metro-core` repository root (.NET 10 SDK).
 - Migration check: `dotnet-ef migrations has-pending-model-changes --no-build --context NotificationsDbContext` -> `No changes have been made to the model since the last migration.`
 - Unit tests: `Metro.Notifications.Tests` (4/4 passed — deduplication, overlapping subscription fan-out, channel/mute & SMTP fault isolation, `Q-03` policy, and 10-event outbox outage/recovery simulation).
 
+- 2026-12-08 (`SUB-T03` deployment part, Filippo + Claude Opus 5.5, tests first):
+  - **Red:** `bash tests/infra/notifications_deploy_test.sh` before `infra/deploy-notifications.sh` existed → `Result: 6 passed, 13 failed` (the 6 passing checks only assert a non-zero exit or no docker call).
+  - **Green:** same command after the script → `Result: 19 passed, 0 failed` (N1 first release starts RabbitMQ before notifications and never recreates PostgreSQL; N2 new release; N3 broken release → previous version restored, exit non-zero; N4 broken first release → service stopped; N5 Blue-Green tags in `slots.env` kept; N6 non-SHA tag refused). Mutation check: without the rollback line the suite reports `2 failed`. `bash tests/infra/bluegreen_test.sh` still `21 passed, 0 failed`.
+  - `docker compose -f docker-compose.prod.yml --env-file <test env> config -q` and `IMAGE_TAG=abc docker compose -f docker-compose.dev.yml --env-file <test env> config -q` → OK; without `RABBITMQ_PASSWORD` both refuse to start (`required variable RABBITMQ_PASSWORD is missing a value`). Workflow templates parse as YAML.
+  - **Not run yet:** CI build of `metro-notifications`, live CD-Dev and CDE-Prod with the full stack (after merge to `main`).
+
 ## AI assistance and human decisions
 
 - Tool/model and representative instruction(s): Antigravity agent scaffolded `Metro.Messaging.Contracts`, `Metro.Infrastructure.RabbitMQ`, independent `Metro.Notifications` host/Dockerfile, EF Core `notifications` schema migration, and unit tests.

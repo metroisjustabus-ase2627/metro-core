@@ -1,6 +1,7 @@
 # Reproducible development deployment using versioned GHCR images (CON-DEP-01, CON-DEP-02, CON-CI-02).
-# Usage on the dev VM (with .env.dev present):
-#   IMAGE_TAG=<commit-sha> docker compose -f docker-compose.dev.yml --env-file .env.dev pull
+# One commit SHA for the whole stack: the core API and the notification service come from the same CI run.
+# cd-dev.yml runs (on the dev VM, with .env.dev present):
+#   IMAGE_TAG=<commit-sha> docker compose -f docker-compose.dev.yml --env-file .env.dev pull api notifications rabbitmq
 #   IMAGE_TAG=<commit-sha> docker compose -f docker-compose.dev.yml --env-file .env.dev up -d
 
 services:
@@ -19,6 +20,26 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-metro} -d ${POSTGRES_DB:-metro_dev}"]
       interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: metro-dev-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-metro}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+    ports:
+      # Management UI, reachable inside the DEI network for demos (login with RABBITMQ_USER / RABBITMQ_PASSWORD).
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
+    volumes:
+      - metro_dev_rmqdata:/var/lib/rabbitmq
+    networks:
+      - metro-dev-net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
       timeout: 5s
       retries: 10
 
@@ -44,6 +65,13 @@ services:
       Authentication__JWT__RefreshTokenExpiresInDays: ${JWT_REFRESH_DAYS:-7}
       Seed__StaffEmail: ${SEED_STAFF_EMAIL:-staff@metroisjustabus.local}
       Seed__StaffPassword: ${SEED_STAFF_PASSWORD:-}
+      # Outbox relay: core events go to RabbitMQ (ADR-002). The API does not wait for RabbitMQ to start.
+      RabbitMQ__Enabled: "true"
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__UserName: ${RABBITMQ_USER:-metro}
+      RabbitMQ__Password: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      RabbitMQ__ExchangeName: metro.events
     networks:
       - metro-dev-net
     healthcheck:
@@ -53,8 +81,45 @@ services:
       retries: 5
       start_period: 30s
 
+  # Independent notification service (ADR-001): own container, own schema, consumes core events from RabbitMQ.
+  notifications:
+    image: ghcr.io/metroisjustabus-ase2627/metro-notifications:${IMAGE_TAG:-latest}
+    container_name: metro-dev-notifications
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "${NOTIFICATIONS_HOST_PORT:-8090}:8081"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ASPNETCORE_URLS: http://+:8081
+      DeveloperEnvironments: ${DEVELOPER_ENVIRONMENTS:-true}
+      APP_VERSION: ${IMAGE_TAG:-latest}
+      PostgreSQL__Connection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-metro_dev};Username=${POSTGRES_USER:-metro};Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      Authentication__JWT__Issuer: ${JWT_ISSUER:-metro-core}
+      Authentication__JWT__Audience: ${JWT_AUDIENCE:-metro-core-api}
+      Authentication__JWT__Key: ${JWT_KEY:?JWT_KEY is required}
+      RabbitMQ__Enabled: "true"
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__UserName: ${RABBITMQ_USER:-metro}
+      RabbitMQ__Password: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      RabbitMQ__ExchangeName: metro.events
+    networks:
+      - metro-dev-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
 volumes:
   metro_dev_pgdata:
+  metro_dev_rmqdata:
 
 networks:
   metro-dev-net:

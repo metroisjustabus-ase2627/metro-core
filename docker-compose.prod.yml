@@ -6,8 +6,11 @@
 #   cd /opt/metro-core && bash deploy-bluegreen.sh <40-char-sha>
 #   cd /opt/metro-core && bash deploy-bluegreen.sh --rollback      # switch back to the warm previous slot
 #
-# Files next to this one on the VM (never in Git, CON-DEP-05): .env.prod (secrets), slots.env (BLUE_TAG/GREEN_TAG),
-# active_slot, nginx/api.conf (generated from api.conf.template).
+# The notification service and RabbitMQ (ADR-001, SUB-T03) are released by infra/deploy-notifications.sh,
+# which cd-prod.yml runs first with the same SHA.
+#
+# Files next to this one on the VM (never in Git, CON-DEP-05): .env.prod (secrets, incl. RABBITMQ_PASSWORD),
+# slots.env (BLUE_TAG/GREEN_TAG/NOTIFICATIONS_TAG), active_slot, nginx/api.conf (generated from api.conf.template).
 #
 # HTTPS (NFR-SEC-03) is out of scope for the final delivery (docs/final-delivery-plan.md §7): the proxy serves HTTP
 # inside the DEI network.
@@ -29,6 +32,13 @@ x-api: &api
     Authentication__JWT__RefreshTokenExpiresInDays: ${JWT_REFRESH_DAYS:-7}
     Seed__StaffEmail: ${SEED_STAFF_EMAIL:-staff@metroisjustabus.local}
     Seed__StaffPassword: ${SEED_STAFF_PASSWORD:-}
+    # Outbox relay: core events go to RabbitMQ (ADR-002). If RabbitMQ is down they wait in the outbox.
+    RabbitMQ__Enabled: "true"
+    RabbitMQ__HostName: rabbitmq
+    RabbitMQ__Port: "5672"
+    RabbitMQ__UserName: ${RABBITMQ_USER:-metro}
+    RabbitMQ__Password: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+    RabbitMQ__ExchangeName: metro.events
   networks:
     - metro-prod-net
   healthcheck:
@@ -56,6 +66,62 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: metro-prod-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-metro}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+    ports:
+      # Management UI on the VM only (open it through an SSH tunnel).
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - metro_prod_rmqdata:/var/lib/rabbitmq
+    networks:
+      - metro-prod-net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Independent notification service (ADR-001): own container, own schema, consumes core events from RabbitMQ.
+  notifications:
+    image: ghcr.io/metroisjustabus-ase2627/metro-notifications:${NOTIFICATIONS_TAG:-none}
+    container_name: metro-prod-notifications
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "${NOTIFICATIONS_HOST_PORT:-8090}:8081"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8081
+      DeveloperEnvironments: "false"
+      APP_VERSION: ${NOTIFICATIONS_TAG:-none}
+      PostgreSQL__Connection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-metro_prod};Username=${POSTGRES_USER:-metro};Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      Authentication__JWT__Issuer: ${JWT_ISSUER:-metro-core}
+      Authentication__JWT__Audience: ${JWT_AUDIENCE:-metro-core-api}
+      Authentication__JWT__Key: ${JWT_KEY:?JWT_KEY is required}
+      RabbitMQ__Enabled: "true"
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__UserName: ${RABBITMQ_USER:-metro}
+      RabbitMQ__Password: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      RabbitMQ__ExchangeName: metro.events
+    networks:
+      - metro-prod-net
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   # Blue slot: localhost:8081 only (reachable by the proxy and by the deploy script, not from outside).
   api-blue:
@@ -93,6 +159,7 @@ services:
 
 volumes:
   metro_prod_pgdata:
+  metro_prod_rmqdata:
 
 networks:
   metro-prod-net:
