@@ -24,6 +24,8 @@ Working directory and prerequisites: `metro-core` repository root (.NET 10 SDK).
   - `docker compose -f docker-compose.prod.yml --env-file <test env> config -q` and `IMAGE_TAG=abc docker compose -f docker-compose.dev.yml --env-file <test env> config -q` → OK; without `RABBITMQ_PASSWORD` both refuse to start (`required variable RABBITMQ_PASSWORD is missing a value`). Workflow templates parse as YAML.
   - **Not run yet:** CI build of `metro-notifications`, live CD-Dev and CDE-Prod with the full stack (after merge to `main`).
 
+- 2026-12-08 18:32 UTC, **live system test on the Dev VM** (`tests/system/e2e_disruption_notification.sh --fault`, images `48e339d`): `Result: 15 passed, 0 failed`. `SUB-S1`: notification with the same `X-Correlation-Id` after ~2 s (`NFR-PERF-02` < 60 s, `NFR-OBS-02`). `SUB-S3` / `NFR-AV-01`: with `metro-dev-notifications` stopped, `GET /api/v1/lines` = 200 and a new disruption = 201; after restart the waiting event was delivered in ~2 s. `FR-SUB-06` / `NFR-REL-02`: 1 notification per event. Full output: `docs/evidence/system-test-dev-2026-12-08.md`.
+
 ## AI assistance and human decisions
 
 - Tool/model and representative instruction(s): Antigravity agent scaffolded `Metro.Messaging.Contracts`, `Metro.Infrastructure.RabbitMQ`, independent `Metro.Notifications` host/Dockerfile, EF Core `notifications` schema migration, and unit tests.
