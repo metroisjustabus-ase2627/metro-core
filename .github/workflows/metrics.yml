@@ -1,0 +1,60 @@
+# Pipeline metrics export (docs/metrics-plan.md, M9 and M10).
+# Run it by hand from the Actions tab ("Run workflow"). It exports every workflow run and its jobs
+# with the GitHub CLI, summarises them with .ai/logs/tools/ci-metrics.mjs, shows the summary on the
+# run page and uploads the raw JSON plus the summary as an artifact for docs/evidence/.
+# Read-only: it never pushes, deploys or changes anything.
+# Requirements: CON-PRC-02 (evidence), CON-CI-01..04 (pipeline behaviour).
+
+name: Metrics export
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum number of runs to export"
+        required: false
+        default: "300"
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  export:
+    name: Export pipeline metrics
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LIMIT: ${{ inputs.limit }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate input
+        run: |
+          set -euo pipefail
+          [[ "$LIMIT" =~ ^[0-9]{1,4}$ ]] || { echo "::error::limit must be a number"; exit 1; }
+
+      - name: Export runs and jobs
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          gh run list -R "$GITHUB_REPOSITORY" -L "$LIMIT" \
+            --json databaseId,name,headBranch,headSha,event,status,conclusion,createdAt,updatedAt,workflowName \
+            > evidence/runs.json
+          for id in $(jq -r '.[].databaseId' evidence/runs.json); do
+            gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
+              | jq --argjson id "$id" '{runId: $id, jobs: [.jobs[] | {name, conclusion, startedAt, completedAt}]}'
+          done | jq -s . > evidence/jobs.json
+
+      - name: Summarise
+        run: |
+          set -euo pipefail
+          node .ai/logs/tools/ci-metrics.mjs evidence/runs.json evidence/jobs.json > evidence/ci-metrics.md
+          cat evidence/ci-metrics.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-metrics-${{ github.event.repository.name }}
+          path: evidence/
+          retention-days: 30

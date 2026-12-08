@@ -1,0 +1,22 @@
+# Prometheus configuration for the Production VM (NFR-OBS-03, PLT-T06).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    environment: production
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  # Both Blue-Green slots (ADR-004). The inactive slot may be stopped; the alert rule looks at all slots together.
+  - job_name: metro-api
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - metro-prod-api-blue:8080
+          - metro-prod-api-green:8080
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

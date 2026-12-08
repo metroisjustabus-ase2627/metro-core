@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metroisjustabus.local/schemas/events/disruption-changed.v1.schema.json",
+  "title": "DisruptionChangedEventV1",
+  "type": "object",
+  "required": [
+    "messageId",
+    "schemaVersion",
+    "occurredAtUtc",
+    "correlationId",
+    "disruptionId",
+    "changeKind",
+    "disruptionType",
+    "scope",
+    "stopIds",
+    "tripTemplateIds",
+    "startsAtUtc",
+    "endsAtUtc",
+    "summary"
+  ],
+  "properties": {
+    "messageId": { "type": "string", "format": "uuid" },
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "occurredAtUtc": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string" },
+    "disruptionId": { "type": "string", "format": "uuid" },
+    "changeKind": { "type": "string", "enum": ["Created", "Updated", "Closed"] },
+    "disruptionType": { "type": "string", "enum": ["Delay", "Cancellation", "Diversion", "Other"] },
+    "scope": { "type": "string", "enum": ["Line", "Stop", "Trip", "PeriodOnLine"] },
+    "lineId": { "type": ["string", "null"], "format": "uuid" },
+    "stopIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+    "tripTemplateIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+    "startsAtUtc": { "type": "string", "format": "date-time" },
+    "endsAtUtc": { "type": "string", "format": "date-time" },
+    "delayMinutes": { "type": ["integer", "null"], "minimum": 1 },
+    "delayDeltaMinutes": { "type": ["integer", "null"] },
+    "summary": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

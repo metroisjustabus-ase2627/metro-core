@@ -37,7 +37,8 @@ namespace Metro.Application.Auth.Handlers
         {
             var unauthorized = ApiResult<LoginViewModel>.Unauthorized();
 
-            var user = await _userRepository.GetEmail(request.Email!);
+            var normalizedEmail = request.Email!.Trim().ToLowerInvariant();
+            var user = await _userRepository.GetEmail(normalizedEmail);
 
             if (user is null)
             {

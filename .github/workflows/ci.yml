@@ -1,5 +1,5 @@
 # Continuous Integration (CI) — Metro Core
-# Responsibility (T03): integrate, build, run unit tests with coverage, verify quality & security,
+# Responsibility: integrate, build, run unit tests with coverage, verify quality & security,
 # and produce ONE immutable versioned Docker artifact tagged with the commit SHA (Build Only Once).
 # Deployment is intentionally separated into cd-dev.yml (CD to Dev VM) and cd-prod.yml (CDE to Prod VM).
 # Requirements: CON-CI-01, CON-CI-02, CON-DEP-01, CON-DEP-05.
@@ -194,11 +194,13 @@ jobs:
 
       - name: Artifact summary
         if: github.event_name != 'pull_request'
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
           {
             echo "### Published immutable CI artifact"
             echo
             echo '```'
-            echo "${{ steps.meta.outputs.tags }}"
+            printf '%s\n' "$IMAGE_TAGS"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

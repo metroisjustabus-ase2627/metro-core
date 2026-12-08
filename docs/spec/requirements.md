@@ -1,6 +1,6 @@
 # MetroIsJustABus – Requirements Specification v2
 
-Version 2 · 9 November 2026 · Status: draft. Team decisions D-01 to D-08 (section 8) still need team confirmation.
+Version 2 · 9 November 2026 · Status: approved. Team decisions D-01 to D-08 and answers Q-01 to Q-04 (section 8) confirmed on 2026-12-03.
 
 ## 1. Purpose and method
 
@@ -8,10 +8,10 @@ This is version 2 of the system-level requirements. It answers the Milestone 1 f
 
 **Framework used**
 
-- **Quality of each requirement** (ISO/IEC/IEEE 29148, lecture T6): necessary, unambiguous, singular (one need per ID), verifiable, feasible, traceable.
+- **Quality of each requirement** (ISO/IEC/IEEE 29148): necessary, unambiguous, singular (one need per ID), verifiable, feasible, traceable.
 - **Wording** (EARS patterns): *The system shall…* (always), *When \<event>, the system shall…*, *While \<state>, the system shall…*, *If \<unwanted case>, then the system shall…*, *Where \<option>, the system shall…*.
 - **Classification**: Functional requirements (FR) = behaviour a user or component can observe. Quality requirements (NFR) = how well the system behaves, always with a measurable criterion. Constraints (CON) = fixed decisions imposed by the statement on architecture, delivery or process. In v1 these three were mixed in one NFR list.
-- **Origin of each requirement** (PL6): **S** = stated in the project statement, **D** = derived (a necessary consequence of a stated requirement), **T** = team decision (listed in section 8, with its reason).
+- **Origin of each requirement**: **S** = stated in the project statement, **D** = derived (a necessary consequence of a stated requirement), **T** = team decision (listed in section 8, with its reason).
 - **Priority** (MoSCoW): Must / Should / Could.
 - **Verification**: every requirement has an observable acceptance outcome or a verification method (Test, Inspection, Demonstration, Analysis).
 
@@ -24,7 +24,7 @@ This is version 2 of the system-level requirements. It answers the Milestone 1 f
 - Replaced line-number references with source IDs and short quotations (section 2).
 - Added out-of-scope items (section 7) and assumptions, decisions and open questions (section 8).
 
-**How it is used (SDD)**: this document is the shared technical specification. It lives in the repositories as `docs/spec/requirements.md`, versioned with the code. Each feature in `.ai/sdd/specs/<feature>/` refines its requirements with full Given/When/Then scenarios, design and tasks, and references these IDs instead of repeating them. When code and specification disagree, the code changes (lecture T4B).
+**How it is used (SDD)**: this document is the shared technical specification. It lives in the repositories as `docs/spec/requirements.md`, versioned with the code. Each feature in `.ai/sdd/specs/<feature>/` refines its requirements with full Given/When/Then scenarios, design and tasks, and references these IDs instead of repeating them. When code and specification disagree, the code changes (SDD Rule #1).
 
 ## 2. Sources
 
@@ -288,7 +288,7 @@ The items below will not be built. Agents must not implement them, and any requi
 
 ## 8. Assumptions, team decisions and open questions
 
-Where the statement is silent, the team decides and gives a reason. These are proposals until the team confirms them. Open questions block only the requirements listed next to them.
+Where the statement is silent, the team decides and gives a reason. All decisions and answers below were confirmed by the team on 2026-12-03 (record: `.ai/sdd/decision-log.md`).
 
 ### 8.1 Team decisions
 
@@ -307,14 +307,14 @@ Where the statement is silent, the team decides and gives a reason. These are pr
 
 | ID | Assumption | Affects |
 | --- | --- | --- |
-| A-01 | Service day types are weekdays, Saturday, and Sunday or holiday. | FR-NET-02, FR-OPS-02 |
+| A-01 | Service day types are weekdays, Saturday and Sunday; a public holiday uses the schedule of its calendar day (NC-D2, confirmed 2026-12-03). | FR-NET-02, FR-OPS-02 |
 | A-02 | No data exists on passengers leaving the bus, so occupancy counts boardings and is an upper bound of the people on board. | FR-OCC-01..03 |
 | A-03 | One vehicle serves each trip, so capacity belongs to the trip. | FR-OCC-04 |
 | A-04 | All times are in one time zone (Europe/Lisbon). | FR-NET-02, FR-VAL-01 |
 
-### 8.3 Open questions
+### 8.3 Open questions (answered 2026-12-03)
 
-| ID | Question | Proposed answer | Blocks |
+| ID | Question | Answer (accepted 2026-12-03) | Blocked until then |
 | --- | --- | --- | --- |
 | Q-01 | Does a ticket's validity period start at acquisition or at first validation? | At first validation for time-based passes, at acquisition for journey-based tickets. | FR-VAL-01, FR-TKT-06 |
 | Q-02 | Which component owns subscriptions and decides who is affected? The v1 document says the core manages subscriptions (§4.2) but that notifications chooses the recipients (§4.3). | Move subscriptions and preferences into the notification component; core events carry the affected line, stop and trip IDs. To be settled in the design. | FR-SUB-01..06, FR-OPS-04 |
@@ -361,7 +361,7 @@ Every v1 requirement survives in v2: 3 were reclassified as functional, 2 pairs 
 | `network-consultation` | FR-NET-01..03 | 3 |
 | `disruptions` | FR-DIS-01..03, FR-NET-04, FR-OPS-04 | 4 |
 | `tickets` | FR-TKT-01..06 | 5 |
-| `ticket-validation-occupancy` | FR-VAL-01..04, FR-OCC-01..03 | 6 (good PL6 candidate: rich rules, duplicates, cross-component) |
+| `ticket-validation-occupancy` | FR-VAL-01..04, FR-OCC-01..03 | 6 (high-criticality slice: rich rules, duplicates, cross-component) |
 | `subscriptions-notifications` | FR-SUB-01..06, NFR-AV-01, NFR-REL-02..03, NFR-CON-01, NFR-PERF-02 | 7 (resolve Q-02 first) |
 | `history-reporting` | FR-HIS-01..03, NFR-DATA-01 | 8 |
 | Cross-cutting (steering and pipeline) | NFR-OBS-*, NFR-PERF-01, NFR-REL-01, NFR-SEC-03, all CON-* | Milestone 2 onward |

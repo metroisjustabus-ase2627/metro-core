@@ -31,7 +31,8 @@ namespace Metro.Application.Users.Handlers
 
         public async Task<ApiResult<CreatedId>> Handle(CreateUserCommand request, CancellationToken cancellationToken)
         {
-            GetUserViewModel? userViewModel = await _userQueryRepository.GetByEmail(request.Email);
+            var normalizedEmail = request.Email.Trim().ToLowerInvariant();
+            GetUserViewModel? userViewModel = await _userQueryRepository.GetByEmail(normalizedEmail);
 
             if (userViewModel is not null)
             {
@@ -42,7 +43,7 @@ namespace Metro.Application.Users.Handlers
 
             var entity = new User(
                 name: request.Name,
-                email: request.Email,
+                email: normalizedEmail,
                 document: request.Document,
                 phone: request.Phone,
                 password: hashedPassword,
@@ -56,6 +57,11 @@ namespace Metro.Application.Users.Handlers
                 await _userRepository.Create(entity);
                 await _unityOfWork.CommitAsync(cancellationToken);
                 return ApiResult<CreatedId>.Created(new CreatedId(entity.Id));
+            }
+            catch (Exception ex) when (DatabaseExceptionInspector.IsUniqueViolation(ex))
+            {
+                await _unityOfWork.RollbackAsync(cancellationToken);
+                return ApiResult<CreatedId>.Conflict("Email is already registered.");
             }
             catch
             {

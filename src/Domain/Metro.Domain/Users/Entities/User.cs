@@ -20,6 +20,8 @@ namespace Metro.Domain.Users.Entities
 
         public void UpdatePassword(string password) => Password = password;
 
+        public void Deactivate() => IsActive = false;
+
         public User(string name, string email, string document, string phone, string password, string role, bool isActive = false)
         {
             Name = name;

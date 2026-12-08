@@ -4,6 +4,7 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY Metro.sln ./
+COPY src/Shared/Metro.Messaging.Contracts/Metro.Messaging.Contracts.csproj src/Shared/Metro.Messaging.Contracts/
 COPY src/Domain/Metro.Shared/Metro.Shared.csproj src/Domain/Metro.Shared/
 COPY src/Domain/Metro.Domain/Metro.Domain.csproj src/Domain/Metro.Domain/
 COPY src/Application/Metro.Application/Metro.Application.csproj src/Application/Metro.Application/
@@ -12,6 +13,7 @@ COPY src/Infrastructure/Metro.Infrastructure.Email/Metro.Infrastructure.Email.cs
 COPY src/Infrastructure/Metro.Infrastructure.File/Metro.Infrastructure.File.csproj src/Infrastructure/Metro.Infrastructure.File/
 COPY src/Infrastructure/Metro.Infrastructure.PostgreSQL/Metro.Infrastructure.PostgreSQL.csproj src/Infrastructure/Metro.Infrastructure.PostgreSQL/
 COPY src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Metro.Infrastructure.PostgreSQL.Dapper.csproj src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/
+COPY src/Infrastructure/Metro.Infrastructure.RabbitMQ/Metro.Infrastructure.RabbitMQ.csproj src/Infrastructure/Metro.Infrastructure.RabbitMQ/
 COPY src/Presentation/Metro.Api/Metro.Api.csproj src/Presentation/Metro.Api/
 COPY tests/Metro.Domain.Tests/Metro.Domain.Tests.csproj tests/Metro.Domain.Tests/
 COPY tests/Metro.Application.Tests/Metro.Application.Tests.csproj tests/Metro.Application.Tests/

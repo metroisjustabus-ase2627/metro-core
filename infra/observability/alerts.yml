@@ -1,0 +1,23 @@
+# Alert rules (NFR-OBS-03, PLT-T06). Tested offline by alerts_test.yml with promtool (see validation.md).
+groups:
+  - name: metro-api
+    rules:
+      # No API slot answers /metrics for 1 minute: production is down.
+      - alert: MetroApiDown
+        expr: sum(up{job="metro-api"}) == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: No metro-core API slot is up
+
+      # More than 5% of requests end with a 5xx for 2 minutes.
+      - alert: MetroApiHighErrorRate
+        expr: |
+          sum(rate(http_requests_received_total{job="metro-api",code=~"5.."}[5m]))
+            / sum(rate(http_requests_received_total{job="metro-api"}[5m])) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: metro-core API 5xx error rate above 5%

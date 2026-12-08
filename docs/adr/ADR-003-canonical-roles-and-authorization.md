@@ -6,7 +6,7 @@
 
 ## Context
 
-An audit of `metro-core` and `metro-web` revealed a three-way vocabulary conflict violating SDD Rule #1 (`T04B`: *"When code and specification disagree, the code must change"*):
+An audit of `metro-core` and `metro-web` revealed a three-way vocabulary conflict violating SDD Rule #1 (*"When code and specification disagree, the code must change"*):
 - System requirements (`docs/spec/requirements.md`, `FR-ACC-02`, `D-06`) specified roles **`Passenger`** and **`Staff`**.
 - Database rows, validators, controllers, and steering files inherited starter-template role names **`master`** and **`client`** (with an ASP.NET policy named **`user`** matching both), while informal discussions referred to `user` and `admin`.
 - The PostgreSQL `"User"."Role"` column had no `CHECK` constraint, allowing invalid role strings to persist unchecked.
@@ -26,7 +26,7 @@ Standardize on **one canonical ubiquitous role vocabulary** matching `docs/spec/
 
 | Option | Consistency with Spec | Risk of Agent Hallucination | Migration Effort | Verdict |
 | --- | --- | --- | --- | --- |
-| Keep `master`/`client` in DB and map in UI | Violates `T04B` Rule #1 | High (agents mix names across layers) | None | Rejected |
+| Keep `master`/`client` in DB and map in UI | Violates SDD Rule #1 (`CON-PRC-04`) | High (agents mix names across layers) | None | Rejected |
 | Rename spec to `user`/`admin` | Conflicts with transit domain (`Passenger`/`Staff` in statement) | Medium | Medium | Rejected |
 | **Enforce canonical `Passenger`/`Staff` in Domain, API, JWT, DB (`CHECK`), and UI** | **100% aligned** | **Minimal** | **Low (1 migration + refactor)** | **Selected** |
 

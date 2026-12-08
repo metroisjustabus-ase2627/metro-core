@@ -1,0 +1,10 @@
+feature: accounts-access
+phase: implementation-and-validation
+requirements: approved
+design: approved
+tasks: done
+review: human-signed-off-2026-12-03
+validation: passed-unit-and-ci-baseline
+blocking_questions: none
+updated: 2026-12-08
+notes: ACC-T01..09 verified in CI Run #28; ACC-T10 (23505 race catch) and ACC-T11 (soft deactivation per Q-ACC-01) implemented and unit-tested on branch feature/backend-features-and-system-design.

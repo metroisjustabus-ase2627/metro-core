@@ -107,3 +107,18 @@ Same as the frontend plan (problem analysis Dec 3, traceability Dec 5, AI proces
 - C is on the critical path (outbox, broker, disruptions feed A and B): start with the outbox and schemas first.
 - Open questions Q-01 to Q-04 in `requirements.md` block FR-VAL-01, FR-SUB-04 and FR-OPS-04: decide them in the first week.
 - Principles: no single REST process with everything, notifications in a separate container, writes with EF Core + UoW, reads with Dapper (`.ai/steering/principles.md`).
+
+## 7. Scope for the final week (proposed 2026-12-03 — confirm in the PR)
+
+With eight days left and no feature code yet, we build the **Must** requirements first and postpone the **Should** items below. Each one stays specified; we implement it only if the Musts are done and deployed. If a postponed item is not done, the report says so and gives this reason.
+
+| Postponed (Should) | Requirement | What we keep instead | Reason |
+| --- | --- | --- | --- |
+| HTTPS on the production proxy | NFR-SEC-03 | HTTP inside the DEI network | Needs a certificate and domain set-up on the DEI VM; no functional requirement depends on it. |
+| k6 load test report | NFR-PERF-01 | Response times visible on the monitoring dashboard | A load test is only meaningful once consultation runs in production. |
+| Notification delay measurement | NFR-PERF-02 | The recovery test (10 events → 10 processed) still runs | Same reason: needs the full system in production. |
+| Occupancy levels for passengers | FR-OCC-03 | Staff see exact occupancy (FR-OCC-02, Must) | Passenger view is a presentation detail on top of FR-OCC-02. |
+| Old schedule versions for past dates | FR-HIS-03 | Design `HIS-D1` (`EffectiveFrom`/`EffectiveTo`) stays; the current schedule is used for all dates | Versioning adds migrations and queries to every schedule feature. |
+| Feature-level error banner in the web app | NFR-AV-02 | Back-end fault isolation (NFR-AV-01, Must) is tested | The Must requirement is the core staying up; the banner is UX on top. |
+
+**Not postponed, because the statement requires them:** separate notification service with RabbitMQ, outbox and duplicate handling; Dev and Prod environments with the self-hosted runner and Blue-Green deployment; monitoring with one dashboard and one alert; unit, integration, system and failure-and-recovery tests.

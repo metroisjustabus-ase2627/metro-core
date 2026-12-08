@@ -57,6 +57,13 @@ namespace Metro.Application.Results
                 Message = message
             };
 
+        public static ApiResult<T> Forbidden(string message = "Forbidden.")
+            => new()
+            {
+                Status = ResultStatus.Forbidden,
+                Message = message
+            };
+
         public static ApiResult<T> InternalError(string message = "An internal server error occurred.")
             => new()
             {

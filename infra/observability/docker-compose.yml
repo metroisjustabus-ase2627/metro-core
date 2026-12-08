@@ -1,0 +1,52 @@
+# Monitoring stack for the Production VM (NFR-OBS-03, PLT-T06): Prometheus (metrics + alert rules) and Grafana (dashboard).
+# Versioned here, started on the VM next to the app (CON-DEP-02):
+#   scp -r infra/observability admin@<prod-vm>:/opt/metro-core/
+#   cd /opt/metro-core/observability && docker compose --env-file ../.env.prod up -d
+# Needs GRAFANA_ADMIN_PASSWORD in /opt/metro-core/.env.prod (generated on the VM, never in Git, CON-DEP-05).
+# Prometheus scrapes the Blue-Green API slots over the app's Docker network; /metrics is not exposed by the public proxy.
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.4.0
+    container_name: metro-prod-prometheus
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - metro
+
+  grafana:
+    image: grafana/grafana:11.6.0
+    container_name: metro-prod-grafana
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD is required}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - metro
+
+volumes:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  # The network created by docker-compose.prod.yml (project "metro-core").
+  metro:
+    external: true
+    name: ${METRO_NETWORK:-metro-core_metro-prod-net}

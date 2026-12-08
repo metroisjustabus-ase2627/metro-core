@@ -29,9 +29,10 @@ namespace Metro.Application.Users.Handlers
             await _unityOfWork.BeginAsync(cancellationToken);
             try
             {
-                await _userRepository.Delete(entity);
+                entity.Deactivate();
+                await _userRepository.Update(entity);
                 await _unityOfWork.CommitAsync(cancellationToken);
-                return ApiResult<object?>.Ok(message: "Request processed successfully.");
+                return ApiResult<object?>.Ok(message: "Account deactivated successfully.");
             }
             catch
             {

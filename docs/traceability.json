@@ -1,14 +1,719 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "project": "MetroIsJustABus",
-  "updatedAt": "2026-11-24",
+  "updatedAt": "2026-12-06",
   "specReference": "docs/spec/requirements.md (v2) + Automated_Software_Development_Project_Complete.v1.1.pdf",
+  "summary": {
+    "totalRequirements": 71,
+    "functional": 37,
+    "nonFunctional": 15,
+    "constraints": 19,
+    "sddFeatureFolders": 9
+  },
   "items": [
     {
+      "requirementId": "FR-NET-01",
+      "category": "FR",
+      "sources": [
+        "SRC-01",
+        "SRC-02",
+        "D-04"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/network-consultation/",
+      "tasks": [
+        "NET-T01",
+        "NET-T03",
+        "NET-T04",
+        "NET-T05"
+      ],
+      "code": [
+        "src/Application/Metro.Application/Network/Handlers/NetworkQueryHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/NetworkQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/LinesController.cs",
+        "src/Presentation/Metro.Api/Controllers/StopsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-NET-02",
+      "category": "FR",
+      "sources": [
+        "SRC-01",
+        "SRC-02",
+        "A-01",
+        "A-04"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/network-consultation/",
+      "tasks": [
+        "NET-T01",
+        "NET-T02",
+        "NET-T03",
+        "NET-T04",
+        "NET-T05"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Network/Services/ServiceDayResolver.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkQueryHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/NetworkQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/LinesController.cs",
+        "src/Presentation/Metro.Api/Controllers/StopsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-NET-03",
+      "category": "FR",
+      "sources": [
+        "SRC-02"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/network-consultation/",
+      "tasks": [
+        "NET-T01",
+        "NET-T03",
+        "NET-T04",
+        "NET-T05"
+      ],
+      "code": [
+        "src/Application/Metro.Application/Network/Handlers/NetworkQueryHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/NetworkQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/TripsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-NET-04",
+      "category": "FR",
+      "sources": [
+        "SRC-02",
+        "SRC-03"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/disruptions/",
+      "tasks": [
+        "DIS-T01",
+        "DIS-T02",
+        "DIS-T05"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Disruptions/Services/DisruptionOverlayService.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkQueryHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/DisruptionQueryRepository.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Disruptions/DisruptionOverlayServiceTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-OPS-01",
+      "category": "FR",
+      "sources": [
+        "SRC-01",
+        "SRC-08"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/network-maintenance/",
+      "tasks": [
+        "OPS-T01",
+        "OPS-T02",
+        "OPS-T03",
+        "OPS-T04",
+        "OPS-T05"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Network/Entities/Stop.cs",
+        "src/Domain/Metro.Domain/Network/Entities/Line.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/StopsController.cs",
+        "src/Presentation/Metro.Api/Controllers/LinesController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-OPS-02",
+      "category": "FR",
+      "sources": [
+        "SRC-01",
+        "SRC-08",
+        "A-01"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/network-maintenance/",
+      "tasks": [
+        "OPS-T01",
+        "OPS-T02",
+        "OPS-T03",
+        "OPS-T04",
+        "OPS-T05"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Network/Entities/Schedule.cs",
+        "src/Domain/Metro.Domain/Network/Entities/ScheduledTripTemplate.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/LinesController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-OPS-03",
+      "category": "FR",
+      "sources": [
+        "SRC-01"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/network-maintenance/",
+      "tasks": [
+        "OPS-T01",
+        "OPS-T04"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Network/Entities/Line.cs",
+        "src/Domain/Metro.Domain/Network/Entities/ScheduledTripTemplate.cs",
+        "src/Application/Metro.Application/Network/Validators/NetworkValidators.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-OPS-04",
+      "category": "FR",
+      "sources": [
+        "SRC-08",
+        "SRC-12"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/disruptions/",
+      "tasks": [
+        "DIS-T02",
+        "DIS-T04",
+        "DIS-T06",
+        "DIS-T07"
+      ],
+      "code": [
+        "src/Shared/Metro.Messaging.Contracts/NetworkChangedEventV1.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs",
+        "src/Domain/Metro.Domain/Messaging/OutboxMessage.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-DIS-01",
+      "category": "FR",
+      "sources": [
+        "SRC-03",
+        "SRC-08",
+        "A-04"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/disruptions/",
+      "tasks": [
+        "DIS-T01",
+        "DIS-T02",
+        "DIS-T03",
+        "DIS-T04",
+        "DIS-T06"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Disruptions/Entities/Disruption.cs",
+        "src/Application/Metro.Application/Disruptions/Handlers/DisruptionHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/DisruptionsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Disruptions/DisruptionOverlayServiceTests.cs",
+        "tests/Metro.Application.Tests/Disruptions/DisruptionHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-DIS-02",
+      "category": "FR",
+      "sources": [
+        "SRC-03",
+        "SRC-09"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/disruptions/",
+      "tasks": [
+        "DIS-T04",
+        "DIS-T06"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Disruptions/Entities/Disruption.cs",
+        "src/Application/Metro.Application/Disruptions/Handlers/DisruptionHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/DisruptionsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Disruptions/DisruptionOverlayServiceTests.cs",
+        "tests/Metro.Application.Tests/Disruptions/DisruptionHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-DIS-03",
+      "category": "FR",
+      "sources": [
+        "SRC-03"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/disruptions/",
+      "tasks": [
+        "DIS-T01",
+        "DIS-T04",
+        "DIS-T05"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Disruptions/Services/DisruptionOverlayService.cs",
+        "src/Application/Metro.Application/Disruptions/Validators/DisruptionValidators.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Disruptions/DisruptionOverlayServiceTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-TKT-01",
+      "category": "FR",
+      "sources": [
+        "SRC-04",
+        "SRC-08"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": [
+        "TKT-T01",
+        "TKT-T02",
+        "TKT-T03",
+        "TKT-T04",
+        "TKT-T05"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Tickets/Entities/TicketType.cs",
+        "src/Application/Metro.Application/Tickets/Handlers/TicketHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/TicketTypesController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Tickets/TicketAndOccupancyDomainTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-TKT-02",
+      "category": "FR",
+      "sources": [
+        "SRC-04"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": [
+        "TKT-T03",
+        "TKT-T04",
+        "TKT-T05"
+      ],
+      "code": [
+        "src/Application/Metro.Application/Tickets/Handlers/TicketHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/TicketQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/TicketTypesController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-TKT-03",
+      "category": "FR",
+      "sources": [
+        "SRC-04",
+        "D-01"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": [
+        "TKT-T04",
+        "TKT-T05",
+        "TKT-T06"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Tickets/Entities/Ticket.cs",
+        "src/Application/Metro.Application/Tickets/Handlers/TicketHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/TicketsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-TKT-04",
+      "category": "FR",
+      "sources": [
+        "SRC-10"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": [
+        "TKT-T01",
+        "TKT-T03",
+        "TKT-T04",
+        "TKT-T05"
+      ],
+      "code": [
+        "src/Application/Metro.Application/Tickets/Handlers/TicketHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL/Mappings/Tickets/TicketMappings.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-TKT-05",
+      "category": "FR",
+      "sources": [
+        "SRC-04"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": [
+        "TKT-T03",
+        "TKT-T04",
+        "TKT-T05"
+      ],
+      "code": [
+        "src/Application/Metro.Application/Tickets/Handlers/TicketHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/TicketQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/TicketsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-TKT-06",
+      "category": "FR",
+      "sources": [
+        "SRC-05"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/tickets/",
+      "tasks": [
+        "TKT-T01",
+        "TKT-T02",
+        "TKT-T06"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Tickets/Entities/Ticket.cs",
+        "src/Domain/Metro.Domain/Tickets/Enums/TicketState.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Tickets/TicketAndOccupancyDomainTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-VAL-01",
+      "category": "FR",
+      "sources": [
+        "SRC-05",
+        "D-02"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": [
+        "VAL-T01",
+        "VAL-T02",
+        "VAL-T04",
+        "VAL-T05",
+        "VAL-T06"
+      ],
+      "code": [
+        "src/Application/Metro.Application/Validations/Handlers/ValidateTicketHandler.cs",
+        "src/Presentation/Metro.Api/Controllers/ValidationsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-VAL-02",
+      "category": "FR",
+      "sources": [
+        "SRC-05"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": [
+        "VAL-T01",
+        "VAL-T02",
+        "VAL-T04"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Validations/Entities/ValidationRecord.cs",
+        "src/Application/Metro.Application/Validations/Handlers/ValidateTicketHandler.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-VAL-03",
+      "category": "FR",
+      "sources": [
+        "SRC-05"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": [
+        "VAL-T01",
+        "VAL-T03",
+        "VAL-T04"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Validations/ValidationReasonCodes.cs",
+        "src/Domain/Metro.Domain/Validations/Entities/ValidationAttemptLog.cs",
+        "src/Application/Metro.Application/Validations/Handlers/ValidateTicketHandler.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-VAL-04",
+      "category": "FR",
+      "sources": [
+        "SRC-10",
+        "D-03"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": [
+        "VAL-T01",
+        "VAL-T03",
+        "VAL-T04"
+      ],
+      "code": [
+        "src/Application/Metro.Application/Validations/Handlers/ValidateTicketHandler.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL/Mappings/Tickets/TicketMappings.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-OCC-01",
+      "category": "FR",
+      "sources": [
+        "SRC-06",
+        "A-02"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": [
+        "VAL-T01",
+        "VAL-T03",
+        "VAL-T04"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Occupancy/Entities/TripOccupancy.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL/Repositories/Tickets/TicketRepositories.cs",
+        "src/Application/Metro.Application/Validations/Handlers/ValidateTicketHandler.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-OCC-02",
+      "category": "FR",
+      "sources": [
+        "SRC-06"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": [
+        "VAL-T02",
+        "VAL-T04",
+        "VAL-T05"
+      ],
+      "code": [
+        "src/Application/Metro.Application/Occupancy/Queries/GetTripOccupancyForStaffQuery.cs",
+        "src/Presentation/Metro.Api/Controllers/OccupancyController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Tickets/TicketAndOccupancyDomainTests.cs",
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-OCC-03",
+      "category": "FR",
+      "sources": [
+        "SRC-06",
+        "D-05"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/ticket-validation-occupancy/",
+      "tasks": [
+        "VAL-T02",
+        "VAL-T05"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Occupancy/Services/OccupancyLevelCalculator.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkQueryHandlers.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Tickets/TicketAndOccupancyDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-OCC-04",
+      "category": "FR",
+      "sources": [
+        "SRC-06",
+        "A-03"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/network-maintenance/",
+      "tasks": [
+        "OPS-T01",
+        "OPS-T02",
+        "OPS-T03",
+        "OPS-T04"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Network/Entities/Line.cs",
+        "src/Domain/Metro.Domain/Network/Entities/ScheduledTripTemplate.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs",
+        "src/Presentation/Metro.Api/Controllers/TripsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
       "requirementId": "FR-ACC-01",
-      "sources": ["SRC-07"],
-      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "category": "FR",
+      "sources": [
+        "SRC-07"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "tasks": [
+        "ACC-T03",
+        "ACC-T05",
+        "ACC-T08",
+        "ACC-T09",
+        "ACC-T10"
+      ],
       "code": [
         "src/Application/Metro.Application/Users/Commands/CreateUserCommand.cs",
         "src/Application/Metro.Application/Users/Validators/CreateUserCommandValidator.cs",
@@ -16,15 +721,31 @@
       ],
       "tests": [
         "tests/Metro.Application.Tests/Validators/CommandValidatorTests.cs",
-        "tests/Metro.Application.Tests/Users/Handlers/CreateUserHandlerTests.cs"
+        "tests/Metro.Application.Tests/Users/Handlers/CreateUserHandlerTests.cs",
+        "tests/Metro.Integration.Tests/Accounts/AccountsAccessScenariosTests.cs"
       ],
-      "status": "implemented-backend-pending-web"
+      "status": "implemented-backend-tested-integration-pending-web"
     },
     {
       "requirementId": "FR-ACC-02",
-      "sources": ["SRC-07", "SRC-08", "D-06"],
-      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "category": "FR",
+      "sources": [
+        "SRC-07",
+        "SRC-08",
+        "D-06"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "tasks": [
+        "ACC-T01",
+        "ACC-T02",
+        "ACC-T04",
+        "ACC-T05",
+        "ACC-T08",
+        "ACC-T11"
+      ],
       "code": [
         "src/Domain/Metro.Domain/Users/UserRoles.cs",
         "src/Infrastructure/Metro.Infrastructure.PostgreSQL/Mappings/User/UserMap.cs",
@@ -36,15 +757,406 @@
       "tests": [
         "tests/Metro.Domain.Tests/Users/UserRolesTests.cs",
         "tests/Metro.Application.Tests/Validators/CommandValidatorTests.cs",
-        "tests/Metro.Application.Tests/Auth/LoginHandlerTests.cs"
+        "tests/Metro.Application.Tests/Auth/LoginHandlerTests.cs",
+        "tests/Metro.Integration.Tests/Accounts/AccountsAuthorizationTests.cs",
+        "tests/Metro.Integration.Tests/Accounts/AccountsAccessScenariosTests.cs"
       ],
-      "status": "implemented-backend-pending-web"
+      "status": "implemented-backend-tested-integration-pending-web"
+    },
+    {
+      "requirementId": "FR-ACC-03",
+      "category": "FR",
+      "sources": [
+        "SRC-04",
+        "SRC-07"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "tasks": [
+        "ACC-T04",
+        "ACC-T07",
+        "TKT-T05",
+        "SUB-T05"
+      ],
+      "code": [
+        "src/Presentation/Metro.Api/Controllers/UserController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Integration.Tests/Accounts/AccountsAuthorizationTests.cs"
+      ],
+      "status": "partial-profile-tested-resource-ownership-pending"
+    },
+    {
+      "requirementId": "FR-SUB-01",
+      "category": "FR",
+      "sources": [
+        "SRC-07"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T01",
+        "SUB-T04",
+        "SUB-T05"
+      ],
+      "code": [
+        "src/Notifications/Metro.Notifications/Domain/NotificationEntities.cs",
+        "src/Notifications/Metro.Notifications/Controllers/SubscriptionsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-SUB-02",
+      "category": "FR",
+      "sources": [
+        "SRC-07"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T01",
+        "SUB-T04",
+        "SUB-T05"
+      ],
+      "code": [
+        "src/Notifications/Metro.Notifications/Controllers/SubscriptionsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-SUB-03",
+      "category": "FR",
+      "sources": [
+        "SRC-07",
+        "D-07"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T01",
+        "SUB-T05"
+      ],
+      "code": [
+        "src/Notifications/Metro.Notifications/Controllers/SubscriptionsController.cs",
+        "src/Notifications/Metro.Notifications/Services/NotificationEventProcessor.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-SUB-04",
+      "category": "FR",
+      "sources": [
+        "SRC-07",
+        "SRC-08"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T05"
+      ],
+      "code": [
+        "src/Notifications/Metro.Notifications/Services/NotificationEventProcessor.cs",
+        "src/Notifications/Metro.Notifications/Services/EventConsumerBackgroundService.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-SUB-05",
+      "category": "FR",
+      "sources": [
+        "SRC-07",
+        "D-07"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T01",
+        "SUB-T04",
+        "SUB-T05"
+      ],
+      "code": [
+        "src/Notifications/Metro.Notifications/Controllers/NotificationsController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-SUB-06",
+      "category": "FR",
+      "sources": [
+        "SRC-10"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T01",
+        "SUB-T05"
+      ],
+      "code": [
+        "src/Notifications/Metro.Notifications/Data/NotificationsDbContext.cs",
+        "src/Notifications/Metro.Notifications/Services/NotificationEventProcessor.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-HIS-01",
+      "category": "FR",
+      "sources": [
+        "SRC-05"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/history-reporting/",
+      "tasks": [
+        "HIS-T01",
+        "HIS-T03",
+        "HIS-T04"
+      ],
+      "code": [
+        "src/Application/Metro.Application/History/HistoryReporting.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/HistoryQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/HistoryController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-HIS-02",
+      "category": "FR",
+      "sources": [
+        "SRC-09"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/history-reporting/",
+      "tasks": [
+        "HIS-T01",
+        "HIS-T03",
+        "HIS-T04",
+        "HIS-T05"
+      ],
+      "code": [
+        "src/Application/Metro.Application/History/HistoryReporting.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/HistoryQueryRepository.cs",
+        "src/Presentation/Metro.Api/Controllers/HistoryController.cs",
+        "src/Notifications/Metro.Notifications/Controllers/NotificationHistoryController.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "FR-HIS-03",
+      "category": "FR",
+      "sources": [
+        "SRC-09"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/history-reporting/",
+      "tasks": [
+        "HIS-T01",
+        "HIS-T02"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Network/Entities/Schedule.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs",
+        "src/Infrastructure/Metro.Infrastructure.PostgreSQL.Dapper/Repositories/NetworkQueryRepository.cs"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Network/NetworkDomainTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "NFR-AV-01",
+      "category": "NFR",
+      "sources": [
+        "SRC-10"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "NET-T06",
+        "SUB-T03",
+        "SUB-T06"
+      ],
+      "code": [
+        "src/Infrastructure/Metro.Infrastructure.RabbitMQ/OutboxRelayBackgroundService.cs",
+        "docker-compose.yml"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/OutboxRelayBackgroundServiceTests.cs",
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "NFR-AV-02",
+      "category": "NFR",
+      "sources": [
+        "SRC-10"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T06"
+      ],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-web-demo"
+    },
+    {
+      "requirementId": "NFR-REL-01",
+      "category": "NFR",
+      "sources": [
+        "SRC-12",
+        "D-08"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T08"
+      ],
+      "code": [],
+      "tests": [],
+      "status": "specified-pending-implementation"
+    },
+    {
+      "requirementId": "NFR-REL-02",
+      "category": "NFR",
+      "sources": [
+        "SRC-10",
+        "SRC-12"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T01",
+        "SUB-T05"
+      ],
+      "code": [
+        "src/Notifications/Metro.Notifications/Services/NotificationEventProcessor.cs",
+        "src/Notifications/Metro.Notifications/Data/NotificationsDbContext.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "NFR-REL-03",
+      "category": "NFR",
+      "sources": [
+        "SRC-10"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T03",
+        "SUB-T06"
+      ],
+      "code": [
+        "src/Infrastructure/Metro.Infrastructure.RabbitMQ/OutboxRelayBackgroundService.cs",
+        "src/Notifications/Metro.Notifications/Services/EventConsumerBackgroundService.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/OutboxRelayBackgroundServiceTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "NFR-CON-01",
+      "category": "NFR",
+      "sources": [
+        "SRC-12"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "DIS-T02",
+        "DIS-T04",
+        "SUB-T03",
+        "SUB-T06"
+      ],
+      "code": [
+        "src/Domain/Metro.Domain/Messaging/OutboxMessage.cs",
+        "src/Application/Metro.Application/Disruptions/Handlers/DisruptionHandlers.cs",
+        "src/Application/Metro.Application/Network/Handlers/NetworkCommandHandlers.cs"
+      ],
+      "tests": [
+        "tests/Metro.Application.Tests/Disruptions/DisruptionHandlersTests.cs",
+        "tests/Metro.Application.Tests/Network/NetworkHandlersTests.cs"
+      ],
+      "status": "implemented-unit-tested"
     },
     {
       "requirementId": "NFR-SEC-01",
-      "sources": ["SRC-07"],
-      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "category": "NFR",
+      "sources": [
+        "SRC-07"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "tasks": [
+        "ACC-T01",
+        "ACC-T05"
+      ],
       "code": [
         "src/Domain/Metro.Domain/Auth/PasswordPolicy.cs",
         "src/Infrastructure/Metro.Infrastructure.Auth/Services/PasswordService.cs"
@@ -56,90 +1168,617 @@
     },
     {
       "requirementId": "NFR-SEC-02",
-      "sources": ["SRC-08"],
-      "adrs": ["docs/adr/ADR-003-canonical-roles-and-authorization.md"],
+      "category": "NFR",
+      "sources": [
+        "SRC-08"
+      ],
+      "adrs": [
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md"
+      ],
       "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "tasks": [
+        "ACC-T04",
+        "ACC-T07",
+        "OPS-T05",
+        "DIS-T06",
+        "TKT-T05",
+        "VAL-T05",
+        "HIS-T04"
+      ],
       "code": [
         "src/Presentation/Metro.Api/Program.cs",
         "src/Presentation/Metro.Api/Controllers/UserController.cs"
       ],
       "tests": [
         "tests/Metro.Domain.Tests/Users/UserRolesTests.cs",
-        "tests/Metro.Application.Tests/Validators/CommandValidatorTests.cs"
+        "tests/Metro.Application.Tests/Validators/CommandValidatorTests.cs",
+        "tests/Metro.Integration.Tests/Accounts/AccountsAuthorizationTests.cs"
       ],
-      "status": "partial-integration-403-matrix-pending"
+      "status": "implemented-accounts-matrix-tested-pending-new-modules"
     },
     {
-      "requirementId": "CON-CI-01",
-      "sources": ["SRC-14"],
-      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
-      "sddFeature": "cross-cutting",
-      "code": [
-        ".github/workflows/ci.yml",
-        ".github/workflows/cd-dev.yml",
-        ".github/workflows/cd-prod.yml"
+      "requirementId": "NFR-SEC-03",
+      "category": "NFR",
+      "sources": [
+        "SRC-15"
       ],
-      "tests": ["CI workflow build/test/quality/secret-scan/artifact"],
-      "status": "partial-integration-system-jobs-pending"
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T04"
+      ],
+      "code": [
+        "infra/bootstrap-vm.sh"
+      ],
+      "tests": [],
+      "status": "pending-dei-prod-vm-tls"
     },
     {
-      "requirementId": "CON-CI-02",
-      "sources": ["SRC-14"],
-      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
-      "sddFeature": "cross-cutting",
-      "code": [
-        "Dockerfile",
-        ".github/workflows/ci.yml",
-        "src/Presentation/Metro.Api/Controllers/HealthController.cs"
+      "requirementId": "NFR-PERF-01",
+      "category": "NFR",
+      "sources": [
+        "D-08"
       ],
-      "tests": ["Health endpoint version + GHCR SHA tag verification in cd-dev.yml and cd-prod.yml"],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T06"
+      ],
+      "code": [],
+      "tests": [],
+      "status": "pending-k6-load-test"
+    },
+    {
+      "requirementId": "NFR-PERF-02",
+      "category": "NFR",
+      "sources": [
+        "SRC-07",
+        "D-08"
+      ],
+      "adrs": [
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T06"
+      ],
+      "code": [],
+      "tests": [],
+      "status": "pending-system-latency-test"
+    },
+    {
+      "requirementId": "NFR-OBS-01",
+      "category": "NFR",
+      "sources": [
+        "SRC-15",
+        "SRC-17"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T01",
+        "SUB-T04"
+      ],
+      "code": [
+        "src/Presentation/Metro.Api/Controllers/HealthController.cs",
+        "src/Presentation/Metro.Api/Program.cs"
+      ],
+      "tests": [],
+      "status": "partial-core-done-notifications-pending"
+    },
+    {
+      "requirementId": "NFR-OBS-02",
+      "category": "NFR",
+      "sources": [
+        "SRC-17"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T06"
+      ],
+      "code": [
+        "src/Presentation/Metro.Api/Middleware/CorrelationIdMiddleware.cs",
+        "src/Presentation/Metro.Api/Middleware/HttpCorrelationContext.cs",
+        "src/Notifications/Metro.Notifications/Middleware/CorrelationIdMiddleware.cs"
+      ],
+      "tests": [
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+      ],
+      "status": "implemented-unit-tested"
+    },
+    {
+      "requirementId": "NFR-OBS-03",
+      "category": "NFR",
+      "sources": [
+        "SRC-17"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T06"
+      ],
+      "code": [],
+      "tests": [],
+      "status": "pending-prometheus-grafana-alert"
+    },
+    {
+      "requirementId": "NFR-DATA-01",
+      "category": "NFR",
+      "sources": [
+        "SRC-09",
+        "SRC-15"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/history-reporting/",
+      "tasks": [
+        "HIS-T06"
+      ],
+      "code": [
+        "docker-compose.yml",
+        "docker-compose.dev.yml",
+        "docker-compose.prod.yml"
+      ],
+      "tests": [],
+      "status": "partial-volumes-defined-redeploy-test-pending"
+    },
+    {
+      "requirementId": "CON-ARC-01",
+      "category": "CON",
+      "sources": [
+        "SRC-11"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T03",
+        "SUB-T04"
+      ],
+      "code": [
+        "docs/architecture/architecture.mmd",
+        "src/Notifications/Metro.Notifications/Program.cs",
+        "src/Notifications/Metro.Notifications/Dockerfile",
+        "docker-compose.yml",
+        "docs/report/system-design.md"
+      ],
+      "tests": [],
       "status": "implemented"
     },
     {
+      "requirementId": "CON-ARC-02",
+      "category": "CON",
+      "sources": [
+        "SRC-11"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T04"
+      ],
+      "code": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "src/Notifications/Metro.Notifications/Program.cs",
+        "src/Notifications/Metro.Notifications/Dockerfile"
+      ],
+      "tests": [],
+      "status": "implemented"
+    },
+    {
+      "requirementId": "CON-ARC-03",
+      "category": "CON",
+      "sources": [
+        "SRC-12"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T03",
+        "SUB-T05"
+      ],
+      "code": [
+        "docs/architecture/architecture.mmd",
+        "src/Infrastructure/Metro.Infrastructure.RabbitMQ/RabbitMqEventPublisher.cs",
+        "src/Notifications/Metro.Notifications/Services/EventConsumerBackgroundService.cs"
+      ],
+      "tests": [],
+      "status": "implemented"
+    },
+    {
+      "requirementId": "CON-ARC-04",
+      "category": "CON",
+      "sources": [
+        "SRC-11",
+        "SRC-12"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "NET-T05",
+        "SUB-T02",
+        "PLT-T05"
+      ],
+      "code": [
+        "src/Presentation/Metro.Api/Program.cs",
+        "src/Shared/Metro.Messaging.Contracts/DisruptionChangedEventV1.cs",
+        "src/Shared/Metro.Messaging.Contracts/NetworkChangedEventV1.cs",
+        "docs/schemas/events/disruption-changed.v1.schema.json",
+        "docs/schemas/events/network-changed.v1.schema.json"
+      ],
+      "tests": [],
+      "status": "implemented"
+    },
+    {
+      "requirementId": "CON-ARC-05",
+      "category": "CON",
+      "sources": [
+        "SRC-12"
+      ],
+      "adrs": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md",
+        "docs/adr/ADR-003-canonical-roles-and-authorization.md",
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md",
+        "docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/subscriptions-notifications/",
+      "tasks": [
+        "SUB-T02"
+      ],
+      "code": [
+        "docs/adr/ADR-001-distributed-architecture-and-communication.md",
+        "docs/adr/ADR-002-transactional-outbox-and-idempotency.md",
+        "docs/report/system-design.md"
+      ],
+      "tests": [],
+      "status": "implemented"
+    },
+    {
+      "requirementId": "CON-DEP-01",
+      "category": "CON",
+      "sources": [
+        "SRC-15"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T02",
+        "SUB-T03",
+        "SUB-T04"
+      ],
+      "code": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "docker-compose.dev.yml",
+        "docker-compose.prod.yml"
+      ],
+      "tests": [],
+      "status": "partial-core-and-db-containerized-broker-and-notifications-pending"
+    },
+    {
       "requirementId": "CON-DEP-02",
-      "sources": ["SRC-15"],
-      "adrs": ["docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"],
-      "sddFeature": "cross-cutting",
+      "category": "CON",
+      "sources": [
+        "SRC-15"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T02",
+        "PLT-T04"
+      ],
       "code": [
         "infra/bootstrap-vm.sh",
         "docker-compose.dev.yml",
         "docker-compose.prod.yml"
       ],
-      "tests": ["docker compose config validation"],
-      "status": "partial-awaiting-dei-vms"
+      "tests": [],
+      "status": "partial-config-ready-awaiting-dei-vms"
+    },
+    {
+      "requirementId": "CON-DEP-03",
+      "category": "CON",
+      "sources": [
+        "SRC-15"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T04",
+        "PLT-T05"
+      ],
+      "code": [
+        "infra/bootstrap-vm.sh",
+        ".github/workflows/cd-dev.yml"
+      ],
+      "tests": [],
+      "status": "pending-dei-dev-self-hosted-runner"
+    },
+    {
+      "requirementId": "CON-DEP-04",
+      "category": "CON",
+      "sources": [
+        "SRC-15"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T04",
+        "PLT-T07"
+      ],
+      "code": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md",
+        ".github/workflows/cd-prod.yml"
+      ],
+      "tests": [],
+      "status": "partial-blue-green-justified-prod-slots-pending-dei-vm"
+    },
+    {
+      "requirementId": "CON-DEP-05",
+      "category": "CON",
+      "sources": [
+        "SRC-15"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T01",
+        "PLT-T02",
+        "PLT-T04"
+      ],
+      "code": [
+        ".gitleaks.toml",
+        ".env.example",
+        ".github/workflows/ci.yml",
+        "docker-compose.dev.yml",
+        "docker-compose.prod.yml"
+      ],
+      "tests": [],
+      "status": "implemented-gitleaks-and-env-templates"
+    },
+    {
+      "requirementId": "CON-CI-01",
+      "category": "CON",
+      "sources": [
+        "SRC-14"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T01",
+        "PLT-T02",
+        "PLT-T05"
+      ],
+      "code": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/cd-dev.yml",
+        ".github/workflows/cd-prod.yml",
+        ".github/CODEOWNERS"
+      ],
+      "tests": [],
+      "status": "partial-integration-system-jobs-pending"
+    },
+    {
+      "requirementId": "CON-CI-02",
+      "category": "CON",
+      "sources": [
+        "SRC-14"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T01"
+      ],
+      "code": [
+        "Dockerfile",
+        ".github/workflows/ci.yml",
+        "src/Presentation/Metro.Api/Controllers/HealthController.cs"
+      ],
+      "tests": [],
+      "status": "implemented"
+    },
+    {
+      "requirementId": "CON-CI-03",
+      "category": "CON",
+      "sources": [
+        "SRC-14"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T02",
+        "PLT-T04"
+      ],
+      "code": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/cd-prod.yml"
+      ],
+      "tests": [],
+      "status": "partial-workflow-ready-github-env-reviewers-pending"
+    },
+    {
+      "requirementId": "CON-CI-04",
+      "category": "CON",
+      "sources": [
+        "SRC-14",
+        "SRC-15"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T02",
+        "PLT-T04",
+        "PLT-T07"
+      ],
+      "code": [
+        ".github/workflows/cd-dev.yml",
+        ".github/workflows/cd-prod.yml"
+      ],
+      "tests": [],
+      "status": "partial-rollback-scripted-live-demo-pending"
+    },
+    {
+      "requirementId": "CON-TST-01",
+      "category": "CON",
+      "sources": [
+        "SRC-13"
+      ],
+      "adrs": [
+        "docs/adr/ADR-004-vm-deployment-and-ci-cde-cd-separation.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T01",
+        "PLT-T05",
+        "PLT-T06",
+        "PLT-T08"
+      ],
+      "code": [
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [
+        "tests/Metro.Domain.Tests/Users/UserRolesTests.cs",
+        "tests/Metro.Domain.Tests/Auth/PasswordPolicyTests.cs",
+        "tests/Metro.Application.Tests/Validators/CommandValidatorTests.cs",
+        "tests/Metro.Application.Tests/Users/Handlers/CreateUserHandlerTests.cs",
+        "tests/Metro.Integration.Tests/Accounts/AccountsAuthorizationTests.cs",
+        "tests/Metro.Integration.Tests/Accounts/AccountsAccessScenariosTests.cs"
+      ],
+      "status": "partial-unit-and-static-done-integration-contract-load-pending"
+    },
+    {
+      "requirementId": "CON-PRC-01",
+      "category": "CON",
+      "sources": [
+        "SRC-16"
+      ],
+      "adrs": [
+        "docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T03"
+      ],
+      "code": [
+        ".github/CODEOWNERS",
+        "AGENTS.md",
+        ".ai/prompts/01-sdd-feature-spec.md",
+        ".ai/prompts/02-sdd-review-and-tdd.md"
+      ],
+      "tests": [],
+      "status": "partial-gates-in-repo-team-signoff-done-2026-12-03"
     },
     {
       "requirementId": "CON-PRC-02",
-      "sources": ["SRC-16", "FB-M1"],
-      "adrs": ["docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"],
-      "sddFeature": "cross-cutting",
+      "category": "CON",
+      "sources": [
+        "SRC-16",
+        "FB-M1"
+      ],
+      "adrs": [
+        "docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T03"
+      ],
       "code": [
         ".ai/logs/tools/ai-log.mjs",
         ".ai/logs/tools/review.mjs",
         ".ai/logs/tools/report.mjs",
         ".ai/logs/summary.md"
       ],
-      "tests": ["node .ai/logs/tools/report.mjs"],
+      "tests": [],
       "status": "partial-all-5-members-must-log"
     },
     {
+      "requirementId": "CON-PRC-03",
+      "category": "CON",
+      "sources": [
+        "SRC-14",
+        "SRC-16"
+      ],
+      "adrs": [
+        "docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T03"
+      ],
+      "code": [
+        "docs/traceability.json"
+      ],
+      "tests": [],
+      "status": "implemented-71-of-71-requirements-mapped"
+    },
+    {
       "requirementId": "CON-PRC-04",
-      "sources": ["FB-M1"],
-      "adrs": ["docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"],
-      "sddFeature": ".ai/sdd/specs/accounts-access/",
+      "category": "CON",
+      "sources": [
+        "FB-M1"
+      ],
+      "adrs": [
+        "docs/adr/ADR-005-specifications-artifacts-vs-prompts.md"
+      ],
+      "sddFeature": ".ai/sdd/specs/platform-delivery-observability/",
+      "tasks": [
+        "PLT-T03"
+      ],
       "code": [
         ".ai/steering/product.md",
         ".ai/steering/tech-stack.md",
         ".ai/steering/conventions.md",
         ".ai/steering/principles.md",
-        ".ai/sdd/specs/accounts-access/requirements.md",
-        ".ai/sdd/specs/accounts-access/design.md",
-        ".ai/sdd/specs/accounts-access/tasks.md",
-        ".ai/sdd/specs/accounts-access/review.md",
-        ".ai/sdd/specs/accounts-access/validation.md"
+        ".ai/sdd/specs/accounts-access/.status",
+        ".ai/sdd/specs/network-consultation/.status",
+        ".ai/sdd/specs/network-maintenance/.status",
+        ".ai/sdd/specs/disruptions/.status",
+        ".ai/sdd/specs/tickets/.status",
+        ".ai/sdd/specs/ticket-validation-occupancy/.status",
+        ".ai/sdd/specs/subscriptions-notifications/.status",
+        ".ai/sdd/specs/history-reporting/.status",
+        ".ai/sdd/specs/platform-delivery-observability/.status"
       ],
-      "tests": ["PL6 review + PL7 validation"],
-      "status": "partial-1-of-8-features-specified"
+      "tests": [],
+      "status": "implemented-9-of-9-folders-approved-2026-12-03"
     }
   ]
 }

@@ -73,7 +73,7 @@ make docker-logs                    # Segue os logs da API
 
 ## CI / CD / CDE e Deploy em VMs DEI (Build Only Once)
 
-As responsabilidades estão separadas em 3 workflows (`T03`, `ADR-004`):
+As responsabilidades estão separadas em 3 workflows (`ADR-004`):
 1. **CI (`.github/workflows/ci.yml`)**: `dotnet build -c Release`, testes unitários xUnit com cobertura Cobertura (`coverlet.collector`), formatação (`.editorconfig`), `.NET Analyzers`, SCA NuGet bloqueante, Gitleaks secret scan (`CON-DEP-05`) e publicação da **imagem Docker imutável** `ghcr.io/metroisjustabus-ase2627/metro-core:<commit-sha>` com `APP_VERSION=<commit-sha>` em `GET /health` (`CON-CI-02`).
 2. **CD — Development VM (`.github/workflows/cd-dev.yml`)**: dispara automaticamente após CI verde em `main`, faz `pull` da mesma imagem `<commit-sha>` na VM Dev (`docker-compose.dev.yml`), valida `/health` (status `Healthy` + SHA) e executa rollback automático em caso de falha (`CON-CI-04`).
 3. **CDE — Production VM (`.github/workflows/cd-prod.yml`)**: promoção controlada (`workflow_dispatch` + aprovação humana no GitHub Environment `production`) da mesma imagem `<commit-sha>` validada em Dev (`docker-compose.prod.yml`), com smoke check `/health` + rollback automático.

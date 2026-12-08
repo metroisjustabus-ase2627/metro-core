@@ -1,6 +1,6 @@
 # AI interaction logs
 
-Evidence of how LLMs and agents were used (project statement: "Development Evidence and Metrics"; lecture T6: record every prompt iteration, prompt version control).
+Evidence of how LLMs and agents were used (project statement: "Development Evidence and Metrics"; `CON-PRC-02`: record every prompt iteration and maintain prompt version control).
 
 ## What is captured automatically
 

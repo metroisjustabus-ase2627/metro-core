@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metroisjustabus.local/schemas/events/network-changed.v1.schema.json",
+  "title": "NetworkChangedEventV1",
+  "type": "object",
+  "required": [
+    "messageId",
+    "schemaVersion",
+    "occurredAtUtc",
+    "correlationId",
+    "changeKind",
+    "stopIds",
+    "tripTemplateIds",
+    "affectedHorizonDays",
+    "summary"
+  ],
+  "properties": {
+    "messageId": { "type": "string", "format": "uuid" },
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "occurredAtUtc": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string" },
+    "changeKind": {
+      "type": "string",
+      "enum": ["LineUpdated", "LineDeactivated", "StopDeactivated", "ScheduleUpdated"]
+    },
+    "lineId": { "type": ["string", "null"], "format": "uuid" },
+    "stopIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+    "tripTemplateIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+    "affectedHorizonDays": { "type": "integer", "minimum": 1 },
+    "summary": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

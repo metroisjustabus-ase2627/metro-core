@@ -1,5 +1,5 @@
 # Continuous Deployment to Development VM (CD - Development)
-# Responsibility (T03): automatically deploy the exact immutable Docker image produced by CI
+# Responsibility: automatically deploy the exact immutable Docker image produced by CI
 # to the DEI Development VM (no rebuild — Build Only Once), validate /health + commit SHA,
 # and automatically roll back on failure.
 # Requirements: CON-CI-01, CON-CI-02, CON-CI-04, CON-DEP-02, CON-DEP-03.
@@ -31,7 +31,10 @@ jobs:
     name: Deploy Immutable Image to Dev VM
     if: >-
       (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')) &&
+       (github.event_name == 'workflow_run' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository)) &&
       (vars.DEV_RUNNER != '' || vars.CI_RUNNER != '' || vars.DEV_SSH_HOST != '')
     runs-on: ${{ vars.DEV_RUNNER || vars.CI_RUNNER || 'ubuntu-latest' }}
     environment:
@@ -43,6 +46,14 @@ jobs:
       IMAGE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.image_tag || github.event.workflow_run.head_sha }}
 
     steps:
+      - name: Validate immutable commit SHA tag (input hardening)
+        run: |
+          set -euo pipefail
+          if [[ ! "$IMAGE_TAG" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::IMAGE_TAG must be a 40-character lowercase hexadecimal Git commit SHA"
+            exit 1
+          fi
+
       - name: Checkout deployment compose at target revision
         uses: actions/checkout@v4
         with:

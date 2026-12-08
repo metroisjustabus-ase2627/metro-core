@@ -16,6 +16,23 @@ services:
       timeout: 5s
       retries: 10
 
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: metro-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-metro}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-metro}
+    ports:
+      - "${RABBITMQ_HOST_PORT:-5672}:5672"
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
+    volumes:
+      - metro_rmqdata:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   api:
     image: metro-core:local
     build:
@@ -37,6 +54,12 @@ services:
       Authentication__JWT__Key: ${JWT_KEY:?JWT_KEY is required}
       Authentication__JWT__AccessTokenExpiresInMinutes: ${JWT_ACCESS_MINUTES:-60}
       Authentication__JWT__RefreshTokenExpiresInDays: ${JWT_REFRESH_DAYS:-7}
+      RabbitMQ__Enabled: "true"
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__UserName: ${RABBITMQ_USER:-metro}
+      RabbitMQ__Password: ${RABBITMQ_PASSWORD:-metro}
+      RabbitMQ__ExchangeName: metro.events
       APP_VERSION: ${APP_VERSION:-local}
       Seed__StaffEmail: ${SEED_STAFF_EMAIL:-staff@metroisjustabus.local}
       Seed__StaffPassword: ${SEED_STAFF_PASSWORD:-}
@@ -47,5 +70,41 @@ services:
       retries: 5
       start_period: 30s
 
+  notifications:
+    image: metro-notifications:local
+    build:
+      context: .
+      dockerfile: src/Notifications/Metro.Notifications/Dockerfile
+    container_name: metro-notifications
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "${NOTIFICATIONS_HOST_PORT:-8081}:8081"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ASPNETCORE_URLS: http://+:8081
+      DeveloperEnvironments: ${DEVELOPER_ENVIRONMENTS:-true}
+      PostgreSQL__Connection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-metro};Username=${POSTGRES_USER:-metro};Password=${POSTGRES_PASSWORD:-metro}
+      Authentication__JWT__Issuer: ${JWT_ISSUER:-metro-core}
+      Authentication__JWT__Audience: ${JWT_AUDIENCE:-metro-core-api}
+      Authentication__JWT__Key: ${JWT_KEY:?JWT_KEY is required}
+      RabbitMQ__Enabled: "true"
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__UserName: ${RABBITMQ_USER:-metro}
+      RabbitMQ__Password: ${RABBITMQ_PASSWORD:-metro}
+      RabbitMQ__ExchangeName: metro.events
+      APP_VERSION: ${APP_VERSION:-local}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
 volumes:
   metro_pgdata:
+  metro_rmqdata:

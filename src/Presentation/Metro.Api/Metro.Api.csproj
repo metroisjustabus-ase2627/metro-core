@@ -7,6 +7,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.12" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
     <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.23.0" />
+    <PackageReference Include="prometheus-net.AspNetCore" Version="8.2.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -17,11 +18,13 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Application\Metro.Application\Metro.Application.csproj" />
+    <ProjectReference Include="..\..\Shared\Metro.Messaging.Contracts\Metro.Messaging.Contracts.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Metro.Infrastructure.File\Metro.Infrastructure.File.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Metro.Infrastructure.PostgreSQL\Metro.Infrastructure.PostgreSQL.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Metro.Infrastructure.PostgreSQL.Dapper\Metro.Infrastructure.PostgreSQL.Dapper.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Metro.Infrastructure.Email\Metro.Infrastructure.Email.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Metro.Infrastructure.Auth\Metro.Infrastructure.Auth.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Metro.Infrastructure.RabbitMQ\Metro.Infrastructure.RabbitMQ.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

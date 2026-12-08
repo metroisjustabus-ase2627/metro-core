@@ -1,0 +1,10 @@
+feature: platform-delivery-observability
+phase: implementation-and-validation
+requirements: approved
+design: approved
+tasks: in-progress
+review: human-signed-off-2026-12-03
+validation: partial
+blocking_questions: none
+updated: 2026-12-07
+notes: Team sign-off 2026-12-03. PLT-T01..03 done. PLT-T04 done in repo 2026-12-07 (VMs + runner + approval gate live since 2026-12-04; Blue-Green slots, Nginx proxy, deploy-bluegreen.sh, offline test 21/21); first live Blue-Green release and broken-release demo pending (PLT-T07). PLT-T05, T06, T08 pending. NFR-SEC-03 deferred.

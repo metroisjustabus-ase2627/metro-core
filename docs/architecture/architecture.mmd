@@ -1,31 +1,38 @@
 %% MetroIsJustABus — Container Diagram
 
 flowchart TB
+    visitor[Visitor]
     passenger[Passenger]
     ops[Operational staff]
+    validator[Simulated Validator]
 
     subgraph system["MetroIsJustABus"]
         direction TB
-        web["metro-web<br/>Angular"]
-        core["metro-core<br/>C# / .NET"]
-        notifications["metro-notifications<br/>C# / .NET"]
-        db[("PostgreSQL")]
-        broker[("RabbitMQ")]
+        web["metro-web<br/>Angular 22 + Nginx"]
+        core["metro-core<br/>C# / .NET 10 + Outbox Relay"]
+        notifications["metro-notifications<br/>C# / .NET 10 (separate container)"]
+        db[("PostgreSQL 16<br/>(public schema)")]
+        dbn[("PostgreSQL 16<br/>(notifications schema)")]
+        broker[("RabbitMQ<br/>(AMQP: metro.events)")]
     end
 
-    passenger -->|HTTPS| web
-    ops -->|HTTPS| web
-    web -->|"HTTP/JSON"| core
-    core -->|SQL| db
-    core -->|AMQP| broker
-    broker -->|AMQP| notifications
+    visitor -->|HTTP/HTTPS| web
+    passenger -->|HTTP/HTTPS| web
+    ops -->|HTTP/HTTPS| web
+    validator -->|HTTP/HTTPS| web
+    web -->|"HTTP/JSON (sync)"| core
+    web -->|"HTTP/JSON (sync)"| notifications
+    core -->|"EF Core + Dapper (SQL)"| db
+    core -->|"AMQP (Outbox async)"| broker
+    broker -->|"AMQP (at-least-once + DLQ)"| notifications
+    notifications -->|"EF Core (SQL)"| dbn
 
     classDef person fill:#08427b,color:#fff,stroke:#052e56
     classDef container fill:#1168bd,color:#fff,stroke:#0b4884
     classDef datastore fill:#438dd5,color:#fff,stroke:#2e6295
     classDef queue fill:#85bbf0,color:#000,stroke:#5b8fc7
 
-    class passenger,ops person
+    class visitor,passenger,ops,validator person
     class web,core,notifications container
-    class db datastore
+    class db,dbn datastore
     class broker queue

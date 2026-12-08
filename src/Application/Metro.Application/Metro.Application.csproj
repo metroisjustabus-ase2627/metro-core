@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Domain\Metro.Domain\Metro.Domain.csproj" />
+    <ProjectReference Include="..\..\Shared\Metro.Messaging.Contracts\Metro.Messaging.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

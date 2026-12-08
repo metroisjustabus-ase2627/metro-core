@@ -1,0 +1,66 @@
+# Offline tests of alerts.yml (NFR-OBS-03 "alert triggered in a test"). Run from this folder:
+#   docker run --rm -v "$PWD:/o" -w /o --entrypoint promtool prom/prometheus:v3.4.0 test rules alerts_test.yml
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  # Blue serves, then stops at minute 2; green was never started. Alert after 1 minute of "all down".
+  - interval: 1m
+    input_series:
+      - series: 'up{job="metro-api",instance="metro-prod-api-blue:8080"}'
+        values: "1 1 0 0 0 0"
+      - series: 'up{job="metro-api",instance="metro-prod-api-green:8080"}'
+        values: "0 0 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: MetroApiDown
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: MetroApiDown
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+            exp_annotations:
+              summary: No metro-core API slot is up
+
+  # One slot up is enough: no alert during a Blue-Green switch.
+  - interval: 1m
+    input_series:
+      - series: 'up{job="metro-api",instance="metro-prod-api-blue:8080"}'
+        values: "1 1 1 0 0 0"
+      - series: 'up{job="metro-api",instance="metro-prod-api-green:8080"}'
+        values: "0 0 1 1 1 1"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: MetroApiDown
+        exp_alerts: []
+
+  # 100 ok + 10 errors per minute = 9% errors: alert fires after 2 minutes.
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_received_total{job="metro-api",code="200"}'
+        values: "0+100x10"
+      - series: 'http_requests_received_total{job="metro-api",code="500"}'
+        values: "0+10x10"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: MetroApiHighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: metro-core API 5xx error rate above 5%
+
+  # 100 ok + 1 error per minute = 1% errors: no alert.
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_received_total{job="metro-api",code="200"}'
+        values: "0+100x10"
+      - series: 'http_requests_received_total{job="metro-api",code="500"}'
+        values: "0+1x10"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: MetroApiHighErrorRate
+        exp_alerts: []
