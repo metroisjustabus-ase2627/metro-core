@@ -2,9 +2,9 @@ feature: network-consultation
 phase: implementation-and-validation
 requirements: approved
 design: approved
-tasks: implemented-unit-tested
+tasks: done
 review: human-signed-off-2026-12-03
-validation: unit-passed-integration-pending-ci
+validation: passed-unit-and-ci-integration-run-46
 blocking_questions: none
-updated: 2026-12-08
-notes: NET-T01..05 implemented (Dapper NetworkQueryRepository, DateOnly/TimeOnly handlers, anonymous Lines/Stops/Trips controllers, disruption + occupancy level projections); NET-T06 and integration suite compiled and queued for Docker/CI.
+updated: 2026-12-09
+notes: NET-T01..06 implemented and verified in CI Run #46 (NetworkIntegrationTests + TransitFlowIntegrationTests against postgres:16-alpine).

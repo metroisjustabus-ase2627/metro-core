@@ -2,9 +2,9 @@ feature: disruptions
 phase: implementation-and-validation
 requirements: approved
 design: approved
-tasks: implemented-unit-tested
+tasks: done
 review: human-signed-off-2026-12-03
-validation: unit-passed-integration-pending-ci
+validation: passed-unit-integration-contract-and-dev-e2e
 blocking_questions: none
-updated: 2026-12-08
-notes: DIS-T01..07 implemented and unit-tested (DisruptionOverlayService precedence DIS-D2, multi-stop diversions DIS-D1, atomic OutboxMessage writes, Q-03/Q-04 rules, DisruptionsController); PostgreSQL integration suite compiled and queued for Docker/CI.
+updated: 2026-12-09
+notes: DIS-T01..07 verified in CI Run #46 (NetworkIntegrationTests, InterfaceContractTests schema check) and 2026-12-08 Dev VM E2E (15/15).

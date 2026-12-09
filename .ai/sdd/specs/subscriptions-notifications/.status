@@ -2,9 +2,9 @@ feature: subscriptions-notifications
 phase: implementation-and-validation
 requirements: approved
 design: approved
-tasks: implemented-unit-tested
+tasks: done
 review: human-signed-off-2026-12-03
-validation: unit-passed-system-pending-ci
+validation: passed-unit-contract-and-dev-vm-e2e
 blocking_questions: none
-updated: 2026-12-08
-notes: SUB-T01..05 implemented and unit-tested (Metro.Messaging.Contracts + JSON schemas, OutboxRelayBackgroundService, independent Metro.Notifications host + Dockerfile + notifications schema migration + RabbitMQ consumer/DLQ + deduplication); SUB-T06 live multi-container system test pending Docker/CI/DEI VMs.
+updated: 2026-12-09
+notes: SUB-T01..06 verified across Metro.Notifications.Tests (4/4), InterfaceContractTests event schema verification (CI Run #46), and live Dev VM E2E (15/15, 2026-12-08).

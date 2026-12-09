@@ -1,14 +1,14 @@
 # Validation — `subscriptions-notifications`
 
 - **Feature folder:** `.ai/sdd/specs/subscriptions-notifications/`
-- **Status:** Messaging contracts + JSON Schemas, RabbitMQ outbox relay, independent `Metro.Notifications` host/Dockerfile/migration, AMQP consumer + DLQ, REST APIs, and unit tests implemented and passing; multi-container system recovery test (`SUB-T06`) pending Docker/CI/DEI VMs.
+- **Status:** Messaging contracts + JSON Schemas, RabbitMQ outbox relay, independent `Metro.Notifications` host/Dockerfile/migration, AMQP consumer + DLQ, REST APIs, unit tests, JSON Schema Outbox contract tests (CI Run #46), and live Dev VM multi-container E2E system test passing (`system-test-dev-2026-12-08.md`).
 
 ## Scope and traceability
 
 | Requirement / scenario | Task | Code location | Test identifier | Final result |
 | --- | --- | --- | --- | :---: |
-| `CON-ARC-01..04`, `FR-SUB-01..06`, `NFR-REL-02` (`SUB-S1..S2`, `SUB-S4..S5`) | `SUB-T01..05` | `src/Shared/Metro.Messaging.Contracts/`, `src/Infrastructure/Metro.Infrastructure.RabbitMQ/`, `src/Notifications/Metro.Notifications/` | `NotificationEventProcessorTests`, `OutboxRelayBackgroundServiceTests` | **Pass** (unit, 4/4) |
-| `NFR-AV-01..02`, `NFR-REL-03`, `NFR-PERF-02` (`SUB-S3`, `SUB-S6`) | `SUB-T06` | `docker-compose.yml`, `OutboxRelayBackgroundService.cs`, `EventConsumerBackgroundService.cs` | `OutboxRelay_KeepsMessagesBufferedDuringBrokerOutage_AndPublishesAllTenAfterRecovery` (unit); live compose test pending | **Pass (unit) / Pending (live compose)** |
+| `CON-ARC-01..04`, `FR-SUB-01..06`, `NFR-REL-02` (`SUB-S1..S2`, `SUB-S4..S5`) | `SUB-T01..05` | `src/Shared/Metro.Messaging.Contracts/`, `src/Infrastructure/Metro.Infrastructure.RabbitMQ/`, `src/Notifications/Metro.Notifications/` | `NotificationEventProcessorTests` (`4/4`), `OutboxRelayBackgroundServiceTests`, `InterfaceContractTests.OutboxEvents_EmittedByScheduleAndDisruptionCommands_ConformToVersionedJsonSchemas`, `tests/system/e2e_disruption_notification.sh` | **Pass** (CI Run #46 + Dev VM E2E) |
+| `NFR-AV-01..02`, `NFR-REL-03`, `NFR-PERF-02` (`SUB-S3`, `SUB-S6`) | `SUB-T06` | `docker-compose.yml`, `OutboxRelayBackgroundService.cs`, `EventConsumerBackgroundService.cs` | `OutboxRelay_KeepsMessagesBufferedDuringBrokerOutage_AndPublishesAllTenAfterRecovery`, `tests/system/e2e_disruption_notification.sh --fault` (`15/15`) | **Pass** (unit + Dev VM E2E) |
 
 ## Execution evidence
 
@@ -26,6 +26,8 @@ Working directory and prerequisites: `metro-core` repository root (.NET 10 SDK).
 
 - 2026-12-08 18:32 UTC, **live system test on the Dev VM** (`tests/system/e2e_disruption_notification.sh --fault`, images `48e339d`): `Result: 15 passed, 0 failed`. `SUB-S1`: notification with the same `X-Correlation-Id` after ~2 s (`NFR-PERF-02` < 60 s, `NFR-OBS-02`). `SUB-S3` / `NFR-AV-01`: with `metro-dev-notifications` stopped, `GET /api/v1/lines` = 200 and a new disruption = 201; after restart the waiting event was delivered in ~2 s. `FR-SUB-06` / `NFR-REL-02`: 1 notification per event. Full output: `docs/evidence/system-test-dev-2026-12-08.md`.
 
+- 2026-12-09 (CI Run #46, `https://github.com/metroisjustabus-ase2627/metro-core/actions/runs/48263883839`): `Metro.Notifications.Tests` (4/4 passed) and `InterfaceContractTests.OutboxEvents_EmittedByScheduleAndDisruptionCommands_ConformToVersionedJsonSchemas` (passed against `docs/schemas/events/*.v1.schema.json` using real PostgreSQL `OutboxMessage` rows and `Metro.Messaging.Contracts` deserialization; **182 / 182 total passed**, `Static Analysis and Security Checks` = **success**).
+
 ## AI assistance and human decisions
 
 - Tool/model and representative instruction(s): Antigravity agent scaffolded `Metro.Messaging.Contracts`, `Metro.Infrastructure.RabbitMQ`, independent `Metro.Notifications` host/Dockerfile, EF Core `notifications` schema migration, and unit tests.
@@ -33,4 +35,4 @@ Working directory and prerequisites: `metro-core` repository root (.NET 10 SDK).
 
 ## Limitations and reflection
 
-- Live multi-container RabbitMQ + PostgreSQL + `Metro.Notifications` outage-and-recovery test (`SUB-T06`) requires Docker Compose / DEI VM execution (coordinated with CI/CD & VM deployment).
+- Live Dev VM RabbitMQ delivery, outage/recovery, and Outbox event schema conformance are verified (`system-test-dev-2026-12-08.md` + CI Run #46). Multi-container Prod VM verification remains coordinated with `CDE - Production`.

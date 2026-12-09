@@ -1,7 +1,7 @@
 # Validation — `accounts-access`
 
 - **Feature folder:** `.ai/sdd/specs/accounts-access/`
-- **Last updated:** 2026-12-05
+- **Last updated:** 2026-12-09 (CI Run #46, commit `c3a219b`)
 
 ## Scope and traceability
 
@@ -20,7 +20,8 @@ Selected complete scenario(s):
 | `FR-ACC-02` (`ACC-S3`) | `ACC-T01`, `ACC-T05` | `UserRoles.cs`, `CreateUserCommandValidator.cs`, `UpdateUserCommandValidator.cs` | `UserRolesTests.IsValid_WhenCanonicalRole_ReturnsTrue`, `UserRolesTests.IsValid_WhenLegacyOrUnknownRole_ReturnsFalse`, `CommandValidatorTests.CreateUserCommand_WhenRoleInvalid_HasError` | **Pass** (unit, 2026-11-24) |
 | `FR-ACC-02` (DB `CK_User_Role`) | `ACC-T02`, `ACC-T07` | `UserMap.cs`, `20261124120000_CanonicalUserRoles.cs`, `PostgreSQLInitializer.cs` | `AccountsAuthorizationTests.*`, `AccountsAccessScenariosTests.*` (Testcontainers PostgreSQL 16) | **Pass** (CI Run #28) |
 | `FR-ACC-02` (`ACC-S6`, `ACC-S7`) | `ACC-T08` | `LoginHandler.cs`, `RefreshTokenHandler.cs` | `LoginHandlerTests.*`, `RefreshTokenHandlerTests.*`, `ACC_S6_FailedLogins_ReturnIndistinguishable401Responses`, `ACC_S7_RefreshTokenRotation_InvalidatesPreviousToken` | **Pass** (unit + CI Run #28) |
-| `FR-ACC-02`, `FR-HIS-02` (`Q-ACC-01`) | `ACC-T11` | `UserController.cs`, `DeleteUserHandler.cs` | Not implemented yet | **Not run** |
+| `FR-ACC-01` (`ACC-T10` concurrency) | `ACC-T10` | `CreateUserHandler.cs` (`DatabaseExceptionInspector.IsUniqueViolation`) | `AccountsAccessScenariosTests.ACC_T10_ConcurrentDuplicateEmailRegistration_ReturnsCreatedAndConflictWithout500` | **Pass** (CI Run #46) |
+| `FR-ACC-02`, `FR-HIS-02` (`Q-ACC-01`) | `ACC-T11` | `UserController.cs`, `DeleteUserHandler.cs` | `AccountsAccessScenariosTests.ACC_T11_DeleteUser_SoftDeactivatesAccount_AndBlocksLogin` | **Pass** (CI Run #46) |
 | `FR-ACC-03` | `ACC-T04`, `ACC-T07` | `UserController.cs` (`GET /api/v1/users/me`) | `AccountsAuthorizationTests.SelfRegistration_WithStaffRolePayload_ForcesPassengerAndAllowsMe` | **Pass** (CI Run #28) |
 | `NFR-SEC-01` | `ACC-T01`, `ACC-T05` | `PasswordPolicy.cs`, `PasswordService.cs` | `PasswordPolicyTests.*` (12 cases) | **Pass** (unit, 2026-11-24) |
 | `NFR-SEC-02` (`ACC-S4`) | `ACC-T04`, `ACC-T07` | `Program.cs`, `UserController.cs` | `AccountsAuthorizationTests` (`401` anonymous, `403` Passenger matrix, `200/201` Staff) | **Pass** (CI Run #28) |
@@ -47,6 +48,10 @@ Working directory and prerequisites: `metro-core` repository root (`Metro.sln`, 
     - `Build and Unit Tests` (`dotnet build Metro.sln --no-restore -c Release` + `dotnet test Metro.sln --no-build -c Release --collect:"XPlat Code Coverage"`): **completed — `success`** (exercises `Metro.Domain.Tests`, `Metro.Application.Tests`, and `Metro.Integration.Tests` against Testcontainers `postgres:16-alpine`).
     - `Static Analysis and Security Checks` (`dotnet format`, `.NET Analyzers`, NuGet SCA, Gitleaks): **completed — `success`**.
 
+- **Full CI validation (2026-12-09, CI Run #46, commit `c3a219b`, `https://github.com/metroisjustabus-ase2627/metro-core/actions/runs/48263883839`):**
+  - `Build and Unit Tests`: **success** — `Metro.Domain.Tests` (42/42), `Metro.Notifications.Tests` (4/4), `Metro.Application.Tests` (65/65), `Metro.Integration.Tests` (71/71, including `ACC_T10` and `ACC_T11`), **182 / 182 passed**, `0` failed, `0` skipped.
+  - `Static Analysis and Security Checks`: **success** (`dotnet format`, `.NET Analyzers`, NuGet SCA, Gitleaks).
+
 ## AI assistance and human decisions
 
 - **Tool/model and representative instruction(s):**
@@ -60,5 +65,5 @@ Working directory and prerequisites: `metro-core` repository root (`Metro.sln`, 
 
 ## Limitations and reflection
 
-- `ACC-T07`, `ACC-T08`, and `ACC-T09` (handler-level lowercase email normalization) are now verified in CI Run #28 against live PostgreSQL 16 via Testcontainers. Remaining work in `accounts-access`: `ACC-T10` (`23505` unique-violation -> `409 Conflict` fallback) and `ACC-T11` (soft-deactivation policy per `Q-ACC-01`).
+- `ACC-T01`..`ACC-T11` (including `ACC-T09` lowercase normalization, `ACC-T10` PostgreSQL `23505` concurrency race handling, and `ACC-T11` soft-deactivation per `Q-ACC-01`) are verified in CI Run #46 against live PostgreSQL 16 via Testcontainers. Remaining scope is Playwright UI E2E on `metro-web`.
 - Having explicit SDD specification artifacts exposed three spec-vs-code defects (roles, required PII fields, Portuguese error text) that legacy unit tests missed because those tests asserted the outdated starter-template behavior.

@@ -2,9 +2,9 @@ feature: history-reporting
 phase: implementation-and-validation
 requirements: approved
 design: approved
-tasks: implemented-unit-tested
+tasks: implemented-ci-api-tested-his-t06-pending
 review: human-signed-off-2026-12-03
-validation: unit-passed-integration-pending-ci
+validation: passed-unit-and-ci-integration-his-t06-pending
 blocking_questions: none
-updated: 2026-12-08
-notes: HIS-T01..05 implemented and unit-tested (Schedule EffectiveFrom/EffectiveTo versioning, Dapper HistoryQueryRepository, HistoryController in Metro.Api, NotificationHistoryController in Metro.Notifications per HIS-D2); HIS-T06 redeploy persistence test pending Docker/VM.
+updated: 2026-12-09
+notes: HIS-T01..05 verified in CI Run #46 for Metro.Api endpoints and schedule versioning; NotificationHistoryController HTTP integration and HIS-T06 redeploy persistence test remain pending.

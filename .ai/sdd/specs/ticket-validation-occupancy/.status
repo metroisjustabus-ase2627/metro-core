@@ -2,9 +2,9 @@ feature: ticket-validation-occupancy
 phase: implementation-and-validation
 requirements: approved
 design: approved
-tasks: implemented-unit-tested
+tasks: done
 review: human-signed-off-2026-12-03
-validation: unit-passed-integration-pending-ci
+validation: passed-unit-and-ci-integration-run-46
 blocking_questions: none
-updated: 2026-12-08
-notes: VAL-T01..06 implemented and unit-tested (all 4 FR-VAL-01 checks, 5 rejection codes in FK-free ValidationAttemptLog, duplicate 23505 rollback, atomic TripOccupancy upsert, Q-01 pass activation, staff & passenger occupancy); integration suite compiled and queued for Docker/CI.
+updated: 2026-12-09
+notes: VAL-T01..06 verified in CI Run #46 (TicketValidationAndHistoryIntegrationTests + TransitFlowIntegrationTests + StaffEndpointAuthorizationMatrixTests).
