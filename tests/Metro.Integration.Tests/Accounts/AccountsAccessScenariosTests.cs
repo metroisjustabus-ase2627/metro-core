@@ -128,4 +128,55 @@ public class AccountsAccessScenariosTests : IClassFixture<MetroApiFactory>
             new { refreshToken = firstTokens.RefreshToken });
         replayResponse.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
     }
+
+    [Fact]
+    [Trait("Requirement", "FR-ACC-01")]
+    public async Task ACC_T10_ConcurrentDuplicateEmailRegistration_ReturnsCreatedAndConflictWithout500()
+    {
+        var email = $"race-{Guid.NewGuid():N}@example.com";
+        const string password = "Password123!";
+
+        using var client1 = _factory.CreateClient();
+        using var client2 = _factory.CreateClient();
+
+        var results = await Task.WhenAll(
+            ApiTestClient.RegisterAsync(client1, email, password),
+            ApiTestClient.RegisterAsync(client2, email, password));
+
+        var statuses = results.Select(r => r.Response.StatusCode).OrderBy(s => (int)s).ToList();
+        statuses.ShouldBe([HttpStatusCode.Created, HttpStatusCode.Conflict]);
+    }
+
+    [Fact]
+    [Trait("Requirement", "FR-ACC-02")]
+    [Trait("Requirement", "FR-HIS-02")]
+    public async Task ACC_T11_DeleteUser_SoftDeactivatesAccount_AndBlocksLogin()
+    {
+        using var staffClient = _factory.CreateClient();
+        using var userClient = _factory.CreateClient();
+
+        var (_, staffTokens) = await ApiTestClient.LoginAsync(
+            staffClient,
+            MetroApiFactory.SeedStaffEmail,
+            MetroApiFactory.SeedStaffPassword);
+        staffTokens.ShouldNotBeNull();
+        staffClient.UseBearer(staffTokens.AccessToken);
+
+        var email = $"softdel-{Guid.NewGuid():N}@example.com";
+        const string password = "Password123!";
+        var (regResp, userId) = await ApiTestClient.RegisterAsync(userClient, email, password);
+        regResp.StatusCode.ShouldBe(HttpStatusCode.Created);
+        userId.ShouldNotBeNull();
+
+        var deleteResp = await staffClient.DeleteAsync($"/api/v1/users/{userId}");
+        deleteResp.StatusCode.ShouldBe(HttpStatusCode.OK);
+
+        var getResp = await staffClient.GetAsync($"/api/v1/users/{userId}");
+        getResp.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var userBody = await getResp.Content.ReadAsStringAsync();
+        userBody.ShouldContain("\"isActive\":false");
+
+        var (loginAfterDelete, _) = await ApiTestClient.LoginAsync(userClient, email, password);
+        loginAfterDelete.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
+    }
 }
