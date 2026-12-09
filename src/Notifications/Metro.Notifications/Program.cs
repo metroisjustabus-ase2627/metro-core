@@ -19,8 +19,10 @@ builder.Services.AddDbContext<NotificationsDbContext>(options =>
     options.UseNpgsql(postgresConnection, npgsql =>
         npgsql.MigrationsHistoryTable("__EFMigrationsHistory", NotificationsDbContext.SchemaName)));
 
+builder.Services.AddSingleton<IRabbitMqHealthProbe, RabbitMqConnectionHealthProbe>();
 builder.Services.AddHealthChecks()
-    .AddNpgSql(postgresConnection, name: "postgresql");
+    .AddNpgSql(postgresConnection, name: "postgresql")
+    .AddCheck<RabbitMqHealthCheck>("rabbitmq");
 
 builder.Services.AddScoped<INotificationEventStore, EfNotificationEventStore>();
 builder.Services.AddScoped<INotificationEmailSender, BoundedSmtpNotificationEmailSender>();
