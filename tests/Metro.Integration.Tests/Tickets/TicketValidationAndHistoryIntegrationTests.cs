@@ -77,13 +77,13 @@ public class TicketValidationAndHistoryIntegrationTests : IClassFixture<MetroApi
                 .ShouldBeFalse();
         }
 
-        // Buying withdrawn type fails with 400 BadRequest
+        // Buying withdrawn type fails with 409 Conflict ("Ticket type is no longer on sale.")
         using var acqWithdrawnReq = new HttpRequestMessage(HttpMethod.Post, "/api/v1/tickets/acquire")
         {
             Content = JsonContent.Create(new { ticketTypeId })
         };
         acqWithdrawnReq.Headers.Add("Idempotency-Key", $"wd-after-{Guid.NewGuid():N}");
-        (await passengerClient.SendAsync(acqWithdrawnReq)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await passengerClient.SendAsync(acqWithdrawnReq)).StatusCode.ShouldBe(HttpStatusCode.Conflict);
 
         // Staff catalog with includeWithdrawn=true shows it with isOnSale == false
         var staffCatalog = await staffClient.GetAsync("/api/v1/ticket-types?includeWithdrawn=true");

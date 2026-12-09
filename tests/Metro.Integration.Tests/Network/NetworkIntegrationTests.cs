@@ -189,7 +189,6 @@ public class NetworkIntegrationTests : IClassFixture<MetroApiFactory>
             targetLineId = lineId,
             startsAtUtc = "2026-12-10T08:00:00Z",
             endsAtUtc = "2026-12-10T12:00:00Z",
-            delayMinutes = 5,
             description = "Roadworks bypassing Midtown",
             affectedStopIds = new[] { s2Id }
         });
