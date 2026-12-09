@@ -1,4 +1,6 @@
+using System.Text.Json;
 using Metro.Messaging.Contracts;
+using Metro.Notifications.Controllers;
 using Metro.Notifications.Domain;
 using Metro.Notifications.Services;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -16,6 +18,9 @@ public class NotificationEventProcessorTests
 
     public NotificationEventProcessorTests()
     {
+        _emailSender
+            .SendAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<CancellationToken>())
+            .Returns(true);
         _sut = new NotificationEventProcessor(_store, _emailSender, NullLogger<NotificationEventProcessor>.Instance);
     }
 
@@ -23,7 +28,7 @@ public class NotificationEventProcessorTests
     [Trait("Requirement", "FR-SUB-04")]
     [Trait("Requirement", "FR-SUB-06")]
     [Trait("Requirement", "NFR-REL-02")]
-    public async Task DisruptionEvent_NotifiesOnlyAffectedSubscribers_DeduplicatesOverlaps_AndIsIdempotentOnRedelivery()
+    public async Task DisruptionEvent_NotifiesOnlyAffectedSubscribers_DeduplicatesOverlaps_MarksEmailDispatched_AndIsIdempotent()
     {
         var lineL = Guid.NewGuid();
         var lineM = Guid.NewGuid();
@@ -59,8 +64,10 @@ public class NotificationEventProcessorTests
         first.AlreadyProcessed.ShouldBeFalse();
         first.InAppNotificationsCreated.ShouldBe(1);
         first.EmailsAttempted.ShouldBe(1);
+        first.EmailsSent.ShouldBe(1);
         _store.Notifications.Count.ShouldBe(1);
         _store.Notifications[0].OwnerUserId.ShouldBe(passengerA);
+        _store.Notifications[0].EmailDispatched.ShouldBeTrue();
 
         // Redeliver exact same MessageId -> idempotent (0 new notifications, 0 extra emails)
         var duplicate = await _sut.ProcessDisruptionEventAsync(evt);
@@ -104,9 +111,10 @@ public class NotificationEventProcessorTests
 
         result.InAppNotificationsCreated.ShouldBe(2);
         result.EmailsAttempted.ShouldBe(1);
+        result.EmailsSent.ShouldBe(0);
         _store.Notifications.Select(n => n.OwnerUserId).ShouldNotContain(mutedUser);
         _store.Notifications.Select(n => n.OwnerUserId).ShouldContain(inAppOnlyUser);
-        _store.Notifications.Select(n => n.OwnerUserId).ShouldContain(emailFailingUser);
+        _store.Notifications.Single(n => n.OwnerUserId == emailFailingUser).EmailDispatched.ShouldBeFalse();
     }
 
     [Fact]
@@ -140,6 +148,27 @@ public class NotificationEventProcessorTests
         _store.Notifications.ShouldBeEmpty();
     }
 
+    [Fact]
+    [Trait("Requirement", "FR-SUB-01")]
+    [Trait("Requirement", "CON-ARC-04")]
+    public void CreateSubscriptionRequest_AcceptsStringAndIntegerTargetTypes()
+    {
+        var webOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+        var id = Guid.NewGuid();
+
+        var fromString = JsonSerializer.Deserialize<CreateSubscriptionRequest>(
+            $$"""{"targetType":"Line","targetId":"{{id}}","inAppEnabled":true}""",
+            webOptions);
+        fromString.ShouldNotBeNull();
+        fromString!.TargetType.ShouldBe(SubscriptionTargetType.Line);
+
+        var fromInt = JsonSerializer.Deserialize<CreateSubscriptionRequest>(
+            $$"""{"targetType":2,"targetId":"{{id}}","inAppEnabled":true}""",
+            webOptions);
+        fromInt.ShouldNotBeNull();
+        fromInt!.TargetType.ShouldBe(SubscriptionTargetType.Stop);
+    }
+
     private sealed class InMemoryNotificationEventStore : INotificationEventStore
     {
         public HashSet<Guid> ProcessedIds { get; } = [];
@@ -165,6 +194,13 @@ public class NotificationEventProcessorTests
         public Task PersistNotificationsAsync(IReadOnlyList<InAppNotification> notifications, CancellationToken cancellationToken = default)
         {
             Notifications.AddRange(notifications);
+            return Task.CompletedTask;
+        }
+
+        public Task MarkEmailDispatchedAsync(Guid messageId, Guid ownerUserId, CancellationToken cancellationToken = default)
+        {
+            var notification = Notifications.FirstOrDefault(n => n.SourceMessageId == messageId && n.OwnerUserId == ownerUserId);
+            notification?.MarkEmailDispatched();
             return Task.CompletedTask;
         }
     }
