@@ -4,7 +4,7 @@ using System.Text.Json;
 using Metro.Domain.Disruptions.Enums;
 using Metro.Domain.Network.Enums;
 using Metro.Integration.Tests.Infrastructure;
-using Metro.Infrastructure.PostgreSQL.Context;
+using Metro.Infrastructure.PostgreSQL.Contexts;
 using Metro.Messaging.Contracts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
