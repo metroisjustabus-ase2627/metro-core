@@ -1,6 +1,10 @@
+using System.Text.Json;
+using Metro.Domain.Disruptions.Enums;
 using Metro.Domain.Network.Entities;
 using Metro.Domain.Network.Enums;
 using Metro.Domain.Network.Services;
+using Metro.Domain.Occupancy;
+using Metro.Domain.Tickets.Enums;
 using Shouldly;
 
 namespace Metro.Domain.Tests.Network;
@@ -87,5 +91,24 @@ public class NetworkDomainTests
         schedule.CloseEffectiveRange(new DateOnly(2026, 11, 30));
         schedule.IsActive.ShouldBeFalse();
         schedule.EffectiveTo.ShouldBe(new DateOnly(2026, 11, 30));
+    }
+
+    [Fact]
+    [Trait("Requirement", "CON-ARC-04")]
+    public void DomainEnums_AcceptBothStringAndIntegerJsonValues()
+    {
+        var webOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+
+        JsonSerializer.Deserialize<ServiceDayType>("\"Weekday\"", webOptions).ShouldBe(ServiceDayType.Weekday);
+        JsonSerializer.Deserialize<ServiceDayType>("2", webOptions).ShouldBe(ServiceDayType.Saturday);
+
+        JsonSerializer.Deserialize<DisruptionType>("\"Delay\"", webOptions).ShouldBe(DisruptionType.Delay);
+        JsonSerializer.Deserialize<DisruptionType>("2", webOptions).ShouldBe(DisruptionType.Cancellation);
+
+        JsonSerializer.Deserialize<DisruptionScope>("\"PeriodOnLine\"", webOptions).ShouldBe(DisruptionScope.PeriodOnLine);
+        JsonSerializer.Deserialize<DisruptionScope>("3", webOptions).ShouldBe(DisruptionScope.Trip);
+
+        JsonSerializer.Deserialize<TicketState>("\"Active\"", webOptions).ShouldBe(TicketState.Active);
+        JsonSerializer.Deserialize<OccupancyLevel>("\"Full\"", webOptions).ShouldBe(OccupancyLevel.Full);
     }
 }

@@ -1,5 +1,8 @@
+using System.Text.Json.Serialization;
+
 namespace Metro.Domain.Disruptions.Enums
 {
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum DisruptionType
     {
         Delay = 1,
@@ -8,6 +11,7 @@ namespace Metro.Domain.Disruptions.Enums
         Other = 4
     }
 
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum DisruptionScope
     {
         Line = 1,
@@ -16,6 +20,7 @@ namespace Metro.Domain.Disruptions.Enums
         PeriodOnLine = 4
     }
 
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum DisruptionStatus
     {
         Active = 1,

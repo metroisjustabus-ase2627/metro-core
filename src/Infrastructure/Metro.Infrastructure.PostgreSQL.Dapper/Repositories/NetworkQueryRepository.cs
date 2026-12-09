@@ -2,6 +2,7 @@ using Dapper;
 using Metro.Application.Network.Repositories;
 using Metro.Application.Network.ViewModels;
 using Metro.Domain.Network.Enums;
+using Metro.Domain.Network.Services;
 using Metro.Infrastructure.PostgreSQL.Dapper.Sessions;
 
 namespace Metro.Infrastructure.PostgreSQL.Dapper.Repositories
@@ -130,7 +131,7 @@ namespace Metro.Infrastructure.PostgreSQL.Dapper.Repositories
                   AND "ServiceDayType" = @ServiceDayType
                   AND "EffectiveFrom" <= @Date
                   AND ("EffectiveTo" IS NULL OR "EffectiveTo" >= @Date)
-                ORDER BY "EffectiveFrom" DESC
+                ORDER BY "EffectiveFrom" DESC, "IsActive" DESC, "CreatedAt" DESC
                 LIMIT 1;
                 """;
 
@@ -183,7 +184,7 @@ namespace Metro.Infrastructure.PostgreSQL.Dapper.Repositories
                     WHERE "ServiceDayType" = @ServiceDayType
                       AND "EffectiveFrom" <= @Date
                       AND ("EffectiveTo" IS NULL OR "EffectiveTo" >= @Date)
-                    ORDER BY "LineId", "EffectiveFrom" DESC
+                    ORDER BY "LineId", "EffectiveFrom" DESC, "IsActive" DESC, "CreatedAt" DESC
                 )
                 SELECT DISTINCT
                     t."Id" AS "TripTemplateId",
@@ -218,6 +219,8 @@ namespace Metro.Infrastructure.PostgreSQL.Dapper.Repositories
             DateOnly date,
             CancellationToken cancellationToken = default)
         {
+            var serviceDayType = ServiceDayResolver.Resolve(date);
+
             const string sql = """
                 SELECT
                     t."Id" AS "TripTemplateId",
@@ -227,16 +230,20 @@ namespace Metro.Infrastructure.PostgreSQL.Dapper.Repositories
                     COALESCE(t."CapacityOverride", l."DefaultCapacity") AS "EffectiveCapacity",
                     COALESCE(o."OccupancyCount", 0) AS "CurrentOccupancy"
                 FROM "ScheduledTripTemplate" t
+                INNER JOIN "Schedule" s ON s."Id" = t."ScheduleId"
                 INNER JOIN "Line" l ON l."Id" = t."LineId"
                 LEFT JOIN "TripOccupancy" o ON o."TripTemplateId" = t."Id" AND o."TripDate" = @Date
                 WHERE t."Id" = @TripTemplateId
                   AND l."IsActive" = TRUE
+                  AND s."ServiceDayType" = @ServiceDayType
+                  AND s."EffectiveFrom" <= @Date
+                  AND (s."EffectiveTo" IS NULL OR s."EffectiveTo" >= @Date)
                 LIMIT 1;
                 """;
 
             var row = await _session.Connection.QuerySingleOrDefaultAsync<TripHeaderRow>(
                 sql,
-                new { TripTemplateId = tripTemplateId, Date = date });
+                new { TripTemplateId = tripTemplateId, ServiceDayType = (int)serviceDayType, Date = date });
 
             if (row is null)
             {
@@ -252,6 +259,8 @@ namespace Metro.Infrastructure.PostgreSQL.Dapper.Repositories
             DateOnly date,
             CancellationToken cancellationToken = default)
         {
+            var serviceDayType = ServiceDayResolver.Resolve(date);
+
             const string sql = """
                 SELECT
                     t."Id" AS "TripTemplateId",
@@ -259,14 +268,18 @@ namespace Metro.Infrastructure.PostgreSQL.Dapper.Repositories
                     COALESCE(t."CapacityOverride", l."DefaultCapacity") AS "EffectiveCapacity",
                     l."IsActive" AS "IsLineActive"
                 FROM "ScheduledTripTemplate" t
+                INNER JOIN "Schedule" s ON s."Id" = t."ScheduleId"
                 INNER JOIN "Line" l ON l."Id" = t."LineId"
                 WHERE t."Id" = @TripTemplateId
+                  AND s."ServiceDayType" = @ServiceDayType
+                  AND s."EffectiveFrom" <= @Date
+                  AND (s."EffectiveTo" IS NULL OR s."EffectiveTo" >= @Date)
                 LIMIT 1;
                 """;
 
             var header = await _session.Connection.QuerySingleOrDefaultAsync<TripContextHeaderRow>(
                 sql,
-                new { TripTemplateId = tripTemplateId });
+                new { TripTemplateId = tripTemplateId, ServiceDayType = (int)serviceDayType, Date = date });
 
             if (header is null)
             {
