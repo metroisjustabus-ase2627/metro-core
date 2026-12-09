@@ -118,7 +118,8 @@ Needs one Blue-Green release first (the stack joins the `metro-core_metro-prod-n
 
 1. From the team PC (VPN on), in the `metro-core` folder: `scp -r infra/observability admin@10.17.0.232:/opt/metro-core/`
 2. On `metro-prod`, once: `echo "GRAFANA_ADMIN_PASSWORD=$(openssl rand -hex 12)" >> /opt/metro-core/.env.prod` (read it back with `grep GRAFANA /opt/metro-core/.env.prod` and keep it in the password manager).
-3. `cd /opt/metro-core/observability && docker compose --env-file ../.env.prod up -d`
+3. `cd /opt/metro-core/observability && find . -type f -exec sed -i 's/\r$//' {} + && chmod -R a+rX . && docker compose --env-file ../.env.prod up -d`
+   Files copied from Windows arrive readable only by `admin` and with CRLF endings: without `chmod` Grafana logs `permission denied` and loads no dashboard (seen on 9 Dec 2026). The line `can't read alerting provisioning files ... no such file or directory` is harmless: alerts live in Prometheus, not Grafana.
 4. Check: Prometheus `http://10.17.0.232:9090/targets` (active slot `UP`), alert rules on `/alerts`; Grafana `http://10.17.0.232:3000` → folder *MetroIsJustABus* → dashboard *MetroIsJustABus — API*.
 5. Alert demo: on `metro-prod`, `docker stop metro-prod-api-blue metro-prod-api-green`; after about 1 minute `MetroApiDown` is *Firing* on `/alerts`. Start them again with `docker start metro-prod-api-blue metro-prod-api-green` (the proxy keeps its slot). Screenshot both.
 6. Offline test of the rules: `docker run --rm -v "${PWD}:/o" -w /o --entrypoint promtool prom/prometheus:v3.4.0 test rules alerts_test.yml` inside `infra/observability` → `SUCCESS`.
