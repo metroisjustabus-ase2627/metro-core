@@ -19,6 +19,7 @@ setup() {
   cat > "$BIN/docker" <<EOF2
 #!/usr/bin/env bash
 echo "docker \$*" >> "$WORK/docker.log"
+if [ -f "$WORK/fail_up" ] && echo "\$*" | grep -q "force-recreate notifications" && grep -qx "NOTIFICATIONS_TAG=$SHA2" "$WORK/app/slots.env"; then exit 1; fi
 if echo "\$*" | grep -q "force-recreate notifications"; then
   grep '^NOTIFICATIONS_TAG=' "$WORK/app/slots.env" | cut -d= -f2 > "$WORK/running"
 fi
@@ -79,6 +80,13 @@ setup
 run "latest; rm -rf /" && rc=0 || rc=$?
 check "exit non-zero" '[ $rc -ne 0 ]'
 check "docker never called" '[ ! -s $WORK/docker.log ]'
+
+echo "N7 container of the new version cannot start: previous version restored"
+setup; run "$SHA1" || true; touch "$WORK/fail_up"
+run "$SHA2" && rc=0 || rc=$?
+check "exit non-zero" '[ $rc -ne 0 ]'
+check "NOTIFICATIONS_TAG back to SHA1" 'grep -qx "NOTIFICATIONS_TAG=$SHA1" $WORK/app/slots.env'
+check "log says Rolling back" 'grep -q "Rolling back" $WORK/out.log'
 
 echo "Result: $PASS passed, $FAILS failed"
 [ "$FAILS" -eq 0 ]

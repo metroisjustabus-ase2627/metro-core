@@ -96,18 +96,25 @@ else
   sed -i "s/^GREEN_TAG=.*/GREEN_TAG=$IMAGE_TAG/" slots.env
 fi
 
-"${COMPOSE[@]}" pull "api-$TARGET"
-# --no-recreate: never restart the shared database during a release.
-"${COMPOSE[@]}" up -d --no-recreate postgres
-"${COMPOSE[@]}" up -d --no-deps --force-recreate "api-$TARGET"
-
-if ! check_health "http://127.0.0.1:$TARGET_PORT/health" "$IMAGE_TAG" "$HEALTH_TRIES"; then
-  log "Rolling back: stopping slot '$TARGET', live traffic stays on '$ACTIVE'"
+# Any failure before the switch (image pull, container start, health/SHA) ends here:
+# the new slot is stopped, the tags are restored, the proxy is not touched.
+abort_release() {
+  log "Rolling back: stopping slot '$TARGET', live traffic stays on '$ACTIVE' ($1)"
   docker logs --tail 50 "metro-prod-api-$TARGET" || true
   "${COMPOSE[@]}" stop "api-$TARGET" || true
   mv slots.env.bak slots.env
-  fail "release $IMAGE_TAG failed its health/SHA check in slot '$TARGET'"
-fi
+  fail "release $IMAGE_TAG failed in slot '$TARGET': $1"
+}
+
+"${COMPOSE[@]}" pull "api-$TARGET" || abort_release "image pull failed"
+# --no-recreate: never restart the shared database during a release.
+"${COMPOSE[@]}" up -d --no-recreate postgres || abort_release "database did not start"
+# Found live on 9 Dec 2026: if the container cannot even start (port taken), "up" fails; with set -e the
+# script used to exit here without the rollback steps, leaving slots.env with the failed tag.
+"${COMPOSE[@]}" up -d --no-deps --force-recreate "api-$TARGET" || abort_release "container did not start"
+
+check_health "http://127.0.0.1:$TARGET_PORT/health" "$IMAGE_TAG" "$HEALTH_TRIES" \
+  || abort_release "health/SHA check failed"
 
 # One-time migration from the old single-container layout: it holds the public port the proxy needs.
 if docker inspect metro-prod-api >/dev/null 2>&1; then
