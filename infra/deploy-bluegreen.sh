@@ -49,7 +49,10 @@ point_proxy_to() {
   local slot="$1"
   mkdir -p nginx
   sed "s/__SLOT__/$slot/g" api.conf.template > nginx/api.conf.new
-  mv nginx/api.conf.new nginx/api.conf
+  # Write in place, never mv: the proxy bind-mounts this single file, and Docker keeps the old
+  # inode, so a replaced file is invisible to the running Nginx (F14, found by the 10 Dec release).
+  cat nginx/api.conf.new > nginx/api.conf
+  rm -f nginx/api.conf.new
   if [ "$(docker inspect -f '{{.State.Running}}' metro-prod-proxy 2>/dev/null || echo false)" = "true" ]; then
     docker exec metro-prod-proxy nginx -t
     docker exec metro-prod-proxy nginx -s reload

@@ -24,19 +24,21 @@ setup() {
 echo "docker \$*" >> "$WORK/docker.log"
 case "\$1" in
   inspect) if [ "\${@: -1}" = "metro-prod-proxy" ] && [ -f "$WORK/proxy_up" ]; then echo true; exit 0; fi; exit 1 ;;
-  compose) if echo "\$*" | grep -q "up -d --no-deps proxy"; then touch "$WORK/proxy_up"; fi
+  # Starting the proxy bind-mounts the single file nginx/api.conf: like Docker, the container keeps
+  # that inode (hard link), so a file replaced with mv is NOT seen by the running proxy (F14).
+  compose) if echo "\$*" | grep -q "up -d --no-deps proxy"; then touch "$WORK/proxy_up"; ln -f "$WORK/app/nginx/api.conf" "$WORK/mounted.conf"; fi
            # A slot whose container cannot start (e.g. its port is taken): "up" fails.
            if [ -f "$WORK/fail_up_green" ] && echo "\$*" | grep -q "force-recreate api-green"; then exit 1; fi ;;
 esac
 exit 0
 EOF
   # curl stub: a slot answers with the SHA written in $WORK/health_<port>; "bad" = unhealthy.
-  # Port 8080 (proxy) answers like the slot named in app/nginx/api.conf.
+  # Port 8080 (proxy) answers like the slot named in the file the proxy container has mounted.
   cat > "$BIN/curl" <<EOF
 #!/usr/bin/env bash
 url="\${@: -1}"; port="\$(echo "\$url" | sed -E 's#.*:([0-9]+)/.*#\1#')"
 if [ "\$port" = "8080" ]; then
-  slot="\$(grep -o 'metro-prod-api-[a-z]*' "$WORK/app/nginx/api.conf" | head -1 | sed 's/metro-prod-api-//')"
+  slot="\$(grep -o 'metro-prod-api-[a-z]*' "$WORK/mounted.conf" | head -1 | sed 's/metro-prod-api-//')"
   [ "\$slot" = "blue" ] && port=8081 || port=8082
 fi
 f="$WORK/health_\$port"; [ -f "\$f" ] || exit 7
@@ -63,6 +65,7 @@ run "$SHA2" && rc=0 || rc=$?
 check "exit 0" '[ $rc -eq 0 ]'
 check "active_slot = green" '[ "$(cat $WORK/app/active_slot)" = green ]'
 check "proxy points to green" 'grep -q "metro-prod-api-green:8080" $WORK/app/nginx/api.conf'
+check "F14: running proxy sees green (file written in place, same inode)" 'grep -q "metro-prod-api-green:8080" $WORK/mounted.conf'
 check "blue not stopped" '! grep -q "stop api-blue" $WORK/docker.log'
 
 echo "T3 PLT-S2: broken release (unhealthy) never gets traffic"

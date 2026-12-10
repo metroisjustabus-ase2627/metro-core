@@ -112,6 +112,19 @@ No deployment secret is needed: the workflows log in to GHCR with the job's `GIT
 
 **Offline test of the same logic:** `bash tests/infra/bluegreen_test.sh` (no containers needed).
 
+## 6c. One-time proxy fix after F14 (10 Dec 2026)
+
+Before the fix, `deploy-bluegreen.sh` replaced `nginx/api.conf` with `mv`, and the running proxy kept the old file (review F14). Recreate the proxy once, so it mounts the current file. Traffic does not change: the file already points to the live slot.
+
+```bash
+cd /opt/metro-core
+cat active_slot; grep -o 'metro-prod-api-[a-z]*' nginx/api.conf
+docker compose -f docker-compose.prod.yml --env-file .env.prod --env-file slots.env up -d --no-deps --force-recreate proxy
+curl -s localhost:8080/health
+```
+
+Then run CDE-Prod again with the fixed commit.
+
 ## 6b. Monitoring on the Prod VM (`NFR-OBS-03`, `PLT-T06`)
 
 Needs one Blue-Green release first (the stack joins the `metro-core_metro-prod-net` network and scrapes both slots).

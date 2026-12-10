@@ -52,6 +52,8 @@ Working directory and prerequisites: `metro-core` repository root (`Metro.sln`, 
 
 - 2026-12-10 (**CI Run #55**, commit `3ae555e`, `https://github.com/metroisjustabus-ase2627/metro-core/actions/runs/48525357702`): after merging `origin/main` (including Daniel's string-enum/`F6` RabbitMQ health check fixes and Filippo's Prod monitoring/Blue-Green fixes) and upgrading NuGet packages to `.NET 10.0.16` to resolve `GHSA-47j5-f64q-w7xc` and `GHSA-jhxf-6qff-p2jg`, added HTTP+PostgreSQL `NotificationsApiIntegrationTests` and `ResilienceAndTimeoutTests` (`NFR-REL-01`). `Build and Unit Tests` (**success** — **199 / 199 passed**: `43` Domain, `66` Application, `19` Notifications, `71` Integration; `Metro.Notifications` Cobertura coverage **84.8% line / 59.8% branch**, `Metro.Integration.Tests` **79.3% line / 41.5% branch**); `Static Analysis and Security Checks` (**success**).
 
+- 2026-12-10 14:05 **final release attempt on Prod, found F14**: CDE-Prod run 48552146799 (`6273cbf`). Notifications → `6273cbf` (Healthy, PostgreSQL + RabbitMQ). API → slot green Healthy with `6273cbf`, `proxy now points to slot 'green'`, but `[blue-green] FAILED http://127.0.0.1:8080/health` still `48e339d` → `Rolling back ... switching back to 'blue'` → job failed. Live traffic stayed on blue. Red: `bluegreen_test.sh` stopped at T2 with 4 failing checks (same log as the VM). Green after the fix (write `api.conf` in place): `Result: 28 passed, 0 failed`; `notifications_deploy_test.sh` `Result: 22 passed, 0 failed`.
+
 ## AI assistance and human decisions
 
 - Tool/model and representative instruction(s): Antigravity (`Gemini 2.5 Pro`) audited all workflows, ADRs, and platform specs against SDD/TDD, ISO/IEC/IEEE 29148, Blue-Green deployment, and GitHub Actions security best practices.
