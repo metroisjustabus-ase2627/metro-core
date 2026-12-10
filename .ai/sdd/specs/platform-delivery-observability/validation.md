@@ -59,10 +59,10 @@ Working directory and prerequisites: `metro-core` repository root (`Metro.sln`, 
 ## AI assistance and human decisions
 
 - Tool/model and representative instruction(s): Antigravity (`Gemini 2.5 Pro`) audited all workflows, ADRs, and platform specs against SDD/TDD, ISO/IEC/IEEE 29148, Blue-Green deployment, and GitHub Actions security best practices.
-- Human review and significant decision(s): Pending human team review of Blue-Green Prod VM setup (`PLT-T04`), pushing `.github/workflows/*.yml` with a `workflow`-scoped token, and configuring GitHub branch protection + `production` required reviewers.
+- Human review and significant decision(s): Completed DEI Dev (`10.17.0.231`) and Prod (`10.17.0.232`) VM provisioning, GitHub `production` required reviewers, Blue-Green live release (`c142619` on slot `green`), live rollback drills (`F13`, `F14`), Prometheus/Grafana monitoring + alert drill, and the final 90-run pipeline metrics export (`docs/evidence/ci-metrics-metro-core-2026-12-10.md`).
 - Artifact refinements, if any: Replaced Big Bang recreate with Blue-Green (`ADR-004`, `PLT-D1`), decomposed §2 into 20 singular rows, added `PLT-T08` (`NFR-REL-01`), and hardened all 3 workflow files + `CODEOWNERS`.
 
 ## Limitations and reflection
 
-- Requesting and provisioning the two DEI Ubuntu VMs (`my.dei.uc.pt`) and configuring GitHub `production` environment reviewers remain prerequisites for `PLT-T04`, `PLT-T06`, and `PLT-T07`.
+- Both DEI VMs, self-hosted runners, Blue-Green Prod slot switching (`c142619`), rollback recovery (`F13` + `F14`), and Prometheus/Grafana monitoring (`NFR-OBS-03`) are verified live; only `NFR-SEC-03` (TLS) and `NFR-PERF-01` (`k6` load test) remain explicitly deferred per `docs/final-delivery-plan.md` §7.
 - Security auditing of `cd-dev.yml` and `cd-prod.yml` uncovered subtle `workflow_run` and input-validation flaws that an earlier superficial AI review had missed, reinforcing `CON-PRC-01` (*treat AI claims as unverified until independently audited*).

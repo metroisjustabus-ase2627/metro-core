@@ -1,7 +1,7 @@
 # Validation — `history-reporting`
 
 - **Feature folder:** `.ai/sdd/specs/history-reporting/`
-- **Status:** Schedule versioning (`HIS-D1`), Dapper `HistoryQueryRepository`, `HistoryController` (`Metro.Api`), `NotificationHistoryController` (`Metro.Notifications`, `HIS-D2`), unit tests, and PostgreSQL HTTP integration tests across both `Metro.Api` and `Metro.Notifications` passing in CI Run #55; container redeploy persistence test (`HIS-T06`) pending Docker/VM execution.
+- **Status:** Schedule versioning (`HIS-D1`), Dapper `HistoryQueryRepository`, `HistoryController` (`Metro.Api`), `NotificationHistoryController` (`Metro.Notifications`, `HIS-D2`), unit tests, and PostgreSQL HTTP integration tests across both `Metro.Api` and `Metro.Notifications` passing in CI Run #55; container redeploy persistence (`HIS-T06` / `NFR-DATA-01`) partly verified live on Prod release `c142619` (2026-12-10).
 
 ## Scope and traceability
 
@@ -30,4 +30,4 @@ Working directory and prerequisites: `metro-core` repository root (.NET 10 SDK).
 
 ## Limitations and reflection
 
-- Both `Metro.Api` (`HistoryController`) and `Metro.Notifications` (`NotificationHistoryController`) history endpoints plus schedule versioning (`FR-HIS-03`) are verified over HTTP + PostgreSQL in CI Run #55. Only `HIS-T06` (live container restart volume persistence test) remains manual/VM-only.
+- Both `Metro.Api` (`HistoryController`) and `Metro.Notifications` (`NotificationHistoryController`) history endpoints plus schedule versioning (`FR-HIS-03`) are verified over HTTP + PostgreSQL in CI Run #55. `HIS-T06` (`NFR-DATA-01`) was partly verified live during Prod release `c142619` (seeded `User` row and migration history unchanged across redeploy), with full PostgreSQL container `down`/`up` recreate remaining a manual VM check.

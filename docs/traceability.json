@@ -1090,7 +1090,7 @@
       ],
       "code": [],
       "tests": [],
-      "status": "specified-pending-web-demo"
+      "status": "implemented-in-metro-web-pending-live-browser-demo"
     },
     {
       "requirementId": "NFR-REL-01",
@@ -1399,8 +1399,10 @@
         "docker-compose.dev.yml",
         "docker-compose.prod.yml"
       ],
-      "tests": [],
-      "status": "partial-volumes-defined-redeploy-test-pending"
+      "tests": [
+        ".ai/sdd/specs/history-reporting/validation.md"
+      ],
+      "status": "partly-verified-live-on-prod-c142619"
     },
     {
       "requirementId": "CON-ARC-01",
@@ -1666,8 +1668,10 @@
         ".github/workflows/cd-prod.yml",
         ".github/CODEOWNERS"
       ],
-      "tests": [],
-      "status": "partial-integration-system-jobs-pending"
+      "tests": [
+        "tests/system/e2e_disruption_notification.sh"
+      ],
+      "status": "implemented-ci-cd-dev-cde-prod-verified"
     },
     {
       "requirementId": "CON-CI-02",
@@ -1729,7 +1733,8 @@
       ],
       "code": [
         ".github/workflows/cd-dev.yml",
-        ".github/workflows/cd-prod.yml"
+        ".github/workflows/cd-prod.yml",
+        "docs/evidence/ci-metrics-metro-core-2026-12-10.md"
       ],
       "tests": [
         "tests/infra/bluegreen_test.sh",
@@ -1818,7 +1823,8 @@
         ".ai/logs/tools/ai-log.mjs",
         ".ai/logs/tools/review.mjs",
         ".ai/logs/tools/report.mjs",
-        ".ai/logs/summary.md"
+        ".ai/logs/summary.md",
+        "docs/evidence/ci-metrics-metro-core-2026-12-10.md"
       ],
       "tests": [],
       "status": "active-with-human-reviews-in-ai-logs"
@@ -1838,7 +1844,9 @@
         "PLT-T03"
       ],
       "code": [
-        "docs/traceability.json"
+        "docs/traceability.json",
+        "docs/report/final-report.tex",
+        "docs/report/final-report.pdf"
       ],
       "tests": [],
       "status": "implemented-71-of-71-requirements-mapped"
