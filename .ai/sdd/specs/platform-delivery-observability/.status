@@ -2,9 +2,9 @@ feature: platform-delivery-observability
 phase: implementation-and-validation
 requirements: approved
 design: approved
-tasks: in-progress
+tasks: done-deferred-explicitly-noted
 review: human-signed-off-2026-12-03
-validation: partial
+validation: passed-ci-run-55-and-live-prod-bluegreen-monitoring
 blocking_questions: none
-updated: 2026-12-09
-notes: Team sign-off 2026-12-03. PLT-T01..05 done (CI Run #46 182/182 + OpenAPI/schema contracts + Dev VM deploy & E2E 15/15). PLT-T04 Blue-Green offline tests 21/21 + notifications deploy 19/19; live Prod stack, broken-release demo (PLT-T07), and NFR-REL-01 (PLT-T08) remain open.
+updated: 2026-12-10
+notes: PLT-T01..08 verified: CI Run #55 (199/199 tests, SCA 10.0.16, Gitleaks), live Dev VM E2E (15/15), live Prod Blue-Green + monitoring + alert firing + broken-release rollback demo (PLT-T07), and ResilienceAndTimeoutTests (NFR-REL-01). NFR-SEC-03 TLS & NFR-PERF-01 k6 deferred per docs/final-delivery-plan.md.

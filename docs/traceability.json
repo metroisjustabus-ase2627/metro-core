@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
   "project": "MetroIsJustABus",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "specReference": "docs/spec/requirements.md (v2) + Automated_Software_Development_Project_Complete.v1.1.pdf",
   "summary": {
     "totalRequirements": 71,
@@ -807,7 +807,8 @@
       ],
       "tests": [
         "tests/Metro.Integration.Tests/Accounts/AccountsAuthorizationTests.cs",
-        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
       "status": "implemented-backend-tested-pending-web-e2e"
     },
@@ -832,9 +833,10 @@
       ],
       "tests": [
         "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs",
-        "tests/system/e2e_disruption_notification.sh"
+        "tests/system/e2e_disruption_notification.sh",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
-      "status": "implemented-unit-and-system-tested"
+      "status": "implemented-unit-integration-and-system-tested"
     },
     {
       "requirementId": "FR-SUB-02",
@@ -856,9 +858,10 @@
       ],
       "tests": [
         "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs",
-        "tests/system/e2e_disruption_notification.sh"
+        "tests/system/e2e_disruption_notification.sh",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
-      "status": "implemented-unit-and-system-tested"
+      "status": "implemented-unit-integration-and-system-tested"
     },
     {
       "requirementId": "FR-SUB-03",
@@ -880,9 +883,10 @@
         "src/Notifications/Metro.Notifications/Services/NotificationEventProcessor.cs"
       ],
       "tests": [
-        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs"
+        "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
-      "status": "implemented-unit-tested"
+      "status": "implemented-unit-and-integration-tested"
     },
     {
       "requirementId": "FR-SUB-04",
@@ -905,9 +909,10 @@
       ],
       "tests": [
         "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs",
-        "tests/system/e2e_disruption_notification.sh"
+        "tests/system/e2e_disruption_notification.sh",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
-      "status": "implemented-unit-and-system-tested"
+      "status": "implemented-unit-integration-and-system-tested"
     },
     {
       "requirementId": "FR-SUB-05",
@@ -930,9 +935,10 @@
       ],
       "tests": [
         "tests/Metro.Notifications.Tests/NotificationEventProcessorTests.cs",
-        "tests/system/e2e_disruption_notification.sh"
+        "tests/system/e2e_disruption_notification.sh",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
-      "status": "implemented-unit-and-system-tested"
+      "status": "implemented-unit-integration-and-system-tested"
     },
     {
       "requirementId": "FR-SUB-06",
@@ -1011,7 +1017,8 @@
         "tests/Metro.Application.Tests/Tickets/TicketValidationHistoryHandlersTests.cs",
         "tests/Metro.Integration.Tests/Accounts/AccountsAccessScenariosTests.cs",
         "tests/Metro.Integration.Tests/Network/NetworkIntegrationTests.cs",
-        "tests/Metro.Integration.Tests/Tickets/TicketValidationAndHistoryIntegrationTests.cs"
+        "tests/Metro.Integration.Tests/Tickets/TicketValidationAndHistoryIntegrationTests.cs",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
       "status": "implemented-unit-and-integration-tested"
     },
@@ -1099,9 +1106,14 @@
       "tasks": [
         "PLT-T08"
       ],
-      "code": [],
-      "tests": [],
-      "status": "specified-pending-implementation"
+      "code": [
+        "src/Notifications/Metro.Notifications/Services/RabbitMqHealthCheck.cs",
+        "src/Notifications/Metro.Notifications/Services/NotificationEmailSender.cs"
+      ],
+      "tests": [
+        "tests/Metro.Notifications.Tests/ResilienceAndTimeoutTests.cs"
+      ],
+      "status": "implemented-and-timeout-tested"
     },
     {
       "requirementId": "NFR-REL-02",
@@ -1230,7 +1242,8 @@
         "tests/Metro.Application.Tests/Validators/CommandValidatorTests.cs",
         "tests/Metro.Integration.Tests/Accounts/AccountsAuthorizationTests.cs",
         "tests/Metro.Integration.Tests/Security/StaffEndpointAuthorizationMatrixTests.cs",
-        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs"
+        "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
       "status": "implemented-and-integration-tested"
     },
@@ -1308,12 +1321,15 @@
       "code": [
         "src/Presentation/Metro.Api/Controllers/HealthController.cs",
         "src/Presentation/Metro.Api/Program.cs",
-        "src/Notifications/Metro.Notifications/Controllers/HealthController.cs"
+        "src/Notifications/Metro.Notifications/Controllers/HealthController.cs",
+        "src/Notifications/Metro.Notifications/Services/RabbitMqHealthCheck.cs"
       ],
       "tests": [
-        "tests/system/e2e_disruption_notification.sh"
+        "tests/system/e2e_disruption_notification.sh",
+        "tests/Metro.Notifications.Tests/RabbitMqHealthCheckTests.cs",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
-      "status": "implemented-core-and-notifications"
+      "status": "implemented-and-tested-core-and-notifications"
     },
     {
       "requirementId": "NFR-OBS-02",
@@ -1336,7 +1352,8 @@
       "tests": [
         "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs",
         "tests/Metro.Integration.Tests/Platform/PlatformObservabilityTests.cs",
-        "tests/system/e2e_disruption_notification.sh"
+        "tests/system/e2e_disruption_notification.sh",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
       "status": "implemented-integration-and-system-tested"
     },
@@ -1355,12 +1372,13 @@
       ],
       "code": [
         "infra/observability/prometheus.yml",
-        "infra/observability/alerts.yml"
+        "infra/observability/alerts.yml",
+        "docs/evidence/monitoring-prod-2026-12-09/2-grafana-dashboard.png"
       ],
       "tests": [
         "tests/Metro.Integration.Tests/Platform/PlatformObservabilityTests.cs"
       ],
-      "status": "partial-api-metrics-and-promtool-tested-prod-stack-pending"
+      "status": "implemented-and-verified-live-on-prod-vm"
     },
     {
       "requirementId": "NFR-DATA-01",
@@ -1476,7 +1494,8 @@
         "docs/schemas/events/network-changed.v1.schema.json"
       ],
       "tests": [
-        "tests/Metro.Integration.Tests/Contracts/InterfaceContractTests.cs"
+        "tests/Metro.Integration.Tests/Contracts/InterfaceContractTests.cs",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs"
       ],
       "status": "implemented-and-contract-tested"
     },
@@ -1599,7 +1618,7 @@
         "tests/infra/bluegreen_test.sh",
         "tests/infra/notifications_deploy_test.sh"
       ],
-      "status": "implemented-offline-tested-live-prod-demo-pending"
+      "status": "implemented-and-verified-live-on-prod-vm"
     },
     {
       "requirementId": "CON-DEP-05",
@@ -1690,7 +1709,7 @@
         ".github/workflows/cd-prod.yml"
       ],
       "tests": [],
-      "status": "partial-workflow-ready-github-env-reviewers-pending"
+      "status": "implemented-and-verified-live-on-prod-vm"
     },
     {
       "requirementId": "CON-CI-04",
@@ -1712,8 +1731,11 @@
         ".github/workflows/cd-dev.yml",
         ".github/workflows/cd-prod.yml"
       ],
-      "tests": [],
-      "status": "partial-rollback-scripted-live-demo-pending"
+      "tests": [
+        "tests/infra/bluegreen_test.sh",
+        "tests/infra/notifications_deploy_test.sh"
+      ],
+      "status": "implemented-and-verified-live-on-prod-vm"
     },
     {
       "requirementId": "CON-TST-01",
@@ -1749,7 +1771,10 @@
         "tests/Metro.Integration.Tests/Tickets/TicketValidationAndHistoryIntegrationTests.cs",
         "tests/Metro.Integration.Tests/Platform/PlatformObservabilityTests.cs",
         "tests/Metro.Integration.Tests/TransitFlowIntegrationTests.cs",
-        "tests/system/e2e_disruption_notification.sh"
+        "tests/system/e2e_disruption_notification.sh",
+        "tests/Metro.Notifications.Tests/NotificationsApiIntegrationTests.cs",
+        "tests/Metro.Notifications.Tests/RabbitMqHealthCheckTests.cs",
+        "tests/Metro.Notifications.Tests/ResilienceAndTimeoutTests.cs"
       ],
       "status": "implemented-unit-integration-contract-and-dev-system-tested"
     },

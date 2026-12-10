@@ -2,9 +2,9 @@ feature: history-reporting
 phase: implementation-and-validation
 requirements: approved
 design: approved
-tasks: implemented-ci-api-tested-his-t06-pending
+tasks: done-code-and-ci-his-t06-manual
 review: human-signed-off-2026-12-03
-validation: passed-unit-and-ci-integration-his-t06-pending
+validation: passed-unit-and-ci-run-55-api-and-notifications
 blocking_questions: none
-updated: 2026-12-09
-notes: HIS-T01..05 verified in CI Run #46 for Metro.Api endpoints and schedule versioning; NotificationHistoryController HTTP integration and HIS-T06 redeploy persistence test remain pending.
+updated: 2026-12-10
+notes: HIS-T01..05 verified across both Metro.Api (HistoryController) and Metro.Notifications (NotificationHistoryController) in CI Run #55 (199/199 tests); HIS-T06 named-volume redeploy check remains manual/VM-only.

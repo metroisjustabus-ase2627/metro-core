@@ -4,7 +4,7 @@ requirements: approved
 design: approved
 tasks: done
 review: human-signed-off-2026-12-03
-validation: passed-unit-contract-and-dev-vm-e2e
+validation: passed-unit-http-integration-contract-and-dev-e2e
 blocking_questions: none
-updated: 2026-12-09
-notes: SUB-T01..06 verified across Metro.Notifications.Tests (4/4), InterfaceContractTests event schema verification (CI Run #46), and live Dev VM E2E (15/15, 2026-12-08).
+updated: 2026-12-10
+notes: SUB-T01..06 verified across Metro.Notifications.Tests (19/19 in CI Run #55 incl. Testcontainers HTTP+PostgreSQL + RabbitMqHealthCheck + NFR-REL-01 timeout tests, 84.8% line coverage), InterfaceContractTests schemas, and Dev VM E2E (15/15).
