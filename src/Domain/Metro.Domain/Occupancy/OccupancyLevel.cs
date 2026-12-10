@@ -1,5 +1,8 @@
+using System.Text.Json.Serialization;
+
 namespace Metro.Domain.Occupancy
 {
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum OccupancyLevel
     {
         Low = 1,

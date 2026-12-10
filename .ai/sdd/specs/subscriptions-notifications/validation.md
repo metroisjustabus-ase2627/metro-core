@@ -26,7 +26,11 @@ Working directory and prerequisites: `metro-core` repository root (.NET 10 SDK).
 
 - 2026-12-08 18:32 UTC, **live system test on the Dev VM** (`tests/system/e2e_disruption_notification.sh --fault`, images `48e339d`): `Result: 15 passed, 0 failed`. `SUB-S1`: notification with the same `X-Correlation-Id` after ~2 s (`NFR-PERF-02` < 60 s, `NFR-OBS-02`). `SUB-S3` / `NFR-AV-01`: with `metro-dev-notifications` stopped, `GET /api/v1/lines` = 200 and a new disruption = 201; after restart the waiting event was delivered in ~2 s. `FR-SUB-06` / `NFR-REL-02`: 1 notification per event. Full output: `docs/evidence/system-test-dev-2026-12-08.md`.
 
-- 2026-12-09 (CI Run #46, `https://github.com/metroisjustabus-ase2627/metro-core/actions/runs/48263883839`): `Metro.Notifications.Tests` (4/4 passed) and `InterfaceContractTests.OutboxEvents_EmittedByScheduleAndDisruptionCommands_ConformToVersionedJsonSchemas` (passed against `docs/schemas/events/*.v1.schema.json` using real PostgreSQL `OutboxMessage` rows and `Metro.Messaging.Contracts` deserialization; **182 / 182 total passed**, `Static Analysis and Security Checks` = **success**).
+- 2026-12-09 (CI Run #46, `https://github.com/metroisjustabus-ase2627/metro-core/actions/runs/48263883839`): `Metro.Notifications.Tests` (`4/4` pre-F6) and `InterfaceContractTests.OutboxEvents_EmittedByScheduleAndDisruptionCommands_ConformToVersionedJsonSchemas` (passed against `docs/schemas/events/*.v1.schema.json` using real PostgreSQL `OutboxMessage` rows and `Metro.Messaging.Contracts` deserialization; **182 / 182 total passed**, `Static Analysis and Security Checks` = **success**).
+
+- 2026-12-09 (`F6` fix + CORS/email tracking polish, Daniel + Antigravity):
+  - Added `"Default"` CORS policy in `Metro.Notifications/Program.cs`, `EmailDispatched = true` persistence on SMTP success (`NotificationEventProcessor.cs`, `NotificationEmailSender.cs`), string+int JSON enum conversion on `SubscriptionTargetType`, and `RabbitMqHealthCheck` (`rabbitmq` + `postgresql` probes in `/health`, bounded 3 s timeout, returning `503 Unhealthy` when broker is unreachable).
+  - Unit tests: `Metro.Notifications.Tests` **8/8 passed** (5 event-processor/outbox/contract tests + 3 `RabbitMqHealthCheckTests`), full solution Release build `0 Warning(s), 0 Error(s)`, `0` NuGet vulnerabilities, `dotnet format whitespace` exit `0`.
 
 ## AI assistance and human decisions
 

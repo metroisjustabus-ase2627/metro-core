@@ -18,7 +18,7 @@ namespace Metro.Notifications.Services
             _logger = logger;
         }
 
-        public async Task SendAsync(
+        public async Task<bool> SendAsync(
             string toEmail,
             string subject,
             string body,
@@ -33,7 +33,7 @@ namespace Metro.Notifications.Services
                     "SMTP not configured; skipping email dispatch to {Recipient} [CorrelationId={CorrelationId}].",
                     toEmail,
                     correlationId);
-                return;
+                return false;
             }
 
             var port = int.TryParse(_configuration["Email:Port"], out var parsedPort) ? parsedPort : 587;
@@ -58,6 +58,7 @@ namespace Metro.Notifications.Services
 
             await smtp.SendAsync(message, timeoutCts.Token);
             await smtp.DisconnectAsync(true, timeoutCts.Token);
+            return true;
         }
     }
 }

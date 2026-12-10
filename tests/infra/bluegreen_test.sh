@@ -24,7 +24,9 @@ setup() {
 echo "docker \$*" >> "$WORK/docker.log"
 case "\$1" in
   inspect) if [ "\${@: -1}" = "metro-prod-proxy" ] && [ -f "$WORK/proxy_up" ]; then echo true; exit 0; fi; exit 1 ;;
-  compose) if echo "\$*" | grep -q "up -d --no-deps proxy"; then touch "$WORK/proxy_up"; fi ;;
+  compose) if echo "\$*" | grep -q "up -d --no-deps proxy"; then touch "$WORK/proxy_up"; fi
+           # A slot whose container cannot start (e.g. its port is taken): "up" fails.
+           if [ -f "$WORK/fail_up_green" ] && echo "\$*" | grep -q "force-recreate api-green"; then exit 1; fi ;;
 esac
 exit 0
 EOF
@@ -94,6 +96,17 @@ setup
 run "latest; rm -rf /" && rc=0 || rc=$?
 check "exit non-zero" '[ $rc -ne 0 ]'
 check "docker never called" '[ ! -s $WORK/docker.log ]'
+
+echo "T7 PLT-S2 (found live on 9 Dec): the new slot's container cannot start at all"
+setup; echo "$SHA1" > "$WORK/health_8081"; run "$SHA1"
+touch "$WORK/fail_up_green"
+run "$SHA2" && rc=0 || rc=$?
+check "exit non-zero" '[ $rc -ne 0 ]'
+check "proxy still on blue" 'grep -q "metro-prod-api-blue:8080" $WORK/app/nginx/api.conf'
+check "active_slot still blue" '[ "$(cat $WORK/app/active_slot)" = blue ]'
+check "GREEN_TAG not recorded" '! grep -q "GREEN_TAG=$SHA2" $WORK/app/slots.env'
+check "no leftover slots.env.bak" '[ ! -f $WORK/app/slots.env.bak ]'
+check "log says Rolling back" 'grep -q "Rolling back" $WORK/out.log'
 
 echo "Result: $PASS passed, $FAILS failed"
 [ "$FAILS" -eq 0 ]

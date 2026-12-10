@@ -57,12 +57,17 @@ PREVIOUS="$(grep '^NOTIFICATIONS_TAG=' slots.env | cut -d= -f2)"
 log "previous version: $PREVIOUS, new version: $IMAGE_TAG"
 set_tag "$IMAGE_TAG"
 
-"${COMPOSE[@]}" pull notifications rabbitmq
-"${COMPOSE[@]}" up -d --no-recreate postgres
-"${COMPOSE[@]}" up -d --no-recreate --wait rabbitmq
-"${COMPOSE[@]}" up -d --no-deps --force-recreate notifications
+# Every step must succeed; any failure goes to the rollback below (with set -e a failed "up" used to exit
+# before the rollback, a defect found by the live Blue-Green demo on 9 Dec 2026 in deploy-bluegreen.sh).
+release_ok() {
+  "${COMPOSE[@]}" pull notifications rabbitmq &&
+  "${COMPOSE[@]}" up -d --no-recreate postgres &&
+  "${COMPOSE[@]}" up -d --no-recreate --wait rabbitmq &&
+  "${COMPOSE[@]}" up -d --no-deps --force-recreate notifications &&
+  check_health "$IMAGE_TAG" "$HEALTH_TRIES"
+}
 
-if check_health "$IMAGE_TAG" "$HEALTH_TRIES"; then
+if release_ok; then
   log "release $IMAGE_TAG live"
   exit 0
 fi

@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using Metro.Domain.Disruptions.Enums;
 using Metro.Domain.Network.Enums;
 using Metro.Integration.Tests.Infrastructure;
 using Shouldly;
@@ -101,11 +100,11 @@ public class TransitFlowIntegrationTests : IClassFixture<MetroApiFactory>
         var firstTrip = tripsDoc.RootElement.GetProperty("data")[0];
         var tripTemplateId = firstTrip.GetProperty("tripTemplateId").GetGuid();
 
-        // 4. Staff creates a 10-minute delay disruption (FR-DIS-01, FR-DIS-03, FR-NET-04)
+        // 4. Staff creates a 10-minute delay disruption using string enum names (FR-DIS-01, FR-DIS-03, FR-NET-04)
         var disResp = await staffClient.PostAsJsonAsync("/api/v1/disruptions", new
         {
-            type = DisruptionType.Delay,
-            scope = DisruptionScope.Line,
+            type = "Delay",
+            scope = "Line",
             targetLineId = lineId,
             startsAtUtc = "2026-12-07T08:00:00Z",
             endsAtUtc = "2026-12-07T12:00:00Z",
@@ -113,6 +112,9 @@ public class TransitFlowIntegrationTests : IClassFixture<MetroApiFactory>
             description = "Morning traffic delay"
         });
         disResp.StatusCode.ShouldBe(HttpStatusCode.Created);
+
+        // Weekday trip queried on Sunday returns 404 (ServiceDayType mismatch guard)
+        (await visitorClient.GetAsync($"/api/v1/trips/{tripTemplateId}/2026-12-13")).StatusCode.ShouldBe(HttpStatusCode.NotFound);
 
         var delayedResp = await visitorClient.GetAsync($"/api/v1/trips/{tripTemplateId}/2026-12-07");
         delayedResp.StatusCode.ShouldBe(HttpStatusCode.OK);

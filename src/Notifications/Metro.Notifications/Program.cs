@@ -19,8 +19,10 @@ builder.Services.AddDbContext<NotificationsDbContext>(options =>
     options.UseNpgsql(postgresConnection, npgsql =>
         npgsql.MigrationsHistoryTable("__EFMigrationsHistory", NotificationsDbContext.SchemaName)));
 
+builder.Services.AddSingleton<IRabbitMqHealthProbe, RabbitMqConnectionHealthProbe>();
 builder.Services.AddHealthChecks()
-    .AddNpgSql(postgresConnection, name: "postgresql");
+    .AddNpgSql(postgresConnection, name: "postgresql")
+    .AddCheck<RabbitMqHealthCheck>("rabbitmq");
 
 builder.Services.AddScoped<INotificationEventStore, EfNotificationEventStore>();
 builder.Services.AddScoped<INotificationEmailSender, BoundedSmtpNotificationEmailSender>();
@@ -66,6 +68,31 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("Authenticated", policy => policy.RequireRole("Staff", "Passenger"));
 });
 
+var corsOrigins = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Default", policy =>
+    {
+        if (corsOrigins.Length > 0)
+        {
+            policy.WithOrigins(corsOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        }
+        else if (builder.Environment.IsDevelopment())
+        {
+            policy.AllowAnyOrigin()
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        }
+        else
+        {
+            policy.SetIsOriginAllowed(_ => false);
+        }
+    });
+});
+
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -91,6 +118,7 @@ if (enableSwagger)
 }
 
 app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseCors("Default");
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();

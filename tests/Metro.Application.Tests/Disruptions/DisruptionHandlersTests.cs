@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Metro.Application.Disruptions.Commands;
 using Metro.Application.Disruptions.Handlers;
 using Metro.Application.Results;
@@ -130,5 +131,30 @@ public class DisruptionHandlersTests
         second.Status.ShouldBe(ResultStatus.Conflict);
 
         await _outboxRepo.Received(1).AddAsync(Arg.Any<OutboxMessage>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    [Trait("Requirement", "CON-ARC-04")]
+    [Trait("Requirement", "FR-DIS-01")]
+    public void CreateDisruptionCommand_DeserializesStringAndIntegerEnums_WhileApiResultStatusStaysNumeric()
+    {
+        var webOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+
+        var fromStrings = JsonSerializer.Deserialize<CreateDisruptionCommand>(
+            """{"type":"Delay","scope":"Line","delayMinutes":10,"description":"Traffic"}""",
+            webOptions);
+        fromStrings.ShouldNotBeNull();
+        fromStrings!.Type.ShouldBe(DisruptionType.Delay);
+        fromStrings.Scope.ShouldBe(DisruptionScope.Line);
+
+        var fromInts = JsonSerializer.Deserialize<CreateDisruptionCommand>(
+            """{"type":2,"scope":3,"description":"Cancelled"}""",
+            webOptions);
+        fromInts.ShouldNotBeNull();
+        fromInts!.Type.ShouldBe(DisruptionType.Cancellation);
+        fromInts.Scope.ShouldBe(DisruptionScope.Trip);
+
+        var resultJson = JsonSerializer.Serialize(ApiResult<CreatedId>.Created(new CreatedId(Guid.NewGuid())), webOptions);
+        resultJson.ShouldContain("\"status\":1");
     }
 }

@@ -1,5 +1,8 @@
+using System.Text.Json.Serialization;
+
 namespace Metro.Notifications.Domain
 {
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum SubscriptionTargetType
     {
         Line = 1,

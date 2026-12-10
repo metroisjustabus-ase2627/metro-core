@@ -8,14 +8,15 @@ namespace Metro.Notifications.Services
 {
     public interface INotificationEmailSender
     {
-        Task SendAsync(string toEmail, string subject, string body, string correlationId, CancellationToken cancellationToken = default);
+        Task<bool> SendAsync(string toEmail, string subject, string body, string correlationId, CancellationToken cancellationToken = default);
     }
 
     public sealed record NotificationProcessingResult(
         bool AlreadyProcessed,
         bool SuppressedByPolicy,
         int InAppNotificationsCreated,
-        int EmailsAttempted);
+        int EmailsAttempted,
+        int EmailsSent = 0);
 
     public interface INotificationEventStore
     {
@@ -26,6 +27,7 @@ namespace Metro.Notifications.Services
             IReadOnlyList<Guid> tripTemplateIds,
             CancellationToken cancellationToken = default);
         Task PersistNotificationsAsync(IReadOnlyList<InAppNotification> notifications, CancellationToken cancellationToken = default);
+        Task MarkEmailDispatchedAsync(Guid messageId, Guid ownerUserId, CancellationToken cancellationToken = default);
     }
 
     public sealed class EfNotificationEventStore : INotificationEventStore
@@ -101,6 +103,24 @@ namespace Metro.Notifications.Services
                 }
             }
 
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task MarkEmailDispatchedAsync(
+            Guid messageId,
+            Guid ownerUserId,
+            CancellationToken cancellationToken = default)
+        {
+            var existing = await _db.InAppNotifications.FirstOrDefaultAsync(
+                x => x.SourceMessageId == messageId && x.OwnerUserId == ownerUserId,
+                cancellationToken);
+
+            if (existing is null)
+            {
+                return;
+            }
+
+            existing.MarkEmailDispatched();
             await _db.SaveChangesAsync(cancellationToken);
         }
     }
@@ -270,12 +290,21 @@ namespace Metro.Notifications.Services
             await _store.PersistNotificationsAsync(toPersist, cancellationToken);
 
             var emailsAttempted = 0;
+            var emailsSent = 0;
             foreach (var recipient in perPassenger.Where(r => r.EmailEnabled && !string.IsNullOrWhiteSpace(r.Email)))
             {
                 emailsAttempted++;
                 try
                 {
-                    await _emailSender.SendAsync(recipient.Email!, title, body, correlationId, cancellationToken);
+                    var sent = await _emailSender.SendAsync(recipient.Email!, title, body, correlationId, cancellationToken);
+                    if (sent)
+                    {
+                        emailsSent++;
+                        if (recipient.InAppEnabled)
+                        {
+                            await _store.MarkEmailDispatchedAsync(messageId, recipient.OwnerUserId, cancellationToken);
+                        }
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -288,7 +317,7 @@ namespace Metro.Notifications.Services
                 }
             }
 
-            return new NotificationProcessingResult(false, false, toPersist.Count, emailsAttempted);
+            return new NotificationProcessingResult(false, false, toPersist.Count, emailsAttempted, emailsSent);
         }
     }
 }
