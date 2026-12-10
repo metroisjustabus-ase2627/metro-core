@@ -55,7 +55,7 @@ These affect more than one feature, so they matter most for integration.
 
 D-01..D-08 confirmed as written. A-01 changed to match NC-D2. Q-01..Q-04 answered as in the table above.
 
-## Still open
+## Resolved Operational Items (Updated 2026-12-10)
 
-- **DEI virtual machines** (`PLT-T04`, `WEB-PLT-T05..T07`): an external dependency, not a team decision. It blocks the self-hosted runner, the Dev/Prod deployments and the Blue-Green demonstration.
-- **Who is person A, B, C and D** in `docs/final-delivery-plan.md`.
+- **DEI virtual machines (`PLT-T04`, `WEB-PLT-T05..T07`):** Provisioned on 2026-12-04 (`metro-dev` `10.17.0.231` and `metro-prod` `10.17.0.232`) with dedicated self-hosted runners (`dev` and `prod`), Blue-Green Nginx proxy, live monitoring, and live rollback verification (`4fdc161`, `e266139`).
+- **Final delivery ownership split (`docs/final-delivery-plan.md`):** Confirmed by the team as **Part A — Daniel Ribeiro** (Backend features + System Design), **Part B — Pepe** (Automated tests + Requirements, Test Strategy, Traceability), **Part C — João** (Real `metro-web` frontend + AI/Agent Process), and **Part D — Filippo Nicotra** (CI/CDE/CD, DEI VMs, Monitoring, Blue-Green, Rollback + CI/CD, Deployment, Metrics).

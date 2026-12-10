@@ -1,5 +1,7 @@
 # Final Delivery Plan — Backend (`metro-core`) (due December 11)
 
+> **Historical planning snapshot:** Created prior to feature implementation to coordinate the final sprint. Final work split was confirmed as **Part A = Daniel Ribeiro** (Backend + System Design), **Part B = Pepe** (Tests + Requirements/Test Strategy/Traceability), **Part C = João** (`metro-web` Frontend + AI/Agent Process), and **Part D = Filippo Nicotra** (CI/CDE/CD, VMs, Blue-Green, Rollback, Monitoring + Metrics). Current live completion status is tracked in [`docs/traceability.json`](traceability.json) and [`docs/report/final-report.pdf`](report/final-report.pdf).
+
 Backend counterpart of [`metro-web/docs/final-delivery-plan.md`](../../metro-web/docs/final-delivery-plan.md). It uses the **same four owners (A, B, C, D)**, so every backend task is linked to the frontend task of the same person. Each person owns one vertical slice (web + core) and part of the report. Requirement IDs refer to [`docs/spec/requirements.md`](spec/requirements.md).
 
 > Rule for every task: spec first (`.ai/sdd/specs/<feature>/`), then code, tests and an AI log entry in `.ai/logs/` (CON-PRC-02, CON-PRC-04). Follow the Clean Architecture module pattern in `.ai/steering/conventions.md`.
