@@ -54,6 +54,8 @@ Working directory and prerequisites: `metro-core` repository root (`Metro.sln`, 
 
 - 2026-12-10 14:05 **final release attempt on Prod, found F14**: CDE-Prod run 48552146799 (`6273cbf`). Notifications → `6273cbf` (Healthy, PostgreSQL + RabbitMQ). API → slot green Healthy with `6273cbf`, `proxy now points to slot 'green'`, but `[blue-green] FAILED http://127.0.0.1:8080/health` still `48e339d` → `Rolling back ... switching back to 'blue'` → job failed. Live traffic stayed on blue. Red: `bluegreen_test.sh` stopped at T2 with 4 failing checks (same log as the VM). Green after the fix (write `api.conf` in place): `Result: 28 passed, 0 failed`; `notifications_deploy_test.sh` `Result: 22 passed, 0 failed`.
 
+- 2026-12-10 16:06 **final release on Prod after the F14 fix (`PLT-S2` happy path with a real slot switch)**: one-time proxy recreate (runbook §6c, `/health` still `48e339d` on blue), then CDE-Prod run 48587894730 (`c142619`, approved by a second member): notifications and API released, proxy switched to slot **green**, public `/health` = `c1426193cb00407c9ccd4925832c065043eb2dfc`; blue (`48e339d`) stays warm for `--rollback`. First successful blue → green switch in Prod.
+
 ## AI assistance and human decisions
 
 - Tool/model and representative instruction(s): Antigravity (`Gemini 2.5 Pro`) audited all workflows, ADRs, and platform specs against SDD/TDD, ISO/IEC/IEEE 29148, Blue-Green deployment, and GitHub Actions security best practices.
