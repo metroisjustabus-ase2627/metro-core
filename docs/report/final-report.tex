@@ -27,7 +27,15 @@
 \usepackage{tcolorbox}
 \tcbuselibrary{breakable,skins}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,backgrounds}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,backgrounds,shadows}
+\definecolor{C4Blue}{HTML}{0B63B6}
+\definecolor{C4BlueEdge}{HTML}{084B8A}
+\definecolor{C4Db}{HTML}{2B7DE9}
+\definecolor{C4Sky}{HTML}{8EC5F5}
+\definecolor{C4SkyEdge}{HTML}{4A89C7}
+\definecolor{EdgeGray}{HTML}{E2E8F0}
+\definecolor{C4Prod}{HTML}{0F766E}
+\definecolor{C4ProdEdge}{HTML}{115E59}
 \usepackage{amssymb}
 \usepackage{adjustbox}
 \usepackage[hidelinks]{hyperref}
@@ -339,52 +347,56 @@ MetroIsJustABus is decomposed into five containerized runtime units communicatin
 \centering
 \begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[
-  font=\sffamily\footnotesize,
-  actor/.style={draw=UCnavy,fill=BlueBg,rounded corners=3pt,minimum width=4.2cm,minimum height=0.85cm,align=center,line width=0.8pt},
-  comp/.style={draw=UCnavy,fill=white,rounded corners=4pt,align=center,line width=0.9pt,inner sep=6pt},
-  store/.style={draw=GreenBorder,fill=GreenBg,rounded corners=4pt,align=center,line width=0.85pt,inner sep=6pt},
-  broker/.style={draw=AmberBorder,fill=AmberBg,rounded corners=4pt,align=center,line width=0.85pt,inner sep=6pt},
-  ext/.style={draw=UCslate,fill=RowAlt,dashed,rounded corners=4pt,align=center,line width=0.8pt,inner sep=5pt},
-  arr/.style={-{Stealth[length=2.3mm]},thick,draw=UCnavy},
-  arrlbl/.style={font=\sffamily\scriptsize,fill=white,inner sep=1.5pt,align=center}
+  font=\sffamily\small,
+  c4person/.style={draw=UCnavy,fill=UCnavy,text=white,rounded corners=2pt,minimum width=3.3cm,minimum height=1.05cm,align=center,line width=0.9pt,drop shadow={opacity=0.14,shadow xshift=1.5pt,shadow yshift=-1.5pt}},
+  c4box/.style={draw=C4BlueEdge,fill=C4Blue,text=white,rounded corners=2pt,minimum height=1.25cm,align=center,line width=0.9pt,inner sep=7pt,drop shadow={opacity=0.14,shadow xshift=1.5pt,shadow yshift=-1.5pt}},
+  c4db/.style={cylinder,shape border rotate=90,aspect=0.22,draw=C4BlueEdge,fill=C4Db,text=white,minimum width=3.1cm,minimum height=1.55cm,align=center,line width=0.9pt,inner sep=5pt,drop shadow={opacity=0.14,shadow xshift=1.5pt,shadow yshift=-1.5pt}},
+  c4rmq/.style={cylinder,shape border rotate=90,aspect=0.22,draw=C4SkyEdge,fill=C4Sky,text=CodeFg,minimum width=3.1cm,minimum height=1.55cm,align=center,line width=0.9pt,inner sep=5pt,drop shadow={opacity=0.14,shadow xshift=1.5pt,shadow yshift=-1.5pt}},
+  c4ext/.style={draw=UCslate,fill=RowAlt,text=CodeFg,dashed,rounded corners=2pt,minimum width=3.2cm,minimum height=0.95cm,align=center,line width=0.8pt,inner sep=5pt},
+  steparr/.style={-{Triangle[length=2.2mm,width=2.0mm]},line width=1.0pt,draw=CodeFg,rounded corners=5pt},
+  dasharr/.style={-{Triangle[length=2.2mm,width=2.0mm]},line width=0.9pt,draw=UCslate,dashed,rounded corners=5pt},
+  edgelbl/.style={font=\sffamily\scriptsize\bfseries,fill=EdgeGray,text=CodeFg,rounded corners=1.5pt,inner sep=2.5pt,align=center}
 ]
-  % Actors top row (clear vertical gap above system frame label)
-  \node[actor] (vis) at (-5.2, 6.2) {\textbf{Visitor}\\(Anonymous)};
-  \node[actor] (pas) at ( 0.0, 6.2) {\textbf{Passenger}\\(JWT: \code{Passenger})};
-  \node[actor] (stf) at ( 5.2, 6.2) {\textbf{Operational Staff \& Validator}\\(JWT: \code{Staff})};
+  % Actors (outside system boundary)
+  \node[c4person] (vis) at (-4.3, 6.4) {\textbf{Visitor}\\{\footnotesize Anonymous}};
+  \node[c4person] (pas) at ( 0.0, 6.4) {\textbf{Passenger}\\{\footnotesize JWT: Passenger}};
+  \node[c4person] (stf) at ( 4.3, 6.4) {\textbf{Operational Staff}\\{\footnotesize JWT: Staff}};
 
-  % Metro-web
-  \node[comp,minimum width=11.6cm] (web) at (0, 3.85) {\textbf{\code{metro-web}} --- Angular 22 SPA + Nginx Reverse Proxy (5~s upstream timeouts)};
+  % Containers inside boundary
+  \node[c4box,minimum width=5.0cm] (web) at (0, 3.65) {\textbf{metro-web}\\{\footnotesize Angular 22 · Nginx}};
 
-  % Backend microservices
-  \node[comp,text width=5.6cm] (core) at (-3.9, 1.45) {\textbf{\code{metro-core} (\code{Metro.Api})}\\ASP.NET Core .NET~10 --- Clean Architecture\\+ CQRS + Outbox Relay Worker};
-  \node[comp,text width=6.0cm] (notif) at (3.9, 1.45) {\textbf{\code{metro-notifications} (\code{Metro.Notifications})}\\ASP.NET Core .NET~10 (Separate Container)\\Subscriptions/Notifications API + AMQP Consumer};
+  \node[c4box,minimum width=4.4cm] (core) at (-3.5, 1.35) {\textbf{metro-core}\\{\footnotesize Metro.Api · .NET 10}};
+  \node[c4box,minimum width=4.6cm] (notif) at (3.5, 1.35) {\textbf{metro-notifications}\\{\footnotesize .NET 10 · Consumer}};
 
-  % Broker, Databases & SMTP arranged with clean unobstructed lanes
-  \node[broker,text width=4.3cm] (rmq) at (0, -0.95) {\textbf{RabbitMQ (AMQP)}\\Exchange: \code{metro.events} (topic)\\Queue: \code{notifications.events} + \code{notifications.dlq}};
-  \node[store,text width=4.1cm] (dbcore) at (-5.3, -2.25) {\textbf{PostgreSQL 16 (\code{public})}\\16 tables incl. \code{OutboxMessage}};
-  \node[store,text width=4.1cm] (dbnotif) at (5.3, -2.25) {\textbf{PostgreSQL 16 (\code{notifications})}\\Subscription, InAppNotification,\\ProcessedMessage};
-  \node[ext,text width=4.1cm] (smtp) at (0, -3.05) {\textbf{SMTP Relay}\\Bounded $\le 5\text{ s}$ timeout};
+  % Data stores & broker (3D cylinders)
+  \node[c4db]  (dbcore)  at (-4.6, -1.65) {\textbf{PostgreSQL 16}\\{\footnotesize\codehdr{public} schema}};
+  \node[c4rmq] (rmq)     at ( 0.0, -1.65) {\textbf{RabbitMQ}\\{\footnotesize\codesm{metro.events}}};
+  \node[c4db]  (dbnotif) at ( 4.6, -1.65) {\textbf{PostgreSQL 16}\\{\footnotesize\codehdr{notifications} schema}};
 
-  % Background system container + title placed in open space between Visitor & Passenger arrows
+  % System boundary frame (fits all 5 containerized components cleanly)
   \begin{scope}[on background layer]
-    \node[draw=UCblue,dashed,rounded corners=6pt,fill=RowAlt!45,fit=(web)(core)(notif)(dbcore)(rmq)(dbnotif)(smtp),inner sep=10pt] (sysbox) {};
-    \node[fill=white,draw=UCblue!60,rounded corners=2pt,font=\sffamily\bfseries\scriptsize,text=UCnavy,inner sep=2.5pt] at (-2.55, 4.63) {MetroIsJustABus Distributed System};
+    \node[draw=UCblue!55,fill=BlueBg!45,rounded corners=4pt,fit=(web)(core)(notif)(dbcore)(rmq)(dbnotif),inner xsep=14pt,inner ysep=16pt] (sysbox) {};
+    \node[anchor=north west,font=\sffamily\footnotesize\bfseries,text=UCnavy,inner sep=5pt] at (sysbox.north west) {MetroIsJustABus System};
   \end{scope}
 
-  % Edges
-  \draw[arr] (vis.south) -- node[arrlbl,pos=0.45] {HTTP} (web.north -| vis.south);
-  \draw[arr] (pas.south) -- node[arrlbl,pos=0.45] {HTTP} (web.north);
-  \draw[arr] (stf.south) -- node[arrlbl,pos=0.45] {HTTP} (web.north -| stf.south);
+  % External SMTP Relay (outside boundary bottom-center-right lane)
+  \node[c4ext] (smtp) at (2.25, -3.85) {\textbf{SMTP Relay}\\{\footnotesize $\le 5\text{ s}$ timeout}};
 
-  \draw[arr] ([xshift=-2.4cm]web.south) -- node[arrlbl,xshift=-0.8cm] {Sync HTTP/JSON\\(\code{/api/v1/lines,stops,trips,}\\ \code{disruptions,tickets,staff/*})} (core.north);
-  \draw[arr] ([xshift=2.4cm]web.south) -- node[arrlbl,xshift=0.9cm] {Sync HTTP/JSON\\(\code{/api/v1/subscriptions,}\\ \code{notifications,staff/history})} (notif.north);
+  % Orthogonal stepped connectors
+  \draw[steparr] (vis.south) -- ++(0,-0.65) -| ([xshift=-1.45cm]web.north);
+  \draw[steparr] (pas.south) -- node[edgelbl,pos=0.45] {HTTP} (web.north);
+  \draw[steparr] (stf.south) -- ++(0,-0.65) -| ([xshift=1.45cm]web.north);
+  \node[edgelbl] at (-4.3, 5.45) {HTTP};
+  \node[edgelbl] at ( 4.3, 5.45) {HTTP};
 
-  \draw[arr] ([xshift=-1.4cm]core.south) -- node[arrlbl,left] {EF Core + Dapper} (dbcore.north);
-  \draw[arr] (core.south east) -- node[arrlbl,above,sloped] {Outbox AMQP} (rmq.north west);
-  \draw[arr] (rmq.north east) -- node[arrlbl,above,sloped] {Manual Ack/Nack} (notif.south west);
-  \draw[arr] ([xshift=1.4cm]notif.south) -- node[arrlbl,right] {EF Core (Isolated)} (dbnotif.north);
-  \draw[arr] ([xshift=-1.25cm]notif.south) |- node[arrlbl,pos=0.18] {Async Best-Effort\\Email} (smtp.east);
+  \draw[steparr] ([xshift=-1.0cm]web.south) -- ++(0,-0.45) -| node[edgelbl,pos=0.25] {HTTP/JSON} (core.north);
+  \draw[steparr] ([xshift= 1.0cm]web.south) -- ++(0,-0.45) -| node[edgelbl,pos=0.25] {HTTP/JSON} (notif.north);
+
+  \draw[steparr] ([xshift=-1.1cm]core.south) -- node[edgelbl,pos=0.5] {SQL} (dbcore.north);
+  \draw[steparr] ([xshift= 1.1cm]core.south) -- ++(0,-0.55) -| node[edgelbl,pos=0.25] {AMQP} ([xshift=-0.55cm]rmq.north);
+  \draw[steparr] ([xshift= 0.55cm]rmq.north) -- ++(0,0.55) -| node[edgelbl,pos=0.75] {AMQP} ([xshift=-1.25cm]notif.south);
+  \draw[steparr] ([xshift= 1.1cm]notif.south) -- node[edgelbl,pos=0.5] {SQL} (dbnotif.north);
+  \draw[dasharr] ([xshift=-0.1cm]notif.south) -- ++(0,-0.75) -| node[edgelbl,pos=0.72] {Email} (smtp.north);
 \end{tikzpicture}
 \end{adjustbox}
 \caption{Distributed runtime container architecture and synchronous/asynchronous boundaries (\code{CON-ARC-01..03}).}
@@ -609,48 +621,44 @@ To enforce \textbf{Build Only Once} (\code{CON-CI-02}), automated quality gates 
 \centering
 \begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[
-  font=\sffamily\footnotesize,
-  stage/.style={draw=UCnavy,fill=white,rounded corners=4pt,align=left,line width=0.9pt,inner sep=7pt},
-  trigger/.style={draw=UCblue,fill=BlueBg,rounded corners=10pt,align=center,line width=0.9pt,inner sep=6pt},
-  gate/.style={draw=AmberBorder,fill=AmberBg,rounded corners=4pt,align=center,line width=0.9pt,inner sep=7pt},
-  prod/.style={draw=GreenBorder,fill=GreenBg,rounded corners=4pt,align=left,line width=0.9pt,inner sep=7pt},
-  arr/.style={-{Stealth[length=2.3mm]},thick,draw=UCnavy},
-  arrlbl/.style={font=\sffamily\scriptsize,fill=white,inner sep=2pt,align=center}
+  font=\sffamily\small,
+  c4person/.style={draw=UCnavy,fill=UCnavy,text=white,rounded corners=2pt,minimum width=2.3cm,minimum height=1.15cm,align=center,line width=0.9pt,drop shadow={opacity=0.14,shadow xshift=1.5pt,shadow yshift=-1.5pt}},
+  c4box/.style={draw=C4BlueEdge,fill=C4Blue,text=white,rounded corners=2pt,minimum height=1.5cm,align=center,line width=0.9pt,inner sep=7pt,drop shadow={opacity=0.14,shadow xshift=1.5pt,shadow yshift=-1.5pt}},
+  c4gate/.style={draw=AmberBorder,fill=AmberBg,text=AmberText,rounded corners=2pt,minimum height=1.45cm,align=center,line width=1.0pt,inner sep=7pt,drop shadow={opacity=0.14,shadow xshift=1.5pt,shadow yshift=-1.5pt}},
+  c4prod/.style={draw=C4ProdEdge,fill=C4Prod,text=white,rounded corners=2pt,minimum height=1.45cm,align=center,line width=0.9pt,inner sep=7pt,drop shadow={opacity=0.14,shadow xshift=1.5pt,shadow yshift=-1.5pt}},
+  steparr/.style={-{Triangle[length=2.2mm,width=2.0mm]},line width=1.0pt,draw=CodeFg,rounded corners=5pt},
+  edgelbl/.style={font=\sffamily\scriptsize\bfseries,fill=EdgeGray,text=CodeFg,rounded corners=1.5pt,inner sep=2.5pt,align=center}
 ]
   % Top Row: Push -> CI -> CD-Dev
-  \node[trigger,minimum width=2.1cm] (push) at (-6.3, 2.8) {\textbf{Push / PR}};
-  \node[stage,text width=5.2cm] (ci) at (-1.3, 2.8) {
-    \textbf{\color{UCnavy}CI Workflow (\code{ci.yml})}\\
-    1. Build + Unit/Integration Tests + Cobertura\\
-    2. Format + .NET Analyzers + NuGet SCA + Gitleaks\\
-    3. Push Immutable GHCR Images (\code{tag = 40-char SHA})
+  \node[c4person] (push) at (-5.8, 2.5) {\textbf{Push / PR}};
+  \node[c4box,minimum width=4.6cm] (ci) at (-1.1, 2.5) {
+    \textbf{CI (\codehdr{ci.yml})}\\
+    {\footnotesize Tests, Analyzers, SCA, Gitleaks}\\
+    {\footnotesize Push Immutable GHCR \codehdr{<SHA>}}
   };
-  \node[stage,text width=4.8cm] (cddev) at (5.9, 2.8) {
-    \textbf{\color{UCnavy}CD --- Development (\code{cd-dev.yml})}\\
-    Self-hosted \code{dev} runner on \code{metro-dev}\\
-    Pull SHA $\rightarrow$ Up stack $\rightarrow$ \code{/health} + SHA gate\\
-    Auto-rollback on failure
+  \node[c4box,minimum width=4.5cm] (cddev) at (5.3, 2.5) {
+    \textbf{CD --- Dev (\codehdr{cd-dev.yml})}\\
+    {\footnotesize \codehdr{dev} runner on \codehdr{metro-dev}}\\
+    {\footnotesize \codehdr{/health} + SHA · Auto-rollback}
   };
 
-  % Bottom Row: Approval Gate -> CDE-Prod (ample vertical corridor below top row)
-  \node[gate,text width=4.6cm] (gate) at (-2.7, -1.55) {
-    \textbf{\color{AmberText}GitHub \code{production} Env Gate}\\
-    Manual Approval by 2nd Member\\
-    (\code{workflow\_dispatch} + SHA regex)
+  % Bottom Row: Approval Gate -> CDE-Prod
+  \node[c4gate,minimum width=4.6cm] (gate) at (-1.1, -1.2) {
+    \textbf{Manual Approval Gate}\\
+    {\footnotesize \code{production} env (2nd member)}\\
+    {\footnotesize \code{workflow\_dispatch} + SHA regex}
   };
-  \node[prod,text width=7.2cm] (cdprod) at (4.8, -1.55) {
-    \textbf{\color{GreenText}CDE --- Production (\code{cd-prod.yml})}\\
-    Self-hosted \code{prod} runner on \code{metro-prod}\\
-    1. \code{deploy-notifications.sh} (SHA + \code{/health})\\
-    2. \code{deploy-bluegreen.sh} (inactive slot $\rightarrow$ \code{/health} + SHA $\rightarrow$ Nginx switch)\\
-    Auto-rollback keeping prior slot live
+  \node[c4prod,minimum width=4.9cm] (cdprod) at (5.3, -1.2) {
+    \textbf{CDE --- Prod (\codehdr{cd-prod.yml})}\\
+    {\footnotesize \codehdr{prod} runner on \codehdr{metro-prod}}\\
+    {\footnotesize Notifications $\rightarrow$ Blue-Green}
   };
 
-  % Arrows
-  \draw[arr] (push.east) -- (ci.west);
-  \draw[arr] (ci.east) -- node[arrlbl,above,yshift=2pt] {\code{main} green} (cddev.west);
-  \draw[arr] (cddev.south) -- ++(0,-0.72) coordinate (pipe_mid) -- node[arrlbl,pos=0.45] {Dev verified} (pipe_mid -| gate.north) -- (gate.north);
-  \draw[arr] (gate.east) -- node[arrlbl,above,yshift=2pt] {Approved} (cdprod.west);
+  % Orthogonal connectors
+  \draw[steparr] (push.east) -- (ci.west);
+  \draw[steparr] (ci.east) -- node[edgelbl,pos=0.5] {\code{main}\\green} (cddev.west);
+  \draw[steparr] (cddev.south) -- ++(0,-0.85) coordinate (pipe_mid) -- node[edgelbl,pos=0.5] {Dev verified} (pipe_mid -| gate.north) -- (gate.north);
+  \draw[steparr] (gate.east) -- node[edgelbl,pos=0.5] {Approved} (cdprod.west);
 \end{tikzpicture}
 \end{adjustbox}
 \caption{Separation of Continuous Integration (\code{ci.yml}), automatic CD-Dev (\code{cd-dev.yml}), and human-gated CDE-Prod (\code{cd-prod.yml}).}
