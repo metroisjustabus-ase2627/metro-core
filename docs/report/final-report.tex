@@ -197,7 +197,7 @@
 \textcolor{white}{\sffamily\bfseries Owned Delivery Part} \\
 \textbf{Daniel Ribeiro} & \code{TitanGamer179} & Part A --- Backend (\code{metro-core}, \code{Metro.Notifications}) \& System Design \\
 \rowcolor{RowAlt}
-\textbf{Pepe} & \code{pepeeemv} / \code{pbgollo} & Part B --- Automated Tests, Contracts, Requirements \& Traceability \\
+\textbf{Pepe} & \code{pepeeemv} & Part B --- Automated Tests, Contracts, Requirements \& Traceability \\
 \textbf{João} & \code{ImaJellyfis} & Part C --- Web Frontend (\code{metro-web}) \& AI/Agent Process \\
 \rowcolor{RowAlt}
 \textbf{Filippo Nicotra} & \code{Philipnick} & Part D --- CI/CDE/CD, DEI VMs, Blue-Green, Rollback, Observability \& Metrics \\
@@ -208,10 +208,11 @@
 
 \begin{tcolorbox}[colback=RowAlt,colframe=UCnavy,boxrule=0.7pt,arc=3pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
 \small\RaggedRight
-\textbf{Repositories:}
-\code{metro-core} (\code{main @ e0ec714}, live on Prod \code{c142619} slot \code{green} --- CI Run~\#68: 199/199) \textperiodcentered{}
-\code{metro-web} (\code{main @ 87bd422}, Prod \code{df94cd9} --- CI Run~\#37: 10/10 Vitest, 0 \code{npm audit} vulns)\\[0.35em]
-\textbf{Delivery Date:} 2026-12-11 (Final system deployed on DEI VMs \code{10.17.0.231} / \code{10.17.0.232}, reconciled AI logs, and final pipeline exports)
+\begin{tabularx}{\linewidth}{@{}L{3.1cm}Y@{}}
+\textbf{Backend (\code{metro-core}):} & \code{main @ e0ec714} \textperiodcentered{} Live on Prod \code{c142619} (slot \code{green}) \textperiodcentered{} CI Run~\#68: 199/199 tests passed \\
+\textbf{Frontend (\code{metro-web}):} & \code{main @ 87bd422} \textperiodcentered{} Deployed on Prod (\code{df94cd9}) \textperiodcentered{} CI Run~\#37: 10/10 Vitest, 0 \code{npm audit} vulns \\
+\textbf{Delivery Date:} & 2026-12-11 \textperiodcentered{} DEI VMs (\code{10.17.0.231} Dev / \code{10.17.0.232} Prod), reconciled AI logs, and pipeline exports
+\end{tabularx}
 \end{tcolorbox}
 
 \vfill
@@ -235,41 +236,7 @@ Prepared using Specification-Driven Development (SDD) artifacts, versioned ADRs,
 
 \textbf{MetroIsJustABus} is a distributed, containerized urban bus operations and passenger services platform composed of an Angular web application (\code{metro-web}), a .NET~10 Clean Architecture + CQRS core backend (\code{metro-core} / \code{Metro.Api}), an independently deployable notification microservice (\code{metro-notifications} / \code{Metro.Notifications}), a RabbitMQ AMQP broker, and PostgreSQL~16 with isolated schemas (\code{public} and \code{notifications}).
 
-To keep AI-assisted code generation anchored to verifiable engineering artifacts, the team adopted a \textbf{Specification-Driven Development (SDD)} workflow built on ISO/IEC/IEEE 29148 requirements (\code{docs/spec/requirements.md}, 71 requirements summarized in Appendix~\ref{app:requirements}), 9 versioned feature specification folders (\code{.ai/sdd/specs/}), 5 Architecture Decision Records (\code{ADR-001..ADR-005}), structured AI session logging (\code{.ai/logs/}), automated quality and security CI gates, and live Dev/Prod deployments on DEI virtual machines (\code{metro-dev 10.17.0.231} and \code{metro-prod 10.17.0.232}).
-
-\subsection*{Explicit Final-Week Scope Decisions (\code{docs/final-delivery-plan.md} \S7)}
-
-All \textbf{Must} functional, architectural, fault-isolation, testing, CI/CDE/CD, Blue-Green, rollback, and monitoring requirements were prioritized first. Six \textbf{Should} items were formally scoped/deferred on 2026-12-03 (with two later implemented in backend code regardless):
-
-\begin{xltabular}{\linewidth}{L{3.0cm} L{1.5cm} L{2.6cm} L{3.9cm} Y}
-\rowcolor{UCnavy}
-\textcolor{white}{\sffamily\bfseries Requirement} &
-\textcolor{white}{\sffamily\bfseries Priority} &
-\textcolor{white}{\sffamily\bfseries Original Scope} &
-\textcolor{white}{\sffamily\bfseries Status on 2026-12-10} &
-\textcolor{white}{\sffamily\bfseries Rationale} \\
-\endfirsthead
-\rowcolor{UCnavy}
-\textcolor{white}{\sffamily\bfseries Requirement} &
-\textcolor{white}{\sffamily\bfseries Priority} &
-\textcolor{white}{\sffamily\bfseries Original Scope} &
-\textcolor{white}{\sffamily\bfseries Status on 2026-12-10} &
-\textcolor{white}{\sffamily\bfseries Rationale} \\
-\endhead
-\midrule\multicolumn{5}{r}{\footnotesize\itshape Continued on next page} \\
-\endfoot
-\bottomrule
-\endlastfoot
-\code{FR-OCC-03} (Passenger occupancy levels) & Should & Deferred in \S7 & \textbf{Implemented in \code{metro-core}} (unit + integration tested) & Implemented cleanly on top of \code{FR-OCC-02} (\code{Occupancy\-Level\-Calculator}). \\
-\rowcolor{RowAlt}
-\code{FR-HIS-03} (Schedule versioning for past dates) & Should & Deferred in \S7 & \textbf{Implemented in \code{metro-core}} (unit + integration tested) & \code{[EffectiveFrom, EffectiveTo]} versioning (\code{HIS-D1}) + same-day tie-break fix (\code{7cf4fd7}). \\
-\code{NFR-PERF-02} ($< 60\text{ s}$ notification delay) & Should & Recovery test prioritized & \textbf{Verified on Dev VM ($\approx 2\text{ s}$)} (\code{docs/evidence/system-test-dev-2026-12-08.md}) & Live E2E disruption-to-notification test measured $\approx 2\text{ s}$ delivery (well below $60\text{ s}$). \\
-\rowcolor{RowAlt}
-\code{NFR-SEC-03} (HTTPS on Prod proxy) & Should & \textbf{Deferred} (HTTP on DEI internal network) & Deferred (\code{pending-dei-prod-vm-tls}) & Requires domain/TLS certificate provisioning on DEI VM; no functional requirement blocked. \\
-\code{NFR-PERF-01} (50-VU \code{k6} load test report) & Should & \textbf{Deferred} (latency tracked on Grafana) & Deferred (\code{pending-k6-load-test}) & Live p95 request latency is visible on the Prod Grafana dashboard (\code{NFR-OBS-03}). \\
-\rowcolor{RowAlt}
-\code{NFR-AV-02} (Localized web error banner) & Should & Deferred until real web integration & \textbf{Implemented in \code{metro-web} (\code{api-error.ts})} & Backend fault isolation (\code{NFR-AV-01}, Must) is live-verified on Dev (15/15); concise localized UI error mapping is integrated in \code{metro-web} and deployed to Production. \\
-\end{xltabular}
+To keep AI-assisted code generation anchored to verifiable engineering artifacts, the team adopted a \textbf{Specification-Driven Development (SDD)} workflow built on ISO/IEC/IEEE 29148 requirements (\code{docs/spec/requirements.md}, 71 requirements summarized in Appendix~\ref{app:requirements}), 9 versioned feature specification folders (\code{.ai/sdd/specs/}), 5 Architecture Decision Records (\code{ADR-001..ADR-005}), structured AI session logging (\code{.ai/logs/}), automated quality and security CI gates, and live Dev/Prod deployments on DEI virtual machines (\code{metro-dev 10.17.0.231} and \code{metro-prod 10.17.0.232}). All \textbf{Must} requirements and core operational controls are implemented, tested, and running in Production; explicit out-of-scope and deferred \textbf{Should} scope decisions are documented in Section~\ref{sec:scope}.
 
 % ==============================================================================
 \section{Problem Analysis and Requirements Engineering}
@@ -325,9 +292,41 @@ Where the project statement was intentionally silent or ambiguous, the team docu
 \code{NC-D1}, \code{HIS-D1..D3}, \code{DIS-D1..D2}, \code{VAL-D1..D3}, \code{TKT-D1..D4}, \code{SUB-D1} & Cross-feature data modeling \& integration boundaries. & Trips computed on read \code{(TripTemplateId, DateOnly)}; schedules versioned \code{[EffectiveFrom, EffectiveTo]}; \code{Metro.Notifications} validates shared JWT with zero runtime calls to core; full buses still accept validations (\code{AvailableCapacity >= 0}); rejected attempts logged without FKs; ticket attributes snapshotted at purchase. & Cross-cutting \\
 \end{xltabular}
 
-\subsection{Explicit Out-of-Scope Boundaries}
+\subsection{Explicit Out-of-Scope \& Deferred Scope Boundaries}\label{sec:scope}
 
 To prevent scope creep and AI hallucinations (\code{CON-PRC-04}), 13 real-world extensions were explicitly excluded in \code{docs/spec/requirements.md} \S7: real payment gateways, refunds/transfers/discounts, zone-based fares, physical NFC/QR hardware, live GPS/automatic delay detection, multi-leg journey planning, passenger alighting sensors, fleet/driver rosters, native mobile/SMS push, external OAuth/social login, multi-operator/multilingual UI, full GDPR workflows, and multi-region high availability.
+
+In addition, all \textbf{Must} functional, architectural, fault-isolation, testing, CI/CDE/CD, Blue-Green, rollback, and monitoring requirements were prioritized for final delivery, while six \textbf{Should} items were explicitly triaged during final-week scope management (with four subsequently delivered or verified regardless):
+
+\begin{xltabular}{\linewidth}{L{3.0cm} L{1.4cm} L{2.6cm} L{3.9cm} Y}
+\rowcolor{UCnavy}
+\textcolor{white}{\sffamily\bfseries Requirement} &
+\textcolor{white}{\sffamily\bfseries Priority} &
+\textcolor{white}{\sffamily\bfseries Planned Scope} &
+\textcolor{white}{\sffamily\bfseries Final Delivery Status} &
+\textcolor{white}{\sffamily\bfseries Rationale} \\
+\endfirsthead
+\rowcolor{UCnavy}
+\textcolor{white}{\sffamily\bfseries Requirement} &
+\textcolor{white}{\sffamily\bfseries Priority} &
+\textcolor{white}{\sffamily\bfseries Planned Scope} &
+\textcolor{white}{\sffamily\bfseries Final Delivery Status} &
+\textcolor{white}{\sffamily\bfseries Rationale} \\
+\endhead
+\midrule\multicolumn{5}{r}{\footnotesize\itshape Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\code{FR-OCC-03} (Passenger occupancy levels) & Should & Initially deferred & \textbf{Implemented in \code{metro-core}} (unit + integration tested) & Implemented cleanly on top of \code{FR-OCC-02} (\code{Occupancy\-Level\-Calculator}). \\
+\rowcolor{RowAlt}
+\code{FR-HIS-03} (Schedule versioning for past dates) & Should & Initially deferred & \textbf{Implemented in \code{metro-core}} (unit + integration tested) & \code{[EffectiveFrom, EffectiveTo]} versioning (\code{HIS-D1}) + same-day tie-break fix (\code{7cf4fd7}). \\
+\code{NFR-PERF-02} ($< 60\text{ s}$ notification delay) & Should & Recovery test prioritized & \textbf{Verified on Dev VM ($\approx 2\text{ s}$)} (\code{docs/evidence/system-test-dev-2026-12-08.md}) & Live E2E disruption-to-notification test measured $\approx 2\text{ s}$ delivery (well below $60\text{ s}$). \\
+\rowcolor{RowAlt}
+\code{NFR-SEC-03} (HTTPS on Prod proxy) & Should & \textbf{Deferred} (HTTP on DEI internal network) & Deferred (\code{pending-dei-prod-vm-tls}) & Requires domain/TLS certificate provisioning on DEI VM; internal VPN access does not block functionality. \\
+\code{NFR-PERF-01} (50-VU \code{k6} load test report) & Should & \textbf{Deferred} (latency tracked on Grafana) & Deferred (\code{pending-k6-load-test}) & Live p95 request latency is continuously visible on the Prod Grafana dashboard (\code{NFR-OBS-03}). \\
+\rowcolor{RowAlt}
+\code{NFR-AV-02} (Localized web error banner) & Should & Deferred until real web integration & \textbf{Implemented in \code{metro-web} (\code{api-error.ts})} & Backend fault isolation (\code{NFR-AV-01}, Must) is live-verified on Dev (15/15); concise UI error mapping is deployed in \code{metro-web}. \\
+\end{xltabular}
 
 % ==============================================================================
 \section{System Design}
@@ -432,7 +431,7 @@ MetroIsJustABus is decomposed into five containerized runtime units communicatin
 \begin{itemize}[leftmargin=1.4em,itemsep=0.3em]
   \item \code{Metro.Messaging.Contracts}: dependency-free versioned event records shared with \code{Metro.Notifications}.
   \item \code{Metro.Shared} \& \code{Metro.Domain}: pure entities, aggregate roots, domain enums (attribute-level \code{JsonStringEnumConverter} accepting string and integer payloads while keeping \code{ApiResult<T>.Status} numeric \code{int}), pure services (\code{Service\-Day\-Resolver}, \code{Disruption\-Overlay\-Service}, \code{Occupancy\-Level\-Calculator}, \code{PasswordPolicy}, \code{UserRoles}), and repository interfaces.
-  \item \code{Metro.Application}: MediatR commands/queries, \code{Validation\-Behavior<TRequest, TResponse>} (\code{FluentValidation}), DTOs, and \code{ApiResult<T>} status mapping.
+  \item \code{Metro.Application}: MediatR commands/queries, \code{Validation\-Behavior<TRequest,\allowbreak{} TResponse>} (\code{FluentValidation}), DTOs, and \code{ApiResult<T>} status mapping.
   \item \code{Metro.Infrastructure.PostgreSQL} (EF Core + \code{IUnityOfWork} writes + atomic \code{INSERT ... ON CON\-FLICT DO UPDATE} occupancy upsert) \& \code{Metro.Infrastructure.Postgre\-SQL.Dapper} (explicit parameterized SQL read repositories with custom \code{DateOnly}/\code{TimeOnly} handlers).
   \item \code{Metro.Infrastructure.RabbitMQ}: \code{RabbitMqEventPublisher} (5~s timeout, persistent messages) + \code{Outbox\-Relay\-Background\-Service} (2~s polling loop, graceful broker-outage degradation).
   \item \code{Metro.Infrastructure.\{Auth,Email,File\}}: PBKDF2-SHA256 password hashing, HS256 JWT issuance, MailKit SMTP, and file storage.
@@ -889,7 +888,7 @@ Files Edited by Agents (events) & 11 & 53 & 64 \\
 Human Reviews Recorded (\code{M3}) & \textbf{34} & \textbf{11} & \textbf{45} \\
 \rowcolor{RowAlt}
 Accepted / Modified / Rejected / Deferred (\code{M3}) & \textbf{71\% / 24\% / 3\% / 3\%} & \textbf{73\% / 27\% / 0\% / 0\%} & \textbf{71\% / 24\% / 2\% / 2\%} \\
-Human Review \& Fix Time (\code{M4}) & \textbf{675 min} ($\approx 11.3\text{ h}$) & \textbf{100 min} ($\approx 1.7\text{ h}$) & \textbf{775 min ($\approx 12.9\text{ h}$; $\approx 5.6\%$ of $\sim 230\text{ h}$ total effort)} \\
+Human Review \& Fix Time (\code{M4}) & \textbf{675 min} ($\approx 11.3\text{ h}$) & \textbf{100 min} ($\approx 1.7\text{ h}$) & \textbf{775 min ($\approx 12.9\text{ h}$)} \\
 \rowcolor{RowAlt}
 Defects Found in AI Output (\code{M5}) & \textbf{22} & \textbf{7} & \textbf{29} \\
 Logged Tokens (in / cache / out) & 480,734 / 11,288,360 / 135,958 & 0 / 0 / 0 (manual JSONL) & 480k / 11.3M / 136k \\
@@ -899,7 +898,7 @@ Logged Tokens (in / cache / out) & 480,734 / 11,288,360 / 135,958 & 0 / 0 / 0 (m
 
 Per \code{docs/metrics-plan.md} \S4, three constraints affect how the AI telemetry reported above should be interpreted:
 \begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
-  \item \textbf{Delayed Start \& Unlogged IDE Turns:} Structured JSONL logging began on 2026-11-09, omitting Milestone~1 exploration in Cursor. Moreover, multi-hour Antigravity and Copilot coding sessions were often consolidated into one high-level prompt log per task rather than recording every interactive follow-up turn --- explaining why only 10 sessions and 35 prompts represent 133 repository commits and 230~h of total team work.
+  \item \textbf{Delayed Start \& Unlogged IDE Turns:} Structured JSONL logging began on 2026-11-09, omitting Milestone~1 exploration in Cursor. Moreover, multi-hour Antigravity and Copilot coding sessions were often consolidated into one high-level prompt log per task rather than recording every interactive follow-up turn --- explaining why 10 sessions and 35 prompts summarize 133 repository commits and over 190~h of work logged so far (excluding João's pending self-estimate).
   \item \textbf{Tool Telemetry Asymmetry:} Claude Code automatically emitted token counts and \code{AI-Session:} trailers, whereas Antigravity and Copilot entries were written as compact JSONL summaries with zero automatic token counters.
   \item \textbf{Human Review Categorization \& Effort Estimates:} In \code{metro-core}, 1 of 34 recorded reviews was \code{deferred} (3\%, awaiting 2026-12-03 team sign-off), which \code{report.mjs} omits from its \code{Accepted/Modified/Rejected} string (`71/24/3' = 98\% without `deferred'); rounding explains the 100\% total across all four buckets. Logged \code{human\_minutes} ($12.9\text{ h}$) capture explicit review/fix checkpoints rather than time spent writing specs, manually debugging infrastructure, or drafting documentation.
 \end{enumerate}
@@ -990,29 +989,29 @@ Direct telemetry from 45 recorded human reviews and 29 captured defects confirms
 \textcolor{white}{\sffamily\bfseries Team Member} &
 \textcolor{white}{\sffamily\bfseries Owned Part} &
 \textcolor{white}{\sffamily\bfseries Main Tasks Performed \& Evidence} &
-\textcolor{white}{\sffamily\bfseries Effort (Share)} \\
+\textcolor{white}{\sffamily\bfseries Effort} \\
 \endfirsthead
 \rowcolor{UCnavy}
 \textcolor{white}{\sffamily\bfseries Team Member} &
 \textcolor{white}{\sffamily\bfseries Owned Part} &
 \textcolor{white}{\sffamily\bfseries Main Tasks Performed \& Evidence} &
-\textcolor{white}{\sffamily\bfseries Effort (Share)} \\
+\textcolor{white}{\sffamily\bfseries Effort} \\
 \endhead
 \midrule\multicolumn{4}{r}{\footnotesize\itshape Continued on next page} \\
 \endfoot
 \bottomrule
 \endlastfoot
-\textbf{Daniel Ribeiro} (\code{TitanGamer179}) & \textbf{Part A} --- Backend Features \& System Design & Finalized alignment of all 9 SDD feature specs (\code{70f8b70}), ADRs (\code{ADR-001..005}), canonical \code{Passenger}/\code{Staff} roles (\code{CK\_User\_Role}), and 71/71 traceability; implemented core Clean Architecture + CQRS modules (Accounts hardening, Network/Schedules with \code{HIS-D1} versioning, Public Consultation + overlays + occupancy levels, Disruptions + Transactional Outbox, Tickets + idempotency, Validation + atomic PostgreSQL upsert, Staff History, EF migrations); built \code{Metro.Messaging.Contracts}, RabbitMQ Outbox Relay, and independent \code{Metro.Notifications} host/Dockerfile/migrations/CORS/health probes; wrote 117 unit tests + \code{Transit\-Flow\-Integration\-Tests}; fixed post-merge audit defects (\code{7cf4fd7}, \code{ba64bb4}/\code{F6}); authored \code{system-design.md} and \code{ai-errors-and-lessons-daniel.md}. & \textbf{$\approx$70~h} (30\%) \textit{self-estimate} \\
+\textbf{Daniel Ribeiro} (\code{TitanGamer179}) & \textbf{Part A} --- Backend Features \& System Design & Finalized alignment of all 9 SDD feature specs (\code{70f8b70}), ADRs (\code{ADR-001..005}), canonical \code{Passenger}/\code{Staff} roles (\code{CK\_User\_Role}), and 71/71 traceability; implemented core Clean Architecture + CQRS modules (Accounts hardening, Network/Schedules with \code{HIS-D1} versioning, Public Consultation + overlays + occupancy levels, Disruptions + Transactional Outbox, Tickets + idempotency, Validation + atomic PostgreSQL upsert, Staff History, EF migrations); built \code{Metro.Messaging.Contracts}, RabbitMQ Outbox Relay, and independent \code{Metro.Notifications} host/Dockerfile/migrations/CORS/health probes; wrote 117 unit tests + \code{Transit\-Flow\-Integration\-Tests}; fixed post-merge audit defects (\code{7cf4fd7}, \code{ba64bb4}/\code{F6}); authored \code{system-design.md} and \code{ai-errors-and-lessons-daniel.md}. & \textbf{$\approx$70~h} \textit{(self-estimate)} \\
 \rowcolor{RowAlt}
-\textbf{Pepe} (\code{pepeeemv} / \code{pbgollo}) & \textbf{Part B} --- Requirements, SDD Baseline, Tests \& Traceability & Authored Milestone~1 infrastructure (\code{Dockerfile}, Compose, initial CI/quality workflows, auth/FluentValidation refactorings) and led Milestone~1$\rightarrow$v2 Requirements Specification (\code{docs/spec/requirements.md}); drafted the baseline SDD files across the 8 remaining feature folders (\code{dd66c4c}) and maintained \code{docs/traceability.json} + all 9 \code{validation.md}/\code{.status} records; built \code{Metro.Integration.Tests} (\code{ACC-T07..T09}, OpenAPI/JSON-Schema contract suite, 19-route Staff RBAC matrix) and expanded \code{Metro.Notifications.Tests} (PostgreSQL HTTP integration + \code{NFR-REL-01} timeout suite, raising coverage to 84.8\%); resolved Testcontainers~4.17.0 and .NET~10.0.16 CVEs (\textbf{199/199 green}); authored Requirements/Testing/Traceability sections and produced the LaTeX report + TikZ architecture diagrams (\code{final-report.tex}). & \textbf{$\approx$60~h} (26\%) \textit{self-estimate} \\
-\textbf{Filippo Nicotra} (\code{Philipnick}) & \textbf{Part D} --- CI/CDE/CD, VMs, Monitoring, Blue-Green \& Metrics & Designed separated CI/CD-Dev/CDE-Prod pipelines, \code{metrics-plan.md}, and \code{decision-log.md} sign-off governance; provisioned DEI Dev/Prod VMs (\code{10.17.0.231}/\code{232}) and self-hosted runners; built Blue-Green Prod deployment (\code{deploy-bluegreen.sh}, 28/28 tests) and \code{RabbitMQ} + \code{Metro.Notifications} rollout (\code{deploy-notifications.sh}, 22/22 tests, catching \code{F5}); executed live Dev fault-isolation E2E (15/15, \code{9834d70}); implemented \code{CorrelationIdMiddleware} + JSON logs + Prometheus \code{/metrics} + Prod Grafana/alerting (\code{4fdc161}); led live rollback/switch drills uncovering and fixing \code{F13} (\code{e266139}) and \code{F14} (\code{c142619}) plus \code{NFR-DATA-01} checks; exported pipeline metrics across both repos and resolved \code{metro-web} Prettier/timeout/\code{:8090} issues (\code{7da13d7}); authored CI/CD, Deployment, and Metrics sections. & \textbf{$\approx$60~h} (26\%) \textit{session/commit est.} \\
+\textbf{Pepe} (\code{pepeeemv}) & \textbf{Part B} --- Requirements, SDD Baseline, Tests \& Traceability & Authored Milestone~1 infrastructure (\code{Dockerfile}, Compose, initial CI/quality workflows, auth/FluentValidation refactorings) and led Milestone~1$\rightarrow$v2 Requirements Specification (\code{docs/spec/requirements.md}); drafted the baseline SDD files across the 8 remaining feature folders (\code{dd66c4c}) and maintained \code{docs/traceability.json} + all 9 \code{validation.md}/\code{.status} records; built \code{Metro.Integration.Tests} (\code{ACC-T07..T09}, OpenAPI/JSON-Schema contract suite, 19-route Staff RBAC matrix) and expanded \code{Metro.Notifications.Tests} (PostgreSQL HTTP integration + \code{NFR-REL-01} timeout suite, raising coverage to 84.8\%); resolved Testcontainers~4.17.0 and .NET~10.0.16 CVEs (\textbf{199/199 green}); authored Requirements/Testing/Traceability sections and produced the LaTeX report + TikZ architecture diagrams (\code{final-report.tex}). & \textbf{$\approx$60~h} \textit{(self-estimate)} \\
+\textbf{Filippo Nicotra} (\code{Philipnick}) & \textbf{Part D} --- CI/CDE/CD, VMs, Monitoring, Blue-Green \& Metrics & Designed separated CI/CD-Dev/CDE-Prod pipelines, \code{metrics-plan.md}, and \code{decision-log.md} sign-off governance; provisioned DEI Dev/Prod VMs (\code{10.17.0.231}/\code{232}) and self-hosted runners; built Blue-Green Prod deployment (\code{deploy-bluegreen.sh}, 28/28 tests) and \code{RabbitMQ} + \code{Metro.Notifications} rollout (\code{deploy-notifications.sh}, 22/22 tests, catching \code{F5}); executed live Dev fault-isolation E2E (15/15, \code{9834d70}); implemented \code{CorrelationIdMiddleware} + JSON logs + Prometheus \code{/metrics} + Prod Grafana/alerting (\code{4fdc161}); led live rollback/switch drills uncovering and fixing \code{F13} (\code{e266139}) and \code{F14} (\code{c142619}) plus \code{NFR-DATA-01} checks; exported pipeline metrics across both repos and resolved \code{metro-web} Prettier/timeout/\code{:8090} issues (\code{7da13d7}); authored CI/CD, Deployment, and Metrics sections. & \textbf{$\approx$60~h} \textit{(session/commit est.)} \\
 \rowcolor{RowAlt}
-\textbf{João} (\code{ImaJellyfis}) & \textbf{Part C} --- Web Frontend (\code{metro-web}) \& Verification & Built responsive Angular~22 multi-page SPA (\code{dashboard}, \code{network}, \code{tickets}, \code{updates}, \code{staff}, \code{history}, \code{auth}) with role guards and in-memory JWT handling (\code{WEB-ACC-D1}); wired Passenger and Staff operational command forms (stops, lines, schedules, disruptions, ticket types, simulated validator) to live \code{metro-core} + \code{Metro.Notifications} APIs; authored 5 Vitest unit/contract suites (10/10 passing); aligned Compose port \code{80}/\code{:8090} defaults, pinned \code{vite 8.3.8} with \code{npm audit --audit-level=high} (0 vulnerabilities on \code{9d5bad3}), and updated \code{metro-web} SDD validation/AI logs. & \textbf{$\approx$40~h} (17\%) \textit{repo-activity est.} \\
+\textbf{João} (\code{ImaJellyfis}) & \textbf{Part C} --- Web Frontend (\code{metro-web}) \& Verification & Built responsive Angular~22 multi-page SPA (\code{dashboard}, \code{network}, \code{tickets}, \code{updates}, \code{staff}, \code{history}, \code{auth}) with role guards and in-memory JWT handling (\code{WEB-ACC-D1}); wired Passenger and Staff operational command forms (stops, lines, schedules, disruptions, ticket types, simulated validator) to live \code{metro-core} + \code{Metro.Notifications} APIs; authored 5 Vitest unit/contract suites (10/10 passing); aligned Compose port \code{80}/\code{:8090} defaults, pinned \code{vite 8.3.8} with \code{npm audit --audit-level=high} (0 vulnerabilities on \code{9d5bad3}), and updated \code{metro-web} SDD validation/AI logs. & \pending{Not yet reported (to be filled in by João)} \\
 \midrule
-\textbf{Team Total} & Full Distributed Platform & 133 repository commits across \code{metro-core} (89) and \code{metro-web} (44); 199 backend tests + 10 Vitest + 50 infra/E2E tests; live DEI Dev \& Prod deployments. & \textbf{$\approx$230~h} (100\%) \\
+\textbf{Team Total} & Full Distributed Platform & 133 repository commits across \code{metro-core} (89) and \code{metro-web} (44); 199 backend tests + 10 Vitest + 50 infra/E2E tests; live DEI Dev \& Prod deployments. & \textbf{$\approx$190~h} \textit{(3 members)} + João pending \\
 \end{xltabular}
 
-\noindent\textit{(Note: Daniel, Pepe, and Filippo's hours reflect direct contributor self/log estimates across M1--M3; João's effort is estimated from M1--M3 \code{metro-web} commit/PR/test records.)}
+\noindent\textit{(Note: Daniel, Pepe, and Filippo's hours reflect direct contributor/session estimates across M1--M3; João has not yet recorded his individual hour estimate.)}
 
 % ==============================================================================
 \section{System Demonstration Overview}
