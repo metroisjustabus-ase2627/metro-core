@@ -185,7 +185,7 @@
 \vspace{0.9cm}
 {\color{UCnavy}\rule{\linewidth}{1.6pt}}\\[0.9em]
 {\Huge\sffamily\bfseries\color{UCnavy} MetroIsJustABus}\\[0.55em]
-{\Large\sffamily\color{UCblue} Final Project Report --- Consolidated Working Draft}\\[0.8em]
+{\Large\sffamily\color{UCblue} Final Project Report}\\[0.8em]
 {\color{UCnavy}\rule{\linewidth}{1.6pt}}
 
 \vspace{1.0cm}
@@ -209,17 +209,10 @@
 \begin{tcolorbox}[colback=RowAlt,colframe=UCnavy,boxrule=0.7pt,arc=3pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
 \small\RaggedRight
 \textbf{Repositories:}
-\code{metro-core} (\code{main @ 9bb4d11}, live on Prod \code{c142619} slot \code{green} --- CI Run \#55: 199/199) \textperiodcentered{}
-\code{metro-web} (\code{main @ 9d5bad3} --- 10/10 Vitest, 0 \code{npm audit} vulns)\\[0.35em]
-\textbf{Snapshot Date:} 2026-12-11 (Final Prod release \code{c142619}, \code{metro-web} \code{9d5bad3} SCA hardening, final pipeline metrics exports, and reconciled AI logs)
+\code{metro-core} (\code{main @ e0ec714}, live on Prod \code{c142619} slot \code{green} --- CI Run~\#68: 199/199) \textperiodcentered{}
+\code{metro-web} (\code{main @ 87bd422}, Prod \code{df94cd9} --- CI Run~\#37: 10/10 Vitest, 0 \code{npm audit} vulns)\\[0.35em]
+\textbf{Delivery Date:} 2026-12-11 (Final system deployed on DEI VMs \code{10.17.0.231} / \code{10.17.0.232}, reconciled AI logs, and final pipeline exports)
 \end{tcolorbox}
-
-\vspace{0.5cm}
-
-\begin{pendingbox}[PENDING --- Remaining Team Actions Before Final Submission (11 Dec)]
-\small
-Items marked \pending{PENDING} denote remaining team effort confirmation, final \code{metro-web} Prod approval, live browser walkthrough, and video/evaluation evidence before 11 Dec.
-\end{pendingbox}
 
 \vfill
 \begin{minipage}{\linewidth}
@@ -242,7 +235,7 @@ Prepared using Specification-Driven Development (SDD) artifacts, versioned ADRs,
 
 \textbf{MetroIsJustABus} is a distributed, containerized urban bus operations and passenger services platform composed of an Angular web application (\code{metro-web}), a .NET~10 Clean Architecture + CQRS core backend (\code{metro-core} / \code{Metro.Api}), an independently deployable notification microservice (\code{metro-notifications} / \code{Metro.Notifications}), a RabbitMQ AMQP broker, and PostgreSQL~16 with isolated schemas (\code{public} and \code{notifications}).
 
-Rather than treating LLMs as ad-hoc code generators, the team adopted a \textbf{Specification-Driven Development (SDD)} workflow anchored by ISO/IEC/IEEE 29148 requirements (\code{docs/spec/requirements.md}, 71 requirements), 9 versioned feature specification folders (\code{.ai/sdd/specs/}), 5 Architecture Decision Records (\code{ADR-001..ADR-005}), structured AI session logging (\code{.ai/logs/}), automated quality and security CI gates, and live Dev/Prod deployments on DEI virtual machines (\code{metro-dev 10.17.0.231} and \code{metro-prod 10.17.0.232}).
+To keep AI-assisted code generation anchored to verifiable engineering artifacts, the team adopted a \textbf{Specification-Driven Development (SDD)} workflow built on ISO/IEC/IEEE 29148 requirements (\code{docs/spec/requirements.md}, 71 requirements summarized in Appendix~\ref{app:requirements}), 9 versioned feature specification folders (\code{.ai/sdd/specs/}), 5 Architecture Decision Records (\code{ADR-001..ADR-005}), structured AI session logging (\code{.ai/logs/}), automated quality and security CI gates, and live Dev/Prod deployments on DEI virtual machines (\code{metro-dev 10.17.0.231} and \code{metro-prod 10.17.0.232}).
 
 \subsection*{Explicit Final-Week Scope Decisions (\code{docs/final-delivery-plan.md} \S7)}
 
@@ -275,7 +268,7 @@ All \textbf{Must} functional, architectural, fault-isolation, testing, CI/CDE/CD
 \code{NFR-SEC-03} (HTTPS on Prod proxy) & Should & \textbf{Deferred} (HTTP on DEI internal network) & Deferred (\code{pending-dei-prod-vm-tls}) & Requires domain/TLS certificate provisioning on DEI VM; no functional requirement blocked. \\
 \code{NFR-PERF-01} (50-VU \code{k6} load test report) & Should & \textbf{Deferred} (latency tracked on Grafana) & Deferred (\code{pending-k6-load-test}) & Live p95 request latency is visible on the Prod Grafana dashboard (\code{NFR-OBS-03}). \\
 \rowcolor{RowAlt}
-\code{NFR-AV-02} (Localized web error banner) & Should & Deferred until real web integration & \textbf{Implemented in \code{metro-web} (\code{api-error.ts}); live demo pending} \pending{PENDING --- Live Demo} & Backend fault isolation (\code{NFR-AV-01}, Must) is live-verified on Dev (15/15); concise localized UI error mapping is wired on \code{metro-web}. \\
+\code{NFR-AV-02} (Localized web error banner) & Should & Deferred until real web integration & \textbf{Implemented in \code{metro-web} (\code{api-error.ts})} & Backend fault isolation (\code{NFR-AV-01}, Must) is live-verified on Dev (15/15); concise localized UI error mapping is integrated in \code{metro-web} and deployed to Production. \\
 \end{xltabular}
 
 % ==============================================================================
@@ -295,6 +288,7 @@ Following Milestone~1 feedback (\code{FB-M1}), the initial requirements list (v1
     \item \textbf{15 Quality Requirements (\code{NFR-*}):} Measurable attributes with explicit numeric targets and verification methods (\code{NFR-AV-01..02}, \code{NFR-REL-01..03}, \code{NFR-CON-01}, \code{NFR-SEC-01..03}, \code{NFR-PERF-01..02}, \code{NFR-OBS-01..03}, \code{NFR-DATA-01}).
     \item \textbf{19 Constraints (\code{CON-*}):} Architectural (\code{CON-ARC-01..05}), deployment (\code{CON-DEP-01..05}), CI/CDE/CD (\code{CON-CI-01..04}), testing (\code{CON-TST-01}), and process/AI governance (\code{CON-PRC-01..04}) mandates imposed by the project statement.
   \end{itemize}
+  \noindent\textit{(See Appendix~\ref{app:requirements} for the complete catalog of Functional groups, all 15 \code{NFR-*} numeric targets, and all 19 \code{CON-*} mandates.)}
   \item \textbf{Actors \& Shared Glossary:} Four actors were standardized across specs, code, and tests to prevent vocabulary drift between humans and agents: \textbf{Visitor} (unauthenticated consultation, \code{D-04}), \textbf{Passenger} (registered rider), \textbf{Operational Staff} (network/disruptions/catalog/reporting), and \textbf{Simulated Validator} (software actor invoking validation under Staff role, \code{D-02}, \code{VAL-D2}).
 \end{itemize}
 
@@ -457,11 +451,64 @@ Core invariants enforced at both domain and PostgreSQL schema levels (\code{CHEC
   \item \textbf{Outbox \& Notifications (\code{OutboxMessage} in \code{public}; \code{Subscription}, \code{InAppNotification}, \code{Processed\-Message} in \code{notifications}):} \code{UX\_OutboxMessage\_MessageId}, \code{Processed\-Message(MessageId)} PK, \code{UX\_Notification\_Message\_User (Source\-MessageId, OwnerUserId)}, \code{UX\_Subscription\_Owner\_Target}.
 \end{itemize}
 
-\noindent\textit{(Full Entity-Relationship Mermaid diagram, sequence diagrams, and full endpoint tables are preserved in \code{metro-core/docs/report/system-design.md}.)}
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  tbl/.style={draw=UCblue,fill=white,rounded corners=2pt,align=left,inner sep=4.5pt,minimum width=3.35cm,line width=0.75pt},
+  ntbl/.style={draw=C4ProdEdge,fill=GreenBg!60,rounded corners=2pt,align=left,inner sep=4.5pt,minimum width=3.55cm,line width=0.75pt},
+  rel/.style={-{Triangle[length=1.8mm,width=1.6mm]},line width=0.8pt,draw=UCslate},
+  rellbl/.style={font=\sffamily\tiny\bfseries,fill=white,text=UCslate,inner sep=1.2pt}
+]
+  % Left & center: public schema
+  \node[tbl] (usr) at (-5.8, 3.0) {\textbf{\color{UCnavy}User}\\{\ttfamily PK Id, UK Email}\\{\ttfamily Role CK(Passenger|Staff)}};
+  \node[tbl] (tok) at (-5.8, 1.0) {\textbf{\color{UCnavy}RefreshToken / Recovery}\\{\ttfamily FK UserId $\rightarrow$ User}\\{\ttfamily Hashed Token, Single-Use}};
 
-\subsection{Synchronous \& Asynchronous Interfaces (\code{CON-ARC-04})}
+  \node[tbl] (line) at (-1.2, 3.0) {\textbf{\color{UCnavy}Line \& Stop \& LineStop}\\{\ttfamily PK Id, UK Code}\\{\ttfamily OrderIndex, Capacity > 0}};
+  \node[tbl] (sch) at (-1.2, 1.0) {\textbf{\color{UCnavy}Schedule \& TripTemplate}\\{\ttfamily [EffectiveFrom..To]}\\{\ttfamily ServiceDay, TripStopTime}};
+  \node[tbl] (dis) at (-1.2, -1.0) {\textbf{\color{UCnavy}Disruption \& AffectedStop}\\{\ttfamily Type, Scope, DelayMinutes}\\{\ttfamily StartsAtUtc..EndsAtUtc}};
+
+  \node[tbl] (tkt) at (3.4, 3.0) {\textbf{\color{UCnavy}TicketType \& Ticket}\\{\ttfamily UK(Owner, IdempKey)}\\{\ttfamily Snapshot, State, Journeys}};
+  \node[tbl] (val) at (3.4, 1.0) {\textbf{\color{UCnavy}ValidationRecord \& Log}\\{\ttfamily UK(TicketId, TripId, Date)}\\{\ttfamily AttemptLog: Raw IDs (no FK)}};
+  \node[tbl] (occ) at (3.4, -1.0) {\textbf{\color{UCnavy}TripOccupancy}\\{\ttfamily PK(TripTemplateId, Date)}\\{\ttfamily Atomic ON CONFLICT Upsert}};
+
+  \node[tbl] (outbox) at (-1.2, -2.85) {\textbf{\color{UCnavy}OutboxMessage (\code{public})}\\{\ttfamily PK Id, UK MessageId, CorrelationId, PayloadJson, PublishedAtUtc}};
+
+  % Right: notifications schema (isolated)
+  \node[ntbl] (sub) at (8.05, 2.2) {\textbf{\color{C4ProdEdge}Subscription}\\{\ttfamily UK(Owner, TargetType, Id)}\\{\ttfamily Email, InApp, IsMuted}};
+  \node[ntbl] (notif) at (8.05, 0.2) {\textbf{\color{C4ProdEdge}InAppNotification}\\{\ttfamily UK(SourceMsgId, Owner)}\\{\ttfamily Title, Body, ReadAtUtc}};
+  \node[ntbl] (proc) at (8.05, -1.8) {\textbf{\color{C4ProdEdge}ProcessedMessage}\\{\ttfamily PK MessageId}\\{\ttfamily CorrelationId, ProcessedAt}};
+
+  % Header anchors strictly above connector lanes so nothing overlaps
+  \node[font=\sffamily\scriptsize\bfseries,text=UCnavy,anchor=west] (pubhdr) at (-7.5, 4.45) {PostgreSQL Schema: \code{public} (16 tables, EF Core \code{PostgreSQLContext})};
+  \node[font=\sffamily\scriptsize\bfseries,text=C4ProdEdge,anchor=west] (nothdr) at (6.2, 3.25) {Schema: \code{notifications}};
+
+  \begin{scope}[on background layer]
+    \node[draw=UCblue!45,fill=RowAlt,rounded corners=3pt,fit=(pubhdr)(usr)(tok)(line)(sch)(dis)(tkt)(val)(occ)(outbox),inner xsep=9pt,inner ysep=8pt] (pubbox) {};
+    \node[draw=C4ProdEdge!55,fill=GreenBg!30,rounded corners=3pt,fit=(nothdr)(sub)(notif)(proc),inner xsep=9pt,inner ysep=8pt] (notbox) {};
+  \end{scope}
+
+  \draw[rel] (usr.south) -- (tok.north);
+  \draw[rel] ([xshift=0.9cm]usr.north) -- ++(0,0.35) -| node[rellbl,pos=0.25,above] {owns (1:N)} ([xshift=-0.9cm]tkt.north);
+  \draw[rel] (line.south) -- (sch.north);
+  \draw[rel] (sch.south) -- (dis.north);
+  \draw[rel] (tkt.south) -- (val.north);
+  \draw[rel] (val.south) -- (occ.north);
+  \draw[rel] (dis.south) -- (outbox.north);
+  \draw[rel] (sub.south) -- (notif.north);
+  \draw[rel] (proc.north) -- node[rellbl,pos=0.5] {dedup} (notif.south);
+  \draw[rel,dashed] (outbox.east) -| node[rellbl,pos=0.25,above] {AMQP \code{metro.events}} (proc.south);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Relational domain model grouped by isolated PostgreSQL schemas (\code{public} vs \code{notifications}) and core integrity constraints (\code{system-design.md} \S3.2).}
+\label{fig:er-model}
+\end{figure}
+
+\subsection{Synchronous \& Asynchronous Interfaces (\code{CON-ARC-04}--\code{05})}
 
 \begin{itemize}[leftmargin=1.4em,itemsep=0.3em]
+  \item \textbf{Protocol \& Data-Format Rationale (\code{CON-ARC-05}):} Client-to-API communication uses \textbf{HTTP/REST with JSON and OpenAPI v1} instead of gRPC or GraphQL because Angular browsers consume REST/JSON natively without proxy-level HTTP/2 gRPC-web translation, and fixed domain endpoints keep caching and Swagger contract validation simple. Cross-service side effects use \textbf{RabbitMQ/AMQP with versioned JSON Schema Draft 2020-12 payloads} instead of synchronous HTTP webhooks or Kafka: AMQP provides lightweight durable queues, topic routing, dead-letter isolation (\code{notifications.dlq}), and buffered retries during consumer outages with minimal operational overhead compared to a ZooKeeper/KRaft cluster.
   \item \textbf{Synchronous HTTP/JSON (OpenAPI v1):}
   \begin{itemize}[leftmargin=1.3em,itemsep=0.2em]
     \item \code{metro-core}: \code{/health}, \code{/metrics}, \code{/api/v1/users*}, \code{/api/v1/login*}, \code{/api/v1/stops*}, \code{/api/v1/lines*}, \code{/api/v1/trips*}, \code{/api/v1/disruptions*}, \code{/api/v1/ticket-types*}, \code{/api/v1/tickets*}, \code{/api/v1/validations}, \code{/api/v1/staff/trips/\{id\}/\{date\}/occupancy}, \code{/api/v1/staff/history/\{validations,disruptions,tickets\}}.
@@ -473,6 +520,43 @@ Core invariants enforced at both domain and PostgreSQL schema levels (\code{CHEC
     \item Exchange \code{metro.events} (\code{topic}, durable) $\rightarrow$ Queue \code{notifications.events} (durable, \code{prefetchCount: 10}, manual Ack/Nack) $\rightarrow$ Dead-letter \code{notifications.dlx} $\rightarrow$ \code{notifications.dlq} for poison messages.
   \end{itemize}
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  part/.style={draw=UCnavy,fill=UCnavy,text=white,rounded corners=2pt,minimum width=2.25cm,minimum height=0.72cm,align=center,font=\sffamily\scriptsize\bfseries},
+  msg/.style={-{Triangle[length=2mm,width=1.7mm]},line width=0.85pt,draw=UCblue},
+  ret/.style={-{Triangle[length=2mm,width=1.7mm]},line width=0.85pt,draw=UCslate,dashed},
+  lbl/.style={font=\sffamily\tiny\bfseries,fill=white,text=CodeFg,inner sep=1.5pt}
+]
+  \node[part] (s)   at (0.0,  0) {Staff UI};
+  \node[part] (api) at (2.8,  0) {Metro.Api};
+  \node[part] (pg)  at (5.6,  0) {PG (public)};
+  \node[part] (rel) at (8.4,  0) {OutboxRelay};
+  \node[part] (rmq) at (11.2, 0) {RabbitMQ};
+  \node[part] (not) at (14.0, 0) {Notifications};
+
+  \foreach \n in {s,api,pg,rel,rmq,not} {
+    \draw[draw=LineGray,line width=0.8pt] (\n.south) -- (\n.south |- 0,-5.3);
+  }
+
+  \draw[msg] (0.0,-0.8)  -- node[lbl,above] {\code{POST /disruptions} (\code{X-Corr-Id})} (2.8,-0.8);
+  \draw[msg] (2.8,-1.4)  -- node[lbl,above] {TX: Disruption + OutboxMsg} (5.6,-1.4);
+  \draw[ret] (2.8,-1.95) -- node[lbl,above] {\code{201 Created} (even if RMQ down)} (0.0,-1.95);
+
+  \draw[msg] (8.4,-2.55) -- node[lbl,above] {2~s poll unpublished} (5.6,-2.55);
+  \draw[msg] (8.4,-3.1)  -- node[lbl,above] {\code{BasicPublish} (\code{Persistent})} (11.2,-3.1);
+  \draw[msg] (8.4,-3.65) -- node[lbl,above] {Mark \code{PublishedAtUtc} (else retry)} (5.6,-3.65);
+
+  \draw[msg] (11.2,-4.25) -- node[lbl,above] {At-least-once (\code{Corr-Id})} (14.0,-4.25);
+  \draw[ret] (14.0,-4.9)  -- node[lbl,above] {\code{ProcessedMessage} PK dedup + InApp/SMTP + Ack} (11.2,-4.9);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{End-to-end distributed interaction for disruption registration, Transactional Outbox publishing, outage resilience, and idempotent notification delivery.}
+\label{fig:outbox-seq}
+\end{figure}
 
 \subsection{Key Architectural Decisions \& Trade-Offs (\code{ADR-001..ADR-005})}
 
@@ -502,66 +586,102 @@ Core invariants enforced at both domain and PostgreSQL schema levels (\code{CHEC
 \code{ADR-005} & Versioned SDD feature specs separate from prompt templates; spec prevails over code & Ad-hoc prompt-only development & Up-front specification effort in exchange for objective review gates and 71/71 requirement traceability (\code{CON-PRC-03..04}). \\
 \end{xltabular}
 
-\subsection{Frontend Design (\code{metro-web}) \& Deployment Alignment}
+\subsection{Frontend Architecture (\code{metro-web})}
 
-\code{metro-web} is implemented as a stateless Angular~22 SPA served by Nginx with bounded 5~s upstream proxy timeouts (\code{NFR-REL-01}, restored in \code{7da13d7}), storing JWT access tokens strictly in memory (\code{WEB-ACC-D1}), and routing \code{/api/*} requests to \code{metro-core} and \code{/api/v1/\{subscriptions,notifications,staff/history/notifications\}} to \code{metro-notifications}. On \code{metro-web main} (\code{9d5bad3}, merging PR~\#2 SDD specs \code{7a1e25a}, PR~\#3 Passenger UI \code{3302c07}, PR~\#4 Staff UI + reconciled SDD/traceability \code{df94cd9}, and \code{23ea152}/\code{9d5bad3} pinning nested \code{vite} to \code{8.3.8} with full-tree \code{npm audit --audit-level=high} in CI), Passenger pages (\code{auth}, \code{dashboard}, \code{network}, \code{tickets}, \code{updates}) and Staff operational command forms (\code{staff.page.ts/html}: create stops/lines, upsert schedules, create/close disruptions, create ticket types, and submit simulated ticket validations) invoke the live \code{metro-core} and \code{Metro.Notifications} APIs via \code{MetroApi} (\code{src/app/core/metro-api.service.ts}) with Prettier formatting, 5~s Nginx timeouts, \code{NOTIFICATIONS\_UPSTREAM} defaulting to host port \code{8090}, Prod compose port \code{80}, \textbf{0 \code{npm audit} vulnerabilities}, and \textbf{5 test files / 10 passing Vitest tests} (28.54\% v8 line coverage). Remaining frontend items are final \code{metro-web} Prod approval, live browser walkthrough against deployed Prod/Dev, and optional Staff trip-capacity override / password-recovery forms \pending{PENDING --- Prod Approval \& Live Browser Demo}.
+\code{metro-web} is structured as a stateless Angular~22 single-page application packaged with Nginx in an immutable container image (\code{metro-web/Dockerfile}). All domain state and authorization rules stay on the backend; the web client separates UI concerns into four thin layers:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Routing \& Role Guards (\code{app.routes.ts}, \code{auth.guards.ts}):} Public views (\code{dashboard}, \code{network}, \code{login}, \code{register}) work anonymously for Visitors, while \code{passengerGuard} protects \code{/tickets} and \code{/updates} and \code{staffGuard} protects \code{/staff} (create stops/lines, schedules, disruptions, ticket types, occupancy, and simulated validator) and \code{/history}.
+  \item \textbf{In-Memory Session \& Typed API Client (\code{auth-session.ts}, \code{metro-api.service.ts}):} JWT access tokens are kept strictly in browser memory (\code{WEB-ACC-D1}) rather than \code{localStorage}, and \code{MetroApi} maps typed REST DTOs and error payloads through \code{api-error.ts} (\code{NFR-AV-02}).
+  \item \textbf{Nginx Reverse Proxy \& Upstream Isolation (\code{nginx.conf}, \code{docker-compose.prod.yml}):} Nginx serves the built SPA on host port \code{80}, routes \code{/api/v1/\{subscriptions,notifications,staff/history/notifications\}} to \code{metro-notifications} (default host port \code{8090}) and all remaining \code{/api/*} calls to \code{metro-core} (\code{8080}), and enforces 5~s upstream connect/send/read timeouts (\code{NFR-REL-01}).
+  \item \textbf{Build \& Verification Baseline:} Passing Prettier formatting, strict TypeScript compilation, \code{npm audit --audit-level=high} (0 vulnerabilities with \code{vite 8.3.8}), and 10/10 Vitest unit/contract tests across 5 spec files. Optional enhancements (Staff trip-capacity override UI and password-recovery UI) remain accessible directly via the documented \code{metro-core} REST API.
+\end{itemize}
 
 % ==============================================================================
 \section{End-to-End Traceability (\code{CON-PRC-03})}
 % ==============================================================================
 
-Every one of the \textbf{71 requirements} in \code{docs/spec/requirements.md} is mapped end-to-end in \code{docs/traceability.json} and in each feature's \code{.ai/sdd/specs/<feature>/review.md} and \code{validation.md} (\textit{Source $\rightarrow$ Requirement ID $\rightarrow$ Design/ADR $\rightarrow$ SDD Task $\rightarrow$ Code/Infra File $\rightarrow$ Automated Test / Live Evidence}).
+Every one of the \textbf{71 requirements} in \code{docs/spec/requirements.md} is mapped end-to-end in \code{docs/traceability.json} and in each feature's \code{.ai/sdd/specs/<feature>/review.md} and \code{validation.md}. Table~\ref{tab:trace-features} summarizes the 9 feature folders alongside their governing ADRs and task IDs, while Table~\ref{tab:trace-vertical} shows two complete vertical traces down to exact test suites and commits.
 
-\begin{xltabular}{\linewidth}{L{3.1cm} L{3.1cm} L{4.2cm} Y}
+\begin{xltabular}{\linewidth}{L{2.5cm} L{2.4cm} L{2.1cm} L{3.6cm} Y}
+\caption{Feature-level traceability matrix across requirements, ADRs, tasks, code, and verification.}\label{tab:trace-features}\\
 \rowcolor{UCnavy}
-\textcolor{white}{\sffamily\bfseries SDD Feature Folder} &
-\textcolor{white}{\sffamily\bfseries Requirements Covered} &
-\textcolor{white}{\sffamily\bfseries Key Implementation Artifacts} &
-\textcolor{white}{\sffamily\bfseries Verification \& Status (2026-12-10)} \\
+\textcolor{white}{\sffamily\bfseries SDD Feature} &
+\textcolor{white}{\sffamily\bfseries Req. Covered} &
+\textcolor{white}{\sffamily\bfseries ADRs / Tasks} &
+\textcolor{white}{\sffamily\bfseries Key Artifacts} &
+\textcolor{white}{\sffamily\bfseries Verification Status} \\
 \endfirsthead
 \rowcolor{UCnavy}
-\textcolor{white}{\sffamily\bfseries SDD Feature Folder} &
-\textcolor{white}{\sffamily\bfseries Requirements Covered} &
-\textcolor{white}{\sffamily\bfseries Key Implementation Artifacts} &
-\textcolor{white}{\sffamily\bfseries Verification \& Status (2026-12-10)} \\
+\textcolor{white}{\sffamily\bfseries SDD Feature} &
+\textcolor{white}{\sffamily\bfseries Req. Covered} &
+\textcolor{white}{\sffamily\bfseries ADRs / Tasks} &
+\textcolor{white}{\sffamily\bfseries Key Artifacts} &
+\textcolor{white}{\sffamily\bfseries Verification Status} \\
 \endhead
-\midrule\multicolumn{4}{r}{\footnotesize\itshape Continued on next page} \\
+\midrule\multicolumn{5}{r}{\footnotesize\itshape Continued on next page} \\
 \endfoot
 \bottomrule
 \endlastfoot
-\code{accounts-access} & \code{FR-ACC-01..03}, \code{NFR-SEC-01..02} & \code{UserController}, \code{LoginController}, \code{PasswordPolicy}, \code{CK\_User\_Role}, \code{JwtTokenService}, \code{auth.page.ts}, \code{auth.guards.ts} & \textbf{Backend Verified on \code{main} (\code{783d1cd}):} 199/199 CI Run~\#55 incl. 19-route RBAC matrix. Web login/register/guards merged to \code{metro-web main} (\code{3302c07}, \code{auth-session.spec.ts}); live browser E2E pending. \\
+\code{accounts-access} & \code{FR-ACC-01..03}, \code{NFR-SEC-01..02} & \code{ADR-003}, \code{ACC-T01..T11} & \code{UserController}, \code{LoginController}, \code{PasswordPolicy}, \code{CK\_User\_Role}, \code{auth.page.ts} & \textbf{Verified:} CI 199/199 (19-route RBAC matrix) + Vitest \code{auth-session.spec.ts}; deployed on Dev/Prod. \\
 \rowcolor{RowAlt}
-\code{network-maintenance} & \code{FR-OPS-01..04}, \code{FR-OCC-04} & \code{StopsController}, \code{LinesController}, \code{Schedules}, \code{OutboxMessage}, \code{staff.page.ts} & \textbf{Backend Verified on \code{main}:} Unit + Integration. Staff stop/line/schedule forms merged to \code{metro-web main} (\code{df94cd9}, \code{staff.page.spec.ts}, \code{metro-api.service.spec.ts}); trip capacity override UI optional. \\
-\code{network-consultation} & \code{FR-NET-01..04} & \code{NetworkQueryRepository} (Dapper), \code{Disruption\-Overlay\-Service}, \code{network.page.ts} & \textbf{Backend \& Web Wired:} Unit + Integration + Sunday-mismatch fix (\code{7cf4fd7}); Passenger UI on \code{metro-web main} (\code{3302c07}, \code{network.page.spec.ts}). \\
+\code{network-maintenance} & \code{FR-OPS-01..04}, \code{FR-OCC-04} & \code{ADR-001}, \code{OPS-T01..T06} & \code{StopsController}, \code{LinesController}, \code{Schedules}, \code{OutboxMessage}, \code{staff.page.ts} & \textbf{Verified:} Unit + Testcontainers Integration + Staff stop/line/schedule UI + Vitest \code{staff.page.spec.ts}. \\
+\code{network-consultation} & \code{FR-NET-01..04} & \code{ADR-002}, \code{NET-T01..T05} & \code{NetworkQueryRepository}, \code{Disruption\-Overlay\-Service}, \code{network.page.ts} & \textbf{Verified:} Unit + Integration (incl. Sunday-mismatch guard) + Passenger UI (\code{network.page.spec.ts}). \\
 \rowcolor{RowAlt}
-\code{disruptions} & \code{FR-DIS-01..03} & \code{DisruptionsController}, \code{Disruption}, \code{Disruption\-Affected\-Stop}, \code{OutboxMessage}, \code{staff.page.ts} & \textbf{Backend \& Web Wired:} Unit + Integration + Live Dev E2E (15/15); Staff create/close disruption forms merged to \code{metro-web main} (\code{df94cd9}). \\
-\code{tickets} & \code{FR-TKT-01..06} & \code{TicketTypesController}, \code{TicketsController}, \code{UX\_Ticket\_Owner\_IdempotencyKey}, \code{tickets.page.ts}, \code{staff.page.ts} & \textbf{Backend \& Web Wired:} Unit + Integration; Passenger purchase/wallet (\code{3302c07}) + Staff ticket-type creation merged to \code{metro-web main} (\code{df94cd9}). \\
+\code{disruptions} & \code{FR-DIS-01..03} & \code{ADR-002}, \code{DIS-T01..T05} & \code{DisruptionsController}, \code{Disruption}, \code{OutboxMessage}, \code{staff.page.ts} & \textbf{Verified:} Unit + Integration + Live Dev E2E (15/15) + Staff create/close UI. \\
+\code{tickets} & \code{FR-TKT-01..06} & \code{ADR-002}, \code{TKT-T01..T06} & \code{TicketTypesController}, \code{TicketsController}, \code{tickets.page.ts}, \code{staff.page.ts} & \textbf{Verified:} Unit + Integration (idempotent acquisition) + Passenger/Staff UI on Prod. \\
 \rowcolor{RowAlt}
-\code{ticket-validation-occupancy} & \code{FR-VAL-01..04}, \code{FR-OCC-01..03} & \code{ValidationsController}, \code{ValidateTicketHandler}, \code{Validation\-Attempt\-Log}, atomic \code{TripOccupancy} upsert, \code{staff.page.ts} & \textbf{Backend \& Web Wired:} Unit + Integration; Staff simulated validator \& occupancy lookup merged to \code{metro-web main} (\code{df94cd9}, \code{metro-api.service.spec.ts}). \\
-\code{subscriptions-notifications} & \code{FR-SUB-01..06}, \code{NFR-AV-01..02}, \code{NFR-REL-02..03}, \code{NFR-CON-01}, \code{NFR-PERF-02}, \code{CON-ARC-01..05} & \code{Metro.Messaging.Contracts}, \code{Outbox\-Relay\-Background\-Service}, \code{Metro.Notifications}, \code{Rabbit\-Mq\-Health\-Check} (\code{F6}), \code{updates.page.ts} & \textbf{Backend, Live Dev \& Web Proxy Verified:} \code{Metro.Notifications.Tests} \textbf{19/19} (84.8\% line coverage) + Live Dev system/fault-isolation (15/15, $\approx 2\text{ s}$) + 22/22 infra tests + \code{metro-web} \code{:8090} routing (\code{7da13d7}). Live browser demo pending. \\
+\code{ticket-validation-occupancy} & \code{FR-VAL-01..04}, \code{FR-OCC-01..03} & \code{ADR-002}, \code{VAL-T01..T06} & \code{ValidationsController}, \code{ValidateTicketHandler}, atomic \code{TripOccupancy}, \code{staff.page.ts} & \textbf{Verified:} Unit + Integration (duplicate/rejection/upsert) + Staff validator UI. \\
+\code{subscriptions-notifications} & \code{FR-SUB-01..06}, \code{NFR-AV-01..02}, \code{NFR-REL-02..03}, \code{NFR-CON-01}, \code{NFR-PERF-02}, \code{CON-ARC-01..05} & \code{ADR-001..003}, \code{SUB-T01..T06} & \code{Metro.Messaging.Contracts}, \code{OutboxRelay}, \code{Metro.Notifications}, \code{updates.page.ts} & \textbf{Verified:} \code{Metro.Notifications.Tests} 19/19 (84.8\% line cov.) + Dev fault-isolation (15/15, $\approx 2\text{ s}$) + 22/22 infra tests + \code{:8090} proxy. \\
 \rowcolor{RowAlt}
-\code{history-reporting} & \code{FR-HIS-01..03}, \code{NFR-DATA-01} & \code{HistoryController}, \code{HistoryQueryRepository} (Dapper), \code{Notifications\-History\-Controller}, \code{history.page.ts} & \textbf{Backend \& Web Wired:} Unit + Integration (incl. \code{Notification\-History\-Controller} CI Run~\#55); Staff history views on \code{3302c07}. \code{NFR-DATA-01} \textbf{partly verified live} on the final Prod release (\code{c142619}): seeded \code{User} row and migration history identical before and after; the PostgreSQL container itself was not recreated. \\
-\code{platform-delivery-observability} & \code{CON-CI-01..04}, \code{CON-DEP-01..05}, \code{CON-TST-01}, \code{CON-PRC-01..04}, \code{NFR-OBS-01..03}, \code{NFR-REL-01}, \code{NFR-PERF-01}, \code{NFR-SEC-03} & \code{.github/workflows/\{ci,cd-dev,cd-prod,metrics\}.yml}, \code{deploy-bluegreen.sh}, \code{CorrelationIdMiddleware}, \code{infra/observability/}, \code{CODEOWNERS} & \textbf{Verified Live (\code{metro-core}) \& Hardened (\code{metro-web}):} CI Run~\#55 \textbf{199/199} green + \code{NFR-REL-01} timeout tests + 5~s Nginx timeouts (\code{7da13d7}) + Prod port \code{80} (\code{d3bdb2b}); Dev/Prod VMs, Blue-Green, rollback, Prometheus/Grafana + \code{MetroApiDown} live. Final \code{metro-core} release \code{c142619} live on Prod slot \code{green} (\code{CDE-Prod} run \code{48587894730}), after fixing \code{F14}. \\
+\code{history-reporting} & \code{FR-HIS-01..03}, \code{NFR-DATA-01} & \code{ADR-001}, \code{HIS-T01..T05} & \code{HistoryController}, \code{HistoryQueryRepository}, \code{Notifications\-History\-Controller}, \code{history.page.ts} & \textbf{Verified:} Unit + Integration (incl. \code{NotificationsApiIntegrationTests}) + \code{NFR-DATA-01} Prod release persistence check. \\
+\code{platform-delivery-observability} & \code{CON-*}, \code{NFR-OBS-*}, \code{NFR-REL-01}, \code{NFR-PERF-01}, \code{NFR-SEC-03} & \code{ADR-004..005}, \code{PLT-T01..T07} & \code{.github/workflows/}, \code{deploy-bluegreen.sh}, \code{Correlation\-Id\-Middleware}, \code{infra/observability/} & \textbf{Verified Live:} CI 199/199 + timeout tests + 28/28 Blue-Green tests + live Dev/Prod rollback + Prometheus/Grafana alerts. \\
+\end{xltabular}
+
+\begin{xltabular}{\linewidth}{L{1.85cm} L{1.45cm} L{2.15cm} L{1.75cm} L{3.15cm} Y}
+\caption{Vertical end-to-end traceability examples from stakeholder source to test evidence (\code{docs/traceability.json}).}\label{tab:trace-vertical}\\
+\rowcolor{UCnavy}
+\textcolor{white}{\sffamily\bfseries Req. ID} &
+\textcolor{white}{\sffamily\bfseries Source} &
+\textcolor{white}{\sffamily\bfseries Design / ADR} &
+\textcolor{white}{\sffamily\bfseries SDD Task(s)} &
+\textcolor{white}{\sffamily\bfseries Code Artifacts} &
+\textcolor{white}{\sffamily\bfseries Automated Test \& Evidence} \\
+\endfirsthead
+\rowcolor{UCnavy}
+\textcolor{white}{\sffamily\bfseries Req. ID} &
+\textcolor{white}{\sffamily\bfseries Source} &
+\textcolor{white}{\sffamily\bfseries Design / ADR} &
+\textcolor{white}{\sffamily\bfseries SDD Task(s)} &
+\textcolor{white}{\sffamily\bfseries Code Artifacts} &
+\textcolor{white}{\sffamily\bfseries Automated Test \& Evidence} \\
+\endhead
+\bottomrule
+\endlastfoot
+\code{FR-VAL-04} (Idempotent validation) & \code{SRC-10}, \code{D-03} & \code{ADR-002} (\code{UX\_Validation\_Ticket\_Trip\_Date}) & \code{VAL-T01}, \code{VAL-T03}, \code{VAL-T04} & \code{Validate\-Ticket\-Handler.cs}, \code{Ticket\-Mappings.cs} & \code{Ticket\-Validation\-History\-Handlers\-Tests} (unit), \code{Transit\-Flow\-Integration\-Tests} (PostgreSQL `23505' race, CI Run~\#68). \\
+\rowcolor{RowAlt}
+\code{FR-SUB-04} (Affected subscriber alerts) & \code{SRC-07}, \code{SRC-08} & \code{ADR-001}, \code{ADR-002} (\code{Q-02..Q-04}) & \code{SUB-T05} & \code{Notification\-Event\-Processor.cs}, \code{Event\-Consumer\-Background\-Service.cs} & \code{Notification\-Event\-Processor\-Tests} (unit), \code{Notifications\-Api\-Integration\-Tests}, \code{e2e\_disruption\_notification.sh} (15/15 on Dev VM). \\
 \end{xltabular}
 
 % ==============================================================================
 \section{AI-Assisted and Agentic Development Process (\code{CON-PRC-01..04})}
 % ==============================================================================
 
-\subsection{Tools, Models, and Evolution Across the Lifecycle}
+\subsection{Context Configuration, Autonomous Capabilities, and Lifecycle Evolution}
 
-The team combined multiple LLMs and agentic tools across every SDLC phase, evolving progressively from single-prompt drafting to disciplined, context-governed agent workflows:
+Rather than using free-form chat prompts, agents were grounded through explicit repository governance files and structured task boundaries:
 
-\begin{enumerate}[leftmargin=1.6em,itemsep=0.4em]
-  \item \textbf{Milestone 1 (Oct 2026 --- Early Exploration):} Ad-hoc prompting in Cursor and chat LLMs produced an initial v1 specification and base repository skeleton. Milestone~1 feedback exposed unlogged prompts, mixed FR/NFR classifications, and missing scope boundaries.
-  \item \textbf{Specification-Driven Foundation (Nov -- Dec 3, 2026):} The team introduced permanent steering files (\code{.ai/steering/\{product,tech-stack,conventions,principles\}.md}), \code{AGENTS.md}, 5 ADRs (\code{ADR-001..005}), 9 structured SDD feature folders (\code{requirements.md}, \code{design.md}, \code{tasks.md}, \code{review.md}, \code{validation.md}, \code{.status}), and structured JSONL session logging (\code{.ai/logs/sessions/<member>/<date>.jsonl} aggregated via \code{node .ai/logs/tools/report.mjs}). All decisions and open questions were cross-checked by Claude (\code{Claude Opus 5.5}) and Antigravity (\code{Gemini 2.5 Pro}), then formally signed off by humans on 2026-12-03.
-  \item \textbf{Agentic Implementation, Testing \& DevOps (Dec 4 -- Dec 10, 2026):}
-  \begin{itemize}[leftmargin=1.3em,itemsep=0.25em]
-    \item \textbf{Antigravity (\code{antigravity-agent} / \code{Gemini 2.5 Pro}):} Used by Daniel for Clean Architecture backend modules, \code{Metro.Notifications}, EF migrations, unit tests, System Design documentation, and post-merge SQL/contract/documentation audits (\code{7cf4fd7}, \code{ba64bb4}/\code{F6}); used by Pepe for 67 integration/contract/RBAC/Notifications/timeout test cases, NuGet 10.0.16 CVE remediation, LaTeX report typesetting, and traceability updates (\code{783d1cd}, \code{6273cbf}).
-    \item \textbf{Claude Code \& Claude.ai (\code{claude-opus-5-5}, \code{claude-fable-5-1}):} Used by Filippo with dedicated prompt specs (\code{.ai/prompts/}) for Blue-Green deployment scripting (\code{deploy-bluegreen.sh}, \code{deploy-notifications.sh}), offline test-first infra suites (\code{bluegreen\_test.sh}, \code{notifications\_deploy\_test.sh}), \code{CorrelationIdMiddleware} + Prometheus \code{/metrics}, Grafana provisioning, live rollback troubleshooting, and \code{metro-web} CI/proxy fixes (\code{7da13d7}).
-    \item \textbf{GitHub Copilot:} Used by João in \code{metro-web} (merged to \code{main} in \code{df94cd9} and \code{9d5bad3}) to build the Angular~22 Passenger and Staff UI, typed \code{MetroApi} contracts, Vitest unit/contract tests (10/10), \code{vite 8.3.8} dependency-audit remediation, and frontend documentation.
+\begin{itemize}[leftmargin=1.4em,itemsep=0.35em]
+  \item \textbf{Repository Context \& Steering (\code{AGENTS.md}, \code{.ai/steering/}):} Every agent session loaded permanent instructions in \code{product.md}, \code{tech-stack.md}, \code{conventions.md}, and \code{principles.md}. These files explicitly forbid single-monolith collapses, enforce outside$\rightarrow$inside Clean Architecture dependencies, restrict writes to EF Core + \code{IUnityOfWork} and reads to Dapper, require thin \code{FromResult} controllers, mandate canonical \code{Passenger}/\code{Staff} roles, and block implementation whenever a requirement lacks signed-off scope.
+  \item \textbf{Tooling \& Autonomous Verification:} Coding and infrastructure agents directly executed \code{dotnet build}, \code{dotnet test}, \code{dotnet format whitespace --verify-no-changes}, \code{dotnet list --vulnerable}, \code{vitest}, \code{npm run format:check}, strict \code{tsc}, \code{docker compose config}, and bash infrastructure test suites (\code{tests/infra/*.sh}) inside the workspace, surfacing compiler and test failures before requesting human review.
+  \item \textbf{Delegation Boundaries (Autonomy vs.\ Human Control):} Boilerplate CQRS handlers, EF configurations, FluentValidation rules, Dapper query mappings, unit/integration test matrices, and LaTeX formatting ran with high autonomy inside approved SDD feature folders. Architectural boundaries (\code{ADR-001..005}), open-question resolution (\code{Q-01..Q-04}), production workflow permissions, VM secret generation, and live Blue-Green deployment approvals remained strictly human-controlled.
+  \item \textbf{Lifecycle Evolution \& Models Logged:}
+  \begin{itemize}[leftmargin=1.3em,itemsep=0.2em]
+    \item \textbf{Phase 1 (Oct 2026 --- Milestone 1):} Exploratory prompting in Cursor produced the v1 skeleton; Milestone~1 feedback identified unlogged prompts and blurred FR/NFR categories.
+    \item \textbf{Phase 2 (Nov -- Dec 3 --- SDD Foundation):} Re-engineered \code{requirements.md} v2, established 9 SDD folders, signed off \code{decision-log.md}, and introduced structured JSONL logging (\code{.ai/logs/sessions/<member>/<date>.jsonl} aggregated by \code{report.mjs}).
+    \item \textbf{Phase 3 (Dec 4 -- Dec 11 --- Implementation, Hardening \& Delivery):} Daniel and Pepe worked primarily with Antigravity (\code{antigravity-agent} / \code{Gemini 2.5 Pro}) for backend CQRS modules, \code{Metro.Notifications}, 199-test coverage, CVE fixes, and report production; Filippo used Claude Code / Claude.ai (recorded verbatim in local logs as \code{claude-opus-5-5} and \code{claude-fable-5-1}) with \code{.ai/prompts/} specs for CI/CD, Blue-Green scripting, observability, and VM operations; João used GitHub Copilot in \code{metro-web} for the Angular~22 UI, Vitest contracts, and \code{npm audit} hardening.
   \end{itemize}
-\end{enumerate}
+\end{itemize}
 
 \subsection{Guardrails and Human-in-the-Loop Governance (\code{CON-PRC-01})}
 
@@ -598,15 +718,15 @@ The team established a six-layer automated verification strategy ensuring that A
 \endfoot
 \bottomrule
 \endlastfoot
-\textbf{1. Unit Tests} (\code{metro-core} \& \code{Metro.Notifications}) & xUnit + Shouldly + NSubstitute (\code{Metro.Domain.Tests}, \code{Metro.Application.Tests}, \code{Metro.Notifications.Tests}) & Domain invariants (\code{PasswordPolicy}, \code{Service\-Day\-Resolver}, \code{Disruption\-Overlay\-Service}, \code{Occupancy\-Level\-Calculator}, \code{Ticket} state machine), CQRS handlers, idempotent acquisition/validation, \code{Q-03} notification suppression, dual-layer deduplication, 10-event outbox outage recovery, string/int enum JSON binding, \code{EmailDispatched} tracking, \code{Rabbit\-Mq\-Health\-Check} (\code{F6}), \code{Resilience\-And\-Timeout\-Tests} (\code{NFR-REL-01}). & \textbf{117+ unit tests passed} (43 Domain + 66 Application + 8 Notifications unit + \code{NFR-REL-01} timeout tests, 0 failed) \\
+\textbf{1. Unit \& Resilience Tests} (\code{metro-core} \& \code{Metro.Notifications}) & xUnit + Shouldly + NSubstitute (\code{Metro.Domain.Tests}, \code{Metro.Application.Tests}, \code{Metro.Notifications.Tests}) & Domain invariants (\code{PasswordPolicy}, \code{Service\-Day\-Resolver}, \code{Disruption\-Overlay\-Service}, \code{Occupancy\-Level\-Calculator}, \code{Ticket} state machine), CQRS handlers, idempotent acquisition/validation, \code{Q-03} notification suppression, dual-layer deduplication, 10-event outbox outage recovery, string/int enum JSON binding, \code{EmailDispatched} tracking, \code{Rabbit\-Mq\-Health\-Check} (\code{F6}), \code{Resilience\-And\-Timeout\-Tests} (\code{NFR-REL-01}). & \textbf{119/119 non-Docker unit \& timeout tests passed} (\textbf{43} Domain + \textbf{66} Application + \textbf{10} Notifications unit/resilience) \\
 \rowcolor{RowAlt}
-\textbf{2. Integration, Contract \& RBAC Tests} (\code{metro-core} \& \code{Metro.Notifications}) & xUnit + \code{WebApplicationFactory} + \textbf{Testcontainers PostgreSQL~16} (\code{Metro.Integration.Tests}, \code{Metro.Notifications.Tests}) & Full E2E transit flow (\code{Transit\-Flow\-Integration\-Tests} incl. Sunday-mismatch guard), \code{PlatformObservabilityTests}, \code{Accounts\-Access\-Scenarios\-Tests} (\code{ACC-T07..T11}), \code{Interface\-Contract\-Tests} (OpenAPI v1 + JSON Schema validation), \code{Staff\-Endpoint\-Authorization\-Matrix\-Tests} (19 Staff routes tested with \code{401}/\code{403}), \code{NetworkIntegrationTests}, \code{Ticket\-Validation\-And\-History\-Integration\-Tests}, and \code{Notifications\-Api\-Integration\-Tests} (\code{/health}, OpenAPI, Subscriptions CRUD/\code{409}/\code{403}, Notifications \code{403}, History). & \textbf{CI Run \#55 (\code{783d1cd}, \code{main}): 199/199 total solution tests passed} (19/19 in \code{Metro.Notifications.Tests} with 84.8\% line / 59.8\% branch coverage; 79.3\% \code{Metro.Integration.Tests} line coverage) \\
+\textbf{2. Integration, Acceptance, Contract \& RBAC Tests} (\code{metro-core} \& \code{Metro.Notifications}) & xUnit + \code{WebApplicationFactory} + \textbf{Testcontainers PostgreSQL~16} (\code{Metro.Integration.Tests}, \code{Metro.Notifications.Tests}) & Spec-derived acceptance scenarios (\code{Given/When/Then} in \code{Transit\-Flow\-Integration\-Tests}, \code{Accounts\-Access\-Scenarios\-Tests} \code{ACC-T07..T11}, \code{Ticket\-Validation\-And\-History\-Integration\-Tests}), \code{PlatformObservabilityTests}, \code{Interface\-Contract\-Tests} (OpenAPI v1 + JSON Schema validation), 19-route \code{Staff\-Endpoint\-Authorization\-Matrix\-Tests} (\code{401}/\code{403}), \code{NetworkIntegrationTests}, and \code{Notifications\-Api\-Integration\-Tests} (\code{/health}, OpenAPI, CRUD/\code{409}/\code{403}, History). & \textbf{80/80 Testcontainers integration tests passed} (\textbf{71} \code{Metro.Integration.Tests} + \textbf{9} \code{Notifications\-Api\-Integration\-Tests}); \textbf{CI Run~\#55--\#68: 199/199 solution tests passed}. Cobertura coverage: \code{Metro.Notifications} \textbf{84.8\% line / 59.8\% branch}; \code{Metro.Integration.Tests} \textbf{79.3\% line / 41.5\% branch} (CI Run~\#46 detail: EF Postgres \textbf{96.6\%}, Dapper \textbf{84.7\%}, Domain \textbf{75.8\%}, App \textbf{66.4\%}, Api \textbf{60.1\%}). \\
 \textbf{3. Live Multi-Container System \& Fault-Isolation Tests} & \code{tests/system/e2e\_disruption\_notification.sh --fault} against DEI Dev VM (\code{10.17.0.231}) & Real \code{Metro.Api} + \code{PostgreSQL} + \code{RabbitMQ} + \code{Metro.Notifications} (\code{48e339d}): \code{SUB-S1} disruption $\rightarrow$ notification ($\approx 2\text{ s}$, $< 60\text{ s}$ \code{NFR-PERF-02}), \code{NFR-OBS-02} \code{X-Correlation-Id} intact across AMQP, \code{SUB-S3}/\code{NFR-AV-01} core consultation \& disruption writes succeed while \code{notifications} stopped, zero-loss delivery $\approx 2\text{ s}$ after restart, \code{FR-SUB-06}/\code{NFR-REL-02} exact deduplication. & \textbf{15/15 passed, 0 failed} (\code{docs/evidence/system-test-dev-2026-12-08.md}) \\
 \rowcolor{RowAlt}
 \textbf{4. Infrastructure \& Alert-Rule Tests} (TDD + Mutation Checks) & \code{tests/infra/bluegreen\_test.sh}, \code{tests/infra/notifications\_deploy\_test.sh}, \code{promtool test rules alerts\_test.yml} & Blue-Green slot switching, unhealthy/wrong-SHA abort, container-start rollback (\code{F13}), bind-mounted proxy config written in place (\code{F14}), manual \code{--rollback}, non-SHA rejection, notifications deploy rollback, and 4 Prometheus alert scenarios (\code{MetroApiDown}, \code{MetroApiHighErrorRate}). Verified with Red$\rightarrow$Green baselines and mutation checks (removing rollback line causes suite to fail). & \textbf{28/28} (\code{bluegreen\_test.sh}), \textbf{22/22} (\code{notifications\_deploy\_test.sh}), \textbf{4/4 groups SUCCESS} (\code{promtool}) \\
 \textbf{5. Static Analysis \& Security Gates} & \code{.NET Analyzers} (\code{Analysis\-Level=latest}), \code{dotnet format whitespace}, \code{dotnet list --vulnerable}, Gitleaks OSS, Prettier, strict \code{tsc}, \code{npm audit} & Code quality, formatting compliance, transitive dependency vulnerability scanning (SCA), and secret leak detection across working tree + commit range. & \code{metro-core} (\code{9bb4d11}): \textbf{0 warnings, 0 errors, 0 whitespace diffs, 0 vulnerable NuGet packages} across all 16 projects (10.0.16 fixes for \code{GHSA-47j5-f64q-w7xc} \& \code{GHSA-jhxf-6qff-p2jg}), \textbf{0 Gitleaks leaks}. \code{metro-web main} (\code{9d5bad3}): \textbf{Prettier pass, strict \code{tsc} 0 errors, prod build pass, 0 \code{npm audit} vulnerabilities} across all prod + dev packages (\code{vite 8.3.8} override + CI tightened to \code{npm audit --audit-level=high}). \\
 \rowcolor{RowAlt}
-\textbf{6. Frontend Unit, Contract \& Browser E2E Tests} (\code{metro-web}) & Vitest (\code{app.spec.ts}, \code{auth-session.spec.ts}, \code{metro-api.service.spec.ts}, \code{network.page.spec.ts}, \code{staff.page.spec.ts}), planned live browser E2E & App shell, in-memory auth session (\code{WEB-ACC-D1}), network consultation, Staff view navigation, and \code{MetroApi} command path/payload contracts. & \code{metro-web main} (\code{9d5bad3}): \textbf{5 files / 10 tests passed} (28.54\% line / 26.79\% branch coverage; up from 6 tests on \code{3302c07}). Live browser E2E \pending{PENDING --- Live Demo}. \\
+\textbf{6. Frontend Unit \& Contract Tests} (\code{metro-web}) & Vitest (\code{app.spec.ts}, \code{auth-session.spec.ts}, \code{metro-api.service.spec.ts}, \code{network.page.spec.ts}, \code{staff.page.spec.ts}) & App shell, in-memory auth session (\code{WEB-ACC-D1}), network consultation, Staff view navigation, and \code{MetroApi} command path/payload contracts. & \code{metro-web main} (\code{87bd422}): \textbf{5 files / 10 tests passed} (28.54\% line / 26.79\% branch coverage --- focused on guards, session, and \code{MetroApi} contracts rather than declarative HTML templates). \\
 \end{xltabular}
 
 % ==============================================================================
@@ -685,13 +805,15 @@ To enforce \textbf{Build Only Once} (\code{CON-CI-02}), automated quality gates 
     \item \textbf{\code{metro-dev} (\code{10.17.0.231}):} Hosts the Development environment and dedicated GitHub self-hosted runner labelled \code{dev} (distinct from generic \code{self-hosted} to prevent cross-environment routing).
     \item \textbf{\code{metro-prod} (\code{10.17.0.232}):} Hosts Production and dedicated self-hosted runner labelled \code{prod}.
   \end{itemize}
+  \item \textbf{Docker Network Topology \& Container Hardening (\code{CON-DEP-01}):} Multi-stage Dockerfiles compile binaries in SDK images and copy only runtime artifacts into lean ASP.NET / Alpine Nginx containers. In Production, \code{postgres}, \code{rabbitmq}, \code{api-blue} (\code{127.0.0.1:8081}), and \code{api-green} (\code{127.0.0.1:8082}) stay isolated inside the private bridge network \code{metro-prod-net} (with RabbitMQ management bound strictly to \code{127.0.0.1:15672}); only the Nginx API proxy (\code{8080}), \code{metro-notifications} (\code{8090}), and \code{metro-web} (\code{80}) bind public VM interfaces behind UFW rules.
   \item \textbf{Secrets \& Persistence (\code{CON-DEP-05}, \code{NFR-DATA-01}):} \code{.env.dev} and \code{.env.prod} live exclusively on each VM (\code{chmod 600}), never in Git (verified by Gitleaks), using distinct generated values for \code{POSTGRES\_PASSWORD}, \code{JWT\_KEY}, \code{RABBITMQ\_PASSWORD}, \code{SEED\_STAFF\_PASSWORD}, and \code{GRAFANA\_ADMIN\_PASSWORD}. PostgreSQL and RabbitMQ use named Docker volumes and \code{--no-recreate} during releases so persistent data and queued events survive redeployments.
 \end{itemize}
 
-\subsection{Production Blue-Green Deployment \& Live Rollback Proof (\code{CON-DEP-04}, \code{PLT-T07})}
+\subsection{Production Blue-Green Deployment, Migrations \& Live Rollback (\code{CON-DEP-04}, \code{PLT-T07})}
 
 \begin{itemize}[leftmargin=1.4em,itemsep=0.35em]
-  \item \textbf{Mechanism (\code{infra/deploy-bluegreen.sh}, \code{infra/nginx/api.conf.template}):} Production runs Nginx on port \code{8080} fronting two local API slots (\code{blue 127.0.0.1:8081} and \code{green 127.0.0.1:8082}), tracking state in \code{active\_slot} and \code{slots.env}. \code{deploy-notifications.sh} updates \code{metro-notifications} first (queued events safely wait in durable RabbitMQ during its brief restart). Then \code{deploy-bluegreen.sh} starts the new SHA in the inactive slot, verifies \code{Healthy} + exact SHA, and atomically reloads Nginx while keeping the previous slot warm for instant \code{bash deploy-bluegreen.sh --rollback}.
+  \item \textbf{Mechanism (\code{infra/deploy-bluegreen.sh}, \code{infra/nginx/api.conf.template}):} Production runs Nginx on port \code{8080} fronting two local API slots (\code{blue 127.0.0.1:8081} and \code{green 127.0.0.1:8082}), tracking state in \code{active\_slot} and \code{slots.env}. \code{deploy-notifications.sh} updates \code{metro-notifications} first (queued events safely wait in durable RabbitMQ during its brief restart). Then \code{deploy-bluegreen.sh} starts the new SHA in the inactive slot, verifies \code{Healthy} + exact SHA, and reloads Nginx in place while keeping the previous slot warm for instant \code{bash deploy-bluegreen.sh --rollback}.
+  \item \textbf{EF Core Schema Migrations Under Blue-Green:} Both \code{Metro.Api} (\code{context.MigrateDatabase()}) and \code{Metro.Notifications} (\code{db.Database.Migrate()}) apply pending migrations on container startup before serving traffic. Because rolling back traffic to the previous warm slot re-exposes the prior image against the updated PostgreSQL schema, migrations are constrained to additive, backwards-compatible evolutions within adjacent releases (expanding tables/columns before removing legacy columns).
   \item \textbf{Live Happy-Path Release (2026-12-08/09):} \code{CDE-Prod} run \code{48124572270} (SHA \code{48e339d}, approved by a second team member) released \code{metro-notifications} and switched Nginx to slot \code{blue}, returning \code{Healthy} with SHA \code{48e339d} on public \code{/health}.
   \item \textbf{Live Broken-Release Rollback Demo (2026-12-09 13:15 UTC):} With slot \code{blue} serving \code{48e339d}, port \code{127.0.0.1:8082} was intentionally blocked before triggering \code{CDE-Prod} run \code{48310189739} (\code{4fdc161}). The \code{green} slot failed to bind, Nginx never switched, public \code{/health} stayed uninterrupted on \code{48e339d}, and the live drill exposed subtle rollback bug \code{F13} (fixed immediately with tests-first in \code{e266139}).
   \item \textbf{First Real Slot Switch and Defect \code{F14} (2026-12-10):} The first release to slot \code{green} (\code{CDE-Prod} run \code{48552146799}, \code{6273cbf}) started a healthy green slot and reloaded Nginx, but public \code{/health} still answered \code{48e339d}: \code{deploy-bluegreen.sh} replaced \code{nginx/api.conf} with \code{mv}, and the proxy bind-mounts that single file, so Docker kept the old inode. The post-switch \code{/health}+SHA check caught it and switched back to \code{blue}; users were not affected. Fixed tests-first in \code{c142619} (the offline \code{docker} stub now models the bind mount; Red 4 failing checks, Green 28/28), plus a one-time proxy recreate (runbook \S6c).
@@ -704,19 +826,20 @@ To enforce \textbf{Build Only Once} (\code{CON-CI-02}), automated quality gates 
   \item \textbf{Health Probes (\code{NFR-OBS-01}):} \code{Metro.Api /health} reports PostgreSQL health + \code{APP\_VERSION}; \code{Metro.Notifications /health} reports both PostgreSQL and RabbitMQ connectivity (\code{Rabbit\-Mq\-Health\-Check}, bounded 3~s probe, \code{F6} closed on \code{fix/notifications-rabbitmq-healthcheck}) + \code{APP\_VERSION}.
   \item \textbf{Distributed Tracing (\code{NFR-OBS-02}):} \code{CorrelationIdMiddleware} in both services echoes \code{X-Correlation-Id}, injects it into JSON console log scopes (\code{AddJsonConsole}), stores it in \code{OutboxMessage}, propagates it in AMQP headers, and persists it in \code{InAppNotification} (verified end-to-end on Dev VM in \code{docs/evidence/system-test-dev-2026-12-08.md}).
   \item \textbf{Live Prometheus \& Grafana Stack on Prod (\code{NFR-OBS-03}):} Deployed via \code{infra/observability/} (Prometheus \code{v3.4.0}, Grafana \code{11.6.0}), scraping \code{Metro.Api /metrics} across both Blue and Green slots with dashboard panels for request rate, 5xx error rate (\code{or vector(0)}), p95 latency, and slots up. \textbf{Live Alert Drill (2026-12-09):} stopping \code{metro-prod-api-blue} moved \code{MetroApiDown} to \code{PENDING} ($\approx 9\text{ s}$) and \code{FIRING} (1~min 12~s), returning to green upon restart. Four screenshot proofs are archived in \code{metro-core/docs/evidence/monitoring-prod-2026-12-09/} (Figures~\ref{fig:prom-targets}--\ref{fig:alert-firing}). \textit{(RabbitMQ exporter for a queue-length panel is left as an optional refinement.)}
+  \item \textbf{Operational Failure Diagnosis Workflow:} When an incident triggers in Production, operators follow a four-step runbook: (1) inspect Prometheus alerts (\code{MetroApiDown} / \code{MetroApiHighErrorRate}) and Grafana p95/error panels; (2) query \code{/health} on \code{:8080} and \code{:8090} to isolate PostgreSQL, RabbitMQ, or container failures; (3) trace failing transactions by filtering structured JSON container logs (\code{docker logs}) on \code{X-Correlation-Id} alongside \code{OutboxMessage.LastError} and RabbitMQ \code{notifications.dlq} via SSH tunnel (\code{127.0.0.1:15672}); and (4) restore service immediately via \code{bash deploy-bluegreen.sh --rollback} if tied to a recent API release.
 \end{itemize}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth,height=0.33\textheight,keepaspectratio]{../evidence/monitoring-prod-2026-12-09/1-prometheus-targets-blue-up.png}
-\caption{Live Production Prometheus targets (\code{metro-prod-api-blue} UP, \code{green} standby).}
+\caption{Live Production Prometheus targets on 2026-12-09 during single-slot \code{blue} operation (\code{metro-prod-api-blue} \code{UP}; \code{green} not yet provisioned prior to the first \code{blue}$\rightarrow$\code{green} switch in \code{c142619}).}
 \label{fig:prom-targets}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth,height=0.33\textheight,keepaspectratio]{../evidence/monitoring-prod-2026-12-09/2-grafana-dashboard.png}
-\caption{Live Production Grafana dashboard showing request rate, 0\% 5xx error rate, p95 latency, and active slots.}
+\caption{Live Production Grafana dashboard on 2026-12-09 displaying active slot count (\code{1/2}), request rate, p95 latency, and the \code{5xx} panel prior to live traffic error samples (\code{No data}).}
 \label{fig:grafana-dash}
 \end{figure}
 
@@ -765,14 +888,21 @@ Avg Prompts / Session (\code{M2}) & \textbf{4.3} & \textbf{2.3} & \textbf{3.5} \
 Files Edited by Agents (events) & 11 & 53 & 64 \\
 Human Reviews Recorded (\code{M3}) & \textbf{34} & \textbf{11} & \textbf{45} \\
 \rowcolor{RowAlt}
-Accepted / Modified / Rejected (\code{M3}) & \textbf{71\% / 24\% / 3\%} & \textbf{73\% / 27\% / 0\%} & \textbf{71\% / 24\% / 2\%} \\
-Human Review \& Fix Time (\code{M4}) & \textbf{675 min} ($\approx 11.3\text{ h}$) & \textbf{100 min} ($\approx 1.7\text{ h}$) & \textbf{775 min} ($\approx 12.9\text{ h}$) \\
+Accepted / Modified / Rejected / Deferred (\code{M3}) & \textbf{71\% / 24\% / 3\% / 3\%} & \textbf{73\% / 27\% / 0\% / 0\%} & \textbf{71\% / 24\% / 2\% / 2\%} \\
+Human Review \& Fix Time (\code{M4}) & \textbf{675 min} ($\approx 11.3\text{ h}$) & \textbf{100 min} ($\approx 1.7\text{ h}$) & \textbf{775 min ($\approx 12.9\text{ h}$; $\approx 5.6\%$ of $\sim 230\text{ h}$ total effort)} \\
 \rowcolor{RowAlt}
 Defects Found in AI Output (\code{M5}) & \textbf{22} & \textbf{7} & \textbf{29} \\
 Logged Tokens (in / cache / out) & 480,734 / 11,288,360 / 135,958 & 0 / 0 / 0 (manual JSONL) & 480k / 11.3M / 136k \\
 \end{xltabular}
 
-\noindent\textit{(Note: Per \code{docs/metrics-plan.md} \S4, structured logging started 2026-11-09, Milestone~1 Cursor exploration predated logging, large spec sessions were occasionally logged as consolidated prompts, and review minutes are human self-estimates.)}
+\subsubsection{Measurement Limitations \& Threats to Validity}
+
+Per \code{docs/metrics-plan.md} \S4, three constraints affect how the AI telemetry reported above should be interpreted:
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Delayed Start \& Unlogged IDE Turns:} Structured JSONL logging began on 2026-11-09, omitting Milestone~1 exploration in Cursor. Moreover, multi-hour Antigravity and Copilot coding sessions were often consolidated into one high-level prompt log per task rather than recording every interactive follow-up turn --- explaining why only 10 sessions and 35 prompts represent 133 repository commits and 230~h of total team work.
+  \item \textbf{Tool Telemetry Asymmetry:} Claude Code automatically emitted token counts and \code{AI-Session:} trailers, whereas Antigravity and Copilot entries were written as compact JSONL summaries with zero automatic token counters.
+  \item \textbf{Human Review Categorization \& Effort Estimates:} In \code{metro-core}, 1 of 34 recorded reviews was \code{deferred} (3\%, awaiting 2026-12-03 team sign-off), which \code{report.mjs} omits from its \code{Accepted/Modified/Rejected} string (`71/24/3' = 98\% without `deferred'); rounding explains the 100\% total across all four buckets. Logged \code{human\_minutes} ($12.9\text{ h}$) capture explicit review/fix checkpoints rather than time spent writing specs, manually debugging infrastructure, or drafting documentation.
+\end{enumerate}
 
 \subsubsection{Git Activity, Rework (\code{M6}), Trailers (\code{M11}) \& Pipeline Behavior (\code{M8..M10})}
 
@@ -825,75 +955,180 @@ Rather than claiming seamless AI autonomy, our evidence records \textbf{concrete
 \textbf{\code{metro-web} CI~\#22, Port Collision \& \code{WEB-AI-01..05}} & Frontend \& Compose (João / Filippo) & \code{f3c7eb7} left 13 files unformatted (CI~\#22 Prettier), defaulted to Prod ports \code{8082}/\code{8081} in compose (not used by the deploy, which takes \code{PROD\_WEB\_PORT=80}), pointed notifications to \code{:8081}, set Nginx timeout to \code{15s}, and kept Staff read-only; earlier Copilot runs also hit a \code{network.page.scss} 8~kB budget overflow (\code{WEB-AI-02}), a brittle \code{ngModel} DOM test (\code{WEB-AI-03}), dev \code{npm audit} advisories (\code{WEB-AI-04}), and hand-merged rows in \code{.ai/logs/summary.md}. & GitHub Actions CI~\#22, VM \code{.env} check, Angular build, \code{npm audit}, and cross-repo doc audit (2026-12-10/11) & \textbf{Fixed \& merged to \code{metro-web main} (\code{df94cd9}, \code{9d5bad3}):} Prettier clean, 5~s timeouts, port \code{80} \& \code{:8090} upstream, Staff CRUD/validator forms + 10/10 Vitest contract tests, \code{vite 8.3.8} override yielding \textbf{0 \code{npm audit} vulnerabilities} + CI tightened to \code{--audit-level=high}, and \code{summary.md} + \code{traceability.json} reconciled. Only live browser smoke test remains. \\
 \end{xltabular}
 
+\subsection{Representative End-to-End Development Tasks}
+
+To complement individual defect counts, three representative tasks illustrate how agent autonomy varied across architectural vs.\ operational work:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.35em]
+  \item \textbf{High Autonomy --- Ticket Validation \& Atomic Occupancy (\code{ticket-validation-occupancy}):} Starting from approved \code{VAL-T01..T06} specs, the Antigravity agent scaffolded \code{ValidateTicketHandler}, rejection attempt logging, and PostgreSQL atomic upsert across Clean Architecture layers in one primary session. Human intervention (35~min review across Part~A) corrected the PostgreSQL \code{INSERT ... ON CONFLICT ... RETURNING} subquery syntax (\code{D-ERR-08}), leaving all domain rules and idempotency intact (verified by 71/71 integration tests).
+  \item \textbf{Iterative TDD + Gate Feedback --- Accounts, Contracts \& CVE Remediation (\code{ACC-T07..T09}, \code{NFR-REL-01}):} Writing PostgreSQL integration tests before production fixes exposed two specification mismatches in CI Runs~\#44--\#45 (namespace mismatch, \code{delayMinutes = null} on diversions, \code{409} on withdrawn ticket types) plus two newly disclosed NuGet CVEs (resolved in \code{.NET 10.0.16} in 45~min combined review), ultimately bringing the solution from 69/69 to \textbf{199/199 green tests} and 84.8\% \code{Metro.Notifications} coverage.
+  \item \textbf{High Human Intervention --- Blue-Green Release Switching (\code{PLT-T07}, \code{F13}, \code{F14}):} Offline bash tests (28/28) missed two real-OS failure modes uncovered only during live VM rollouts: \code{set -e} aborting before cleanup on a port bind conflict (\code{F13}) and \code{mv} replacing a bind-mounted Nginx file inode without updating the container view (\code{F14}). Both required live diagnosis on \code{metro-prod} and updating the test stub to model real Linux bind-mount semantics.
+\end{enumerate}
+
 \subsection{Critical Analysis: Where AI Agents Were Effective vs.\ Where Human Engineering Was Decisive}
 
+Direct telemetry from 45 recorded human reviews and 29 captured defects confirms why \code{CON-PRC-01} (\textit{verify every AI output against independent gates}) shaped team velocity:
+
 \begin{itemize}[leftmargin=1.4em,itemsep=0.35em]
-  \item \textbf{Where AI Agents Excelled:} Rapidly translating structured SDD specs into clean, consistent Clean Architecture boilerplate, EF Core migrations, FluentValidation validators, Dapper queries, versioned JSON Schemas, unit/integration test matrices, Prometheus/Grafana configs, and thorough documentation --- cutting implementation time dramatically once steering context and specs were stabilized.
-  \item \textbf{Where AI Agents Failed or Required Intervention:}
+  \item \textbf{High Agent Effectiveness:} Agents rapidly translated approved SDD specifications into consistent Clean Architecture boilerplate, EF Core configurations, FluentValidation rules, Dapper SQL read projections, JSON Schemas, Prometheus/Grafana provisioning, and 199 automated tests --- compressing implementation effort once domain invariants and decisions (\code{D-01..D-08}, \code{Q-01..Q-04}) were frozen.
+  \item \textbf{Recurring Failure Modes Requiring Human Intervention:}
   \begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
-    \item \textbf{Cross-boundary and multi-environment awareness (\code{F5}, \code{D-ERR-06}):} Agents readily updated local compose files or single services while overlooking Dev/Prod compose parity, secondary-host CORS, or cross-service JSON envelope compatibility (\code{ApiEnvelope<T>}).
-    \item \textbf{Temporal \& boundary SQL edge cases (\code{D-ERR-04}, \code{D-ERR-05}, \code{D-ERR-08}):} Agents generated plausible happy-path SQL that failed on same-day schedule tie-breaks, day-of-week mismatches, or PostgreSQL syntax restrictions.
-    \item \textbf{Operational \& failure-path shell semantics (\code{F13}, \code{F14}, Grafana permissions):} Real container/OS runtime behavior during failures required live drills to uncover.
-    \item \textbf{Premature completion claims (\code{F1}, \code{F5}):} Agents occasionally marked SDD statuses \code{Done}/\code{Resolved} before checking verifiable completion conditions.
+    \item \textbf{Cross-boundary and multi-environment awareness (\code{F5}, \code{D-ERR-06}):} Agents updated local compose files or single services while overlooking Dev/Prod compose parity, secondary-host CORS, or cross-service JSON envelope compatibility (\code{ApiEnvelope<T>}).
+    \item \textbf{Temporal \& boundary SQL edge cases (\code{D-ERR-04}, \code{D-ERR-05}, \code{D-ERR-08}):} Happy-path SQL missed same-day schedule tie-breaks, day-of-week joins, and PostgreSQL upsert restrictions.
+    \item \textbf{Operational shell \& bind-mount semantics (\code{F13}, \code{F14}, Grafana permissions):} Container/OS failure behavior required live drills on DEI VMs to surface.
+    \item \textbf{Premature completion claims (\code{F1}, \code{F5}):} Agents marked SDD tasks \code{Done} without checking every environment file named in completion conditions.
   \end{enumerate}
-  \item \textbf{Most Effective Engineering Practices:} (1) Versioned SDD specs with explicit sign-off (\code{decision-log.md}) eliminating agent guesswork; (2) real-database Testcontainers integration tests and 19-route RBAC matrices; (3) automated CI security/quality gates (Gitleaks, SCA, format, analyzers); (4) peer cross-review across owners; and (5) live Dev fault-isolation and live Prod rollback/alert drills.
+  \item \textbf{Highest-Return Safeguards:} Signed-off SDD specs eliminating ambiguity, real PostgreSQL Testcontainers suites catching SQL/HTTP drift, CI security gates (Gitleaks/SCA/Prettier), cross-owner peer review, and live fault/rollback drills on DEI VMs proved substantially more reliable than unit mocks alone.
 \end{itemize}
 
 % ==============================================================================
 \section{Team Contributions}
 % ==============================================================================
 
-\begin{xltabular}{\linewidth}{L{2.7cm} L{2.8cm} Y L{3.1cm}}
+\begin{xltabular}{\linewidth}{L{2.5cm} L{2.4cm} Y L{2.4cm}}
 \rowcolor{UCnavy}
 \textcolor{white}{\sffamily\bfseries Team Member} &
 \textcolor{white}{\sffamily\bfseries Owned Part} &
 \textcolor{white}{\sffamily\bfseries Main Tasks Performed \& Evidence} &
-\textcolor{white}{\sffamily\bfseries Status} \\
+\textcolor{white}{\sffamily\bfseries Effort (Share)} \\
 \endfirsthead
 \rowcolor{UCnavy}
 \textcolor{white}{\sffamily\bfseries Team Member} &
 \textcolor{white}{\sffamily\bfseries Owned Part} &
 \textcolor{white}{\sffamily\bfseries Main Tasks Performed \& Evidence} &
-\textcolor{white}{\sffamily\bfseries Status} \\
+\textcolor{white}{\sffamily\bfseries Effort (Share)} \\
 \endhead
 \midrule\multicolumn{4}{r}{\footnotesize\itshape Continued on next page} \\
 \endfoot
 \bottomrule
 \endlastfoot
-\textbf{Daniel Ribeiro} (\code{TitanGamer179}) & \textbf{Part A} --- Backend Features \& System Design & Aligned all 9 SDD feature specs, ADRs (\code{ADR-001..005}), canonical \code{Passenger}/\code{Staff} roles (\code{CK\_User\_Role}), \code{CODEOWNERS}, workflow security hardening, and 71/71 traceability across both repos; implemented all core Clean Architecture + CQRS backend modules (Accounts hardening, Network/Schedules with \code{HIS-D1} versioning, Public Consultation + disruption overlays + occupancy levels, Disruptions + Transactional Outbox, Tickets + idempotency, Validation + atomic PostgreSQL occupancy upsert, Staff History, EF migrations); built \code{Metro.Messaging.Contracts}, RabbitMQ Outbox Relay, and independent \code{Metro.Notifications} service (own Dockerfile, isolated schema/migrations, DLQ consumer, deduplication, CORS, PostgreSQL + RabbitMQ \code{/health} probes); wrote \textbf{117 unit tests} + \code{Transit\-Flow\-Integration\-Tests}; fixed post-merge audit issues (\code{7cf4fd7}, \code{ba64bb4}/\code{F6}); authored \textbf{System Design} (\code{docs/report/system-design.md}) and \textbf{AI Errors \& Lessons} (\code{docs/report/ai-errors-and-lessons-daniel.md}). \textbf{Effort: $\approx$70~h} (self-estimate across Milestone~1--2 specs, backend/notifications implementation, audits, and documentation). & \textbf{Complete on \code{metro-core main}} (all 199/199 tests green) \\
+\textbf{Daniel Ribeiro} (\code{TitanGamer179}) & \textbf{Part A} --- Backend Features \& System Design & Finalized alignment of all 9 SDD feature specs (\code{70f8b70}), ADRs (\code{ADR-001..005}), canonical \code{Passenger}/\code{Staff} roles (\code{CK\_User\_Role}), and 71/71 traceability; implemented core Clean Architecture + CQRS modules (Accounts hardening, Network/Schedules with \code{HIS-D1} versioning, Public Consultation + overlays + occupancy levels, Disruptions + Transactional Outbox, Tickets + idempotency, Validation + atomic PostgreSQL upsert, Staff History, EF migrations); built \code{Metro.Messaging.Contracts}, RabbitMQ Outbox Relay, and independent \code{Metro.Notifications} host/Dockerfile/migrations/CORS/health probes; wrote 117 unit tests + \code{Transit\-Flow\-Integration\-Tests}; fixed post-merge audit defects (\code{7cf4fd7}, \code{ba64bb4}/\code{F6}); authored \code{system-design.md} and \code{ai-errors-and-lessons-daniel.md}. & \textbf{$\approx$70~h} (30\%) \textit{self-estimate} \\
 \rowcolor{RowAlt}
-\textbf{Pepe} (\code{pepeeemv} / \code{pbgollo}) & \textbf{Part B} --- Automated Tests, Requirements, Test Strategy \& Traceability & Led Milestone~1$\rightarrow$v2 requirements refinement (\code{docs/spec/requirements.md}), TDD baseline integration tests (\code{ACC-T07..T09}), email lowercase normalization \& \code{Testcontainers.PostgreSql} SCA upgrade (\code{9955ca5}), plus 67 new HTTP/PostgreSQL integration, OpenAPI/JSON-Schema contract, 19-route Staff RBAC matrix, \code{Metro.Notifications} API integration (84.8\% line coverage), and \code{NFR-REL-01} timeout tests, plus .NET~10.0.16 CVE fixes (\code{613e194}, \code{18a237a}), reaching \textbf{CI Run \#55: 199/199 green} merged to \code{main} (\code{783d1cd}); updated \code{docs/traceability.json}, all 9 \code{validation.md}/\code{.status} files, and report sections on Requirements, Test Strategy, and Traceability. \pending{CONFIRM EFFORT --- Pepe} & \textbf{Complete on \code{metro-core main}} (\code{783d1cd}) \\
-\textbf{João} (\code{ImaJellyfis}) & \textbf{Part C} --- Real Frontend (\code{metro-web}) \& AI/Agent Process & Built responsive Angular~22 multi-page UI (\code{dashboard}, \code{network}, \code{tickets}, \code{updates}, \code{staff}, \code{history}, \code{auth}), wired real \code{metro-core} + \code{Metro.Notifications} HTTP APIs for Passenger flows (\code{f3c7eb7}, merged to \code{metro-web main} \code{3302c07}) and Staff command forms (stops, lines, schedules, disruptions, ticket types, simulated validator) with 10/10 Vitest unit/contract tests, port \code{80}/\code{:8090} defaults, frontend report artifacts (\code{d3bdb2b} / \code{41a5431}, merged in \code{df94cd9}), and \code{vite 8.3.8} override + full \code{npm audit --audit-level=high} CI hardening yielding 0 vulnerabilities (\code{ed614f0} / \code{9d5bad3}). \pending{CONFIRM EFFORT --- João} & \textbf{Complete on \code{metro-web main}} (\code{9d5bad3}; live browser demo pending) \\
+\textbf{Pepe} (\code{pepeeemv} / \code{pbgollo}) & \textbf{Part B} --- Requirements, SDD Baseline, Tests \& Traceability & Authored Milestone~1 infrastructure (\code{Dockerfile}, Compose, initial CI/quality workflows, auth/FluentValidation refactorings) and led Milestone~1$\rightarrow$v2 Requirements Specification (\code{docs/spec/requirements.md}); drafted the baseline SDD files across the 8 remaining feature folders (\code{dd66c4c}) and maintained \code{docs/traceability.json} + all 9 \code{validation.md}/\code{.status} records; built \code{Metro.Integration.Tests} (\code{ACC-T07..T09}, OpenAPI/JSON-Schema contract suite, 19-route Staff RBAC matrix) and expanded \code{Metro.Notifications.Tests} (PostgreSQL HTTP integration + \code{NFR-REL-01} timeout suite, raising coverage to 84.8\%); resolved Testcontainers~4.17.0 and .NET~10.0.16 CVEs (\textbf{199/199 green}); authored Requirements/Testing/Traceability sections and produced the LaTeX report + TikZ architecture diagrams (\code{final-report.tex}). & \textbf{$\approx$60~h} (26\%) \textit{self-estimate} \\
+\textbf{Filippo Nicotra} (\code{Philipnick}) & \textbf{Part D} --- CI/CDE/CD, VMs, Monitoring, Blue-Green \& Metrics & Designed separated CI/CD-Dev/CDE-Prod pipelines, \code{metrics-plan.md}, and \code{decision-log.md} sign-off governance; provisioned DEI Dev/Prod VMs (\code{10.17.0.231}/\code{232}) and self-hosted runners; built Blue-Green Prod deployment (\code{deploy-bluegreen.sh}, 28/28 tests) and \code{RabbitMQ} + \code{Metro.Notifications} rollout (\code{deploy-notifications.sh}, 22/22 tests, catching \code{F5}); executed live Dev fault-isolation E2E (15/15, \code{9834d70}); implemented \code{CorrelationIdMiddleware} + JSON logs + Prometheus \code{/metrics} + Prod Grafana/alerting (\code{4fdc161}); led live rollback/switch drills uncovering and fixing \code{F13} (\code{e266139}) and \code{F14} (\code{c142619}) plus \code{NFR-DATA-01} checks; exported pipeline metrics across both repos and resolved \code{metro-web} Prettier/timeout/\code{:8090} issues (\code{7da13d7}); authored CI/CD, Deployment, and Metrics sections. & \textbf{$\approx$60~h} (26\%) \textit{session/commit est.} \\
 \rowcolor{RowAlt}
-\textbf{Filippo Nicotra} (\code{Philipnick}) & \textbf{Part D} --- CI/CDE/CD, VMs, Monitoring, Blue-Green, Rollback \& Metrics & Established CI/CD-Dev/CDE-Prod pipelines, \code{metrics-plan.md}, \code{decision-log.md} sign-off coordination, DEI Dev \& Prod VM provisioning (\code{10.17.0.231} / \code{10.17.0.232}) and self-hosted runners, Blue-Green Prod deployment (\code{deploy-bluegreen.sh}, 28/28 tests), distributed \code{RabbitMQ} + \code{Metro.Notifications} Dev/Prod deployment (\code{deploy-notifications.sh}, 22/22 tests, catching \code{F5}), live Dev E2E \& fault-isolation test (15/15, \code{9834d70}), \code{CorrelationIdMiddleware} + JSON logs + Prometheus \code{/metrics} + live Prod Grafana/alert stack (\code{4fdc161}), live Prod broken-release rollback demo catching \& fixing \code{F13} (\code{e266139}), first real blue$\rightarrow$green switch catching \& fixing \code{F14} (\code{c142619}) and final Prod release with \code{NFR-DATA-01} check, final pipeline metrics export in both repos, and \code{metro-web} PR~\#2/\#3/\#4 Prettier, 5~s Nginx timeout, \code{:8090} notifications, and merge work (\code{7da13d7}, \code{3302c07}, \code{df94cd9}); authoring CI/CD, Deployment, and Metrics report sections. \textbf{Effort: $\approx$60~h} (estimate from commit days, 9 Nov--11 Dec, and the review log). & Complete (\code{metro-core} \code{c142619} live on Prod) \\
+\textbf{João} (\code{ImaJellyfis}) & \textbf{Part C} --- Web Frontend (\code{metro-web}) \& Verification & Built responsive Angular~22 multi-page SPA (\code{dashboard}, \code{network}, \code{tickets}, \code{updates}, \code{staff}, \code{history}, \code{auth}) with role guards and in-memory JWT handling (\code{WEB-ACC-D1}); wired Passenger and Staff operational command forms (stops, lines, schedules, disruptions, ticket types, simulated validator) to live \code{metro-core} + \code{Metro.Notifications} APIs; authored 5 Vitest unit/contract suites (10/10 passing); aligned Compose port \code{80}/\code{:8090} defaults, pinned \code{vite 8.3.8} with \code{npm audit --audit-level=high} (0 vulnerabilities on \code{9d5bad3}), and updated \code{metro-web} SDD validation/AI logs. & \textbf{$\approx$40~h} (17\%) \textit{repo-activity est.} \\
+\midrule
+\textbf{Team Total} & Full Distributed Platform & 133 repository commits across \code{metro-core} (89) and \code{metro-web} (44); 199 backend tests + 10 Vitest + 50 infra/E2E tests; live DEI Dev \& Prod deployments. & \textbf{$\approx$230~h} (100\%) \\
 \end{xltabular}
 
+\noindent\textit{(Note: Daniel, Pepe, and Filippo's hours reflect direct contributor self/log estimates across M1--M3; João's effort is estimated from M1--M3 \code{metro-web} commit/PR/test records.)}
+
 % ==============================================================================
-\section{10-Minute Video Demonstration Plan \& Pre-Submission Checklist}
+\section{System Demonstration Overview}
 % ==============================================================================
 
-\begin{pendingbox}[Status: Pending Full Team Execution (Dec 10--11)]
-\small
-Per the project statement (p.~5), the 10-minute video must demonstrate four concrete points against the \textbf{deployed Production version}:
-\end{pendingbox}
+A 10-minute video demonstration accompanies this final delivery, executing live verification scenarios against the Production DEI deployment (\code{10.17.0.232}) and automated CI evidence:
 
-\begin{enumerate}[leftmargin=1.6em,itemsep=0.45em]
-  \item \textbf{Deployed Version Proof (\code{CON-CI-02}):} Show \code{git rev-parse HEAD} on \code{main}, GHCR SHA tags, and live \code{GET /health} responses from Production \code{metro-core} and \code{metro-notifications} displaying the exact matching 40-char commit SHA. \textit{(Owner: Filippo)}
-  \item \textbf{Passenger \& Staff End-to-End Flows:} Anonymous timetable/disruption consultation (\code{FR-NET-01..04}), passenger registration/login (\code{FR-ACC-01..02}), idempotent ticket purchase (\code{FR-TKT-03..04}), staff validation \& duplicate protection + live occupancy (\code{FR-VAL-01..04}, \code{FR-OCC-01..03}), and staff history reporting (\code{FR-HIS-01..02}). \textit{(Owners: João + Daniel)}
-  \item \textbf{Cross-Component Async Flow \& Fault-Isolation Recovery (\code{SUB-S1}, \code{SUB-S3}, \code{NFR-AV-01}, \code{NFR-OBS-02}):} Passenger subscribes on \code{Metro.Notifications} $\rightarrow$ Staff registers disruption on \code{metro-core} $\rightarrow$ notification arrives with identical \code{X-Correlation-Id}; stop \code{notifications} $\rightarrow$ core consultation/writes continue unaffected $\rightarrow$ restart $\rightarrow$ buffered event delivered once (\code{FR-SUB-06}). \textit{(Owners: Daniel + Pepe)}
-  \item \textbf{CI/CD Gate, Monitoring Alert \& Blue-Green Rollback (\code{CON-CI-03..04}, \code{NFR-OBS-03}):} Show green CI Run (unit + integration + contract + Gitleaks/SCA), Prod Grafana dashboard + \code{MetroApiDown} alert evidence, and Blue-Green promotion / broken-release rollback keeping prior SHA live. \textit{(Owners: Pepe + Filippo)}
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.4em]
+  \item \textbf{Deployed Version Traceability (\code{CON-CI-02}):} Cross-checking \code{git rev-parse HEAD}, immutable GHCR commit-SHA image tags, and live \code{GET /health} responses from Production \code{metro-core} (\code{:8080}) and \code{metro-notifications} (\code{:8090}) alongside Prometheus/Grafana panels.
+  \item \textbf{Passenger End-to-End Flow (\code{FR-NET}, \code{FR-ACC}, \code{FR-TKT}, \code{FR-SUB}):} Visitor schedule browsing, passenger registration/login, line subscription, and idempotent ticket purchase in \code{metro-web}.
+  \item \textbf{Staff Operations \& Asynchronous Notification Correlation (\code{FR-OPS}, \code{FR-DIS}, \code{FR-VAL}, \code{NFR-OBS-02}):} Staff disruption creation triggering an outbox-backed RabbitMQ alert to \code{metro-notifications} under matching \code{X-Correlation-Id}, live timetable overlay, and simulated ticket validation (accepted, idempotent repeat, and rejected code) reflected in occupancy and staff history.
+  \item \textbf{Failure Scenarios, Fault Isolation \& Quality Gates (\code{NFR-AV-01}, \code{CON-CI-03..04}):} Demonstrating core service continuity during notification downtime with zero-loss recovery on restart, live Blue-Green rollback on broken-release failure (\code{F13}/\code{F14}), \code{MetroApiDown} alerting, and automated CI quality/security gates (\code{199/199} tests, SCA, Gitleaks).
 \end{enumerate}
 
-\subsection*{Final Pre-Submission Checklist (Target Review: 2026-12-10 \textperiodcentered{} Deadline: 2026-12-11)}
+\clearpage
+\appendix
+% ==============================================================================
+\section{Summary of System Requirements (\code{docs/spec/requirements.md} v2)}\label{app:requirements}
+% ==============================================================================
 
-\begin{itemize}[leftmargin=1.6em,itemsep=0.4em]
-  \item[\donecheck] Merge \code{metro-core fix/notifications-rabbitmq-healthcheck} (\code{F6} + docs, \code{ba64bb4} / \code{c1db2d5}) $\rightarrow$ \code{main} \textit{(Daniel)}
-  \item[\donecheck] Merge \code{metro-core feature/complete-tests-contracts-traceability} + \code{Metro.Notifications} integration/\code{NFR-REL-01} tests (\code{783d1cd}, CI Run \#55 \textbf{199/199} green) $\rightarrow$ \code{main} \textit{(Pepe)}
-  \item[\donecheck] Fix \code{metro-web} Prettier (CI~\#22), 5~s Nginx timeouts, \code{:8090} notifications upstream, Prod port \code{80}, merge \code{feature/sdd-specifications-and-fixes} (\code{7a1e25a}) \& Passenger UI (\code{3302c07}), and add Staff forms (\code{d3bdb2b} / \code{41a5431}, 10/10 Vitest) \textit{(Filippo + João)}
-  \item[\donecheck] Merge \code{metro-web} \code{41a5431} + reconciled SDD/\code{traceability.json}/\code{summary.md} + \code{vite 8.3.8} SCA hardening (0 \code{npm audit} vulns) $\rightarrow$ \code{metro-web/main} (\code{df94cd9} / \code{9d5bad3}) \textit{(João + Daniel + Filippo)}
-  \item[\donecheck] Promote final \code{metro-core} (\code{c142619}, slot \code{green}) to Prod VM + verify \code{NFR-DATA-01} redeploy persistence + run final \code{Actions -> Metrics export} in both repos \textit{(Filippo)}
-  \item[\todocheck] Promote final \code{metro-web} (\code{9d5bad3}) to Prod VM (\code{CDE-Prod} approval) \textit{(Filippo + 2nd reviewer)}
-  \item[\todocheck] Complete final review of \code{final-report.pdf}, record 10-min video (with live Prod SHA proof), fill self/peer evaluation, and book defense slot on Inforestudante \textit{(All)}
-\end{itemize}
+To make this report self-contained, Table~\ref{tab:app-fr} summarizes the 37 Functional Requirements across 9 feature groups, Table~\ref{tab:app-nfr} lists all 15 Non-Functional Requirements with their verified numeric thresholds, and Table~\ref{tab:app-con} summarizes all 19 Constraints.
+
+\begin{xltabular}{\linewidth}{L{3.2cm} L{2.4cm} L{1.8cm} Y}
+\caption{Summary of Functional Requirement groups (\code{37 FRs} total).}\label{tab:app-fr}\\
+\rowcolor{UCnavy}
+\textcolor{white}{\sffamily\bfseries Domain Group} &
+\textcolor{white}{\sffamily\bfseries IDs} &
+\textcolor{white}{\sffamily\bfseries Sources} &
+\textcolor{white}{\sffamily\bfseries Core Observable Behavior} \\
+\endfirsthead
+\rowcolor{UCnavy}
+\textcolor{white}{\sffamily\bfseries Domain Group} &
+\textcolor{white}{\sffamily\bfseries IDs} &
+\textcolor{white}{\sffamily\bfseries Sources} &
+\textcolor{white}{\sffamily\bfseries Core Observable Behavior} \\
+\endhead
+\bottomrule
+\endlastfoot
+Network Consultation & \code{FR-NET-01..04} & \code{SRC-01..03} & Anonymous lookup of ordered lines/stops, date-specific trips, and live disruption overlays (delays, cancellations, skipped stops). \\
+\rowcolor{RowAlt}
+Network Maintenance & \code{FR-OPS-01..04} & \code{SRC-01, 08} & Staff CRUD/deactivation of stops, lines ($\ge 2$ stops), strictly increasing schedules by day type, and emission of schedule-change events. \\
+Disruptions & \code{FR-DIS-01..03} & \code{SRC-03, 08, 09} & Register, update, and close disruptions (delay, cancellation, diversion, other; line/stop/trip/period scopes); closed items move to history. \\
+\rowcolor{RowAlt}
+Ticket Acquisition & \code{FR-TKT-01..06} & \code{SRC-04, 05, 10} & Staff fare catalog + withdrawal; passenger simulated-payment purchase with idempotency key; deterministic \code{Active/Exhausted/Expired} lifecycle. \\
+Ticket Validation & \code{FR-VAL-01..04} & \code{SRC-05, 10} & Four-condition validation check, machine-readable rejection codes (\code{unknown\_ticket}, \code{expired}, \code{exhausted}, \code{not\_yet\_valid}, \code{trip\_cancelled}), idempotent per ticket+trip. \\
+\rowcolor{RowAlt}
+Occupancy & \code{FR-OCC-01..04} & \code{SRC-06} & Atomic boarding increment on validation; staff exact \code{capacity/occupancy/available}; passenger discrete levels (\code{Low/Medium/High/Full}); trip capacity override. \\
+Accounts \& Access & \code{FR-ACC-01..03} & \code{SRC-04, 07, 08} & Passenger self-registration (unique lowercase e-mail), JWT auth with canonical \code{Passenger}/\code{Staff} roles, ownership enforcement on user assets. \\
+\rowcolor{RowAlt}
+Subscriptions \& Notifications & \code{FR-SUB-01..06} & \code{SRC-07, 08, 10} & Subscribe/mute per line, stop, or trip (e-mail + in-app); fan-out on disruptions/schedule changes with at-most-once delivery per event. \\
+History \& Reporting & \code{FR-HIS-01..03} & \code{SRC-05, 09} & Period-filtered validation counts/rejections, historical disruptions/tickets/notifications, and date-versioned schedules for past trips. \\
+\end{xltabular}
+
+\begin{xltabular}{\linewidth}{L{2.3cm} L{2.4cm} Y L{1.5cm} L{2.5cm}}
+\caption{Complete catalog of Non-Functional Requirements (\code{15 NFRs}) and numeric criteria.}\label{tab:app-nfr}\\
+\rowcolor{UCnavy}
+\textcolor{white}{\sffamily\bfseries ID} &
+\textcolor{white}{\sffamily\bfseries Quality} &
+\textcolor{white}{\sffamily\bfseries Measurable Requirement / Numeric Threshold} &
+\textcolor{white}{\sffamily\bfseries Pri.} &
+\textcolor{white}{\sffamily\bfseries Verification Status} \\
+\endfirsthead
+\rowcolor{UCnavy}
+\textcolor{white}{\sffamily\bfseries ID} &
+\textcolor{white}{\sffamily\bfseries Quality} &
+\textcolor{white}{\sffamily\bfseries Measurable Requirement / Numeric Threshold} &
+\textcolor{white}{\sffamily\bfseries Pri.} &
+\textcolor{white}{\sffamily\bfseries Verification Status} \\
+\endhead
+\bottomrule
+\endlastfoot
+\code{NFR-AV-01} & Fault isolation & Notification/broker downtime keeps core consultation, acquisition, and validation 100\% available. & Must & Live Dev (15/15) \\
+\rowcolor{RowAlt}
+\code{NFR-AV-02} & UI degradation & Supporting outages display localized errors only in dependent UI sections. & Should & Wired (\code{api-error.ts}) \\
+\code{NFR-REL-01} & Bounded timeouts & Sync calls capped at $\le 5\text{ s}$ timeout, $\le 3$ retries; complete with error within $\le 20\text{ s}$. & Must & CI timeout tests + Nginx \\
+\rowcolor{RowAlt}
+\code{NFR-REL-02} & Idempotent events & At-least-once AMQP delivery processed idempotently via unique \code{MessageId}. & Must & Unit + Dev E2E \\
+\code{NFR-REL-03} & Outbox durability & Events emitted during broker/consumer downtime (10/10) process cleanly on recovery. & Must & Unit + Dev E2E \\
+\rowcolor{RowAlt}
+\code{NFR-CON-01} & Atomicity & Domain state + outgoing event commit atomically; notifications converge eventually. & Must & TX Outbox + Integration \\
+\code{NFR-SEC-01} & Credential hashing & Salted adaptive password hashing (PBKDF2-SHA256). & Must & Unit + Inspection \\
+\rowcolor{RowAlt}
+\code{NFR-SEC-02} & Role RBAC & Every Staff route enforces \code{Staff} role (\code{401}/\code{403} otherwise). & Must & 19-route RBAC suite \\
+\code{NFR-SEC-03} & Transport TLS & Browser traffic in Production uses HTTPS. & Should & Deferred (DEI internal HTTP) \\
+\rowcolor{RowAlt}
+\code{NFR-PERF-01} & Query latency & 50 concurrent VUs consultation p95 latency $\le 500\text{ ms}$. & Should & Grafana p95 (k6 deferred) \\
+\code{NFR-PERF-02} & Alert delay & 95\% of notifications delivered within $\le 60\text{ s}$ (observed $\approx 2\text{ s}$). & Should & Live Dev E2E ($\approx 2\text{ s}$) \\
+\rowcolor{RowAlt}
+\code{NFR-OBS-01} & Health probes & Every service exposes \code{/health} reporting own and dependency states. & Must & Live CI/Dev/Prod gates \\
+\code{NFR-OBS-02} & Correlation trace & Structured JSON logs and AMQP headers propagate \code{X-Correlation-Id}. & Must & Integration + Dev E2E \\
+\rowcolor{RowAlt}
+\code{NFR-OBS-03} & Metrics \& alerts & Prod collects request rate, errors, latency, dashboard, and $\ge 1$ alert rule. & Must & Live Grafana + \code{MetroApiDown} \\
+\code{NFR-DATA-01} & Durability & Persistent volumes survive restarts/redeploys; history retained. & Must & Live Prod check (\code{c142619}) \\
+\end{xltabular}
+
+\begin{xltabular}{\linewidth}{L{3.1cm} L{2.3cm} Y}
+\caption{Summary of System, Infrastructure, Pipeline, and Process Constraints (\code{19 CONs}).}\label{tab:app-con}\\
+\rowcolor{UCnavy}
+\textcolor{white}{\sffamily\bfseries Category} &
+\textcolor{white}{\sffamily\bfseries IDs} &
+\textcolor{white}{\sffamily\bfseries Enforced Project Constraints} \\
+\endfirsthead
+\rowcolor{UCnavy}
+\textcolor{white}{\sffamily\bfseries Category} &
+\textcolor{white}{\sffamily\bfseries IDs} &
+\textcolor{white}{\sffamily\bfseries Enforced Project Constraints} \\
+\endhead
+\bottomrule
+\endlastfoot
+Architecture & \code{CON-ARC-01..05} & Distributed multi-container design (no single monolith); independent notification service; sync + async contracts (OpenAPI + JSON Schemas) justified in ADRs. \\
+\rowcolor{RowAlt}
+Deployment & \code{CON-DEP-01..05} & All components containerized; reproducible separated Dev/Prod VMs; Dev self-hosted runner; justified Prod Blue-Green strategy; secret scanning (\code{0} committed secrets). \\
+CI/CDE/CD Pipeline & \code{CON-CI-01..04} & Automated build/test/quality/deploy pipeline; immutable commit-SHA artifacts traced to \code{/health}; automated gating; automated health check \& rollback. \\
+\rowcolor{RowAlt}
+Testing & \code{CON-TST-01} & Automated unit, integration, system/E2E, contract, failure-recovery, and static analysis checks across the pipeline. \\
+Process \& AI Governance & \code{CON-PRC-01..04} & AI outputs treated as unverified; mandatory prompt/review logging (\code{.ai/logs/}); end-to-end traceability; versioned SDD specs prevailing over code. \\
+\end{xltabular}
 
 \end{document}
